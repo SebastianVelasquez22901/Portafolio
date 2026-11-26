@@ -2,77 +2,56 @@ import type { Constants } from '../types';
 
 const Bio = {
   name: 'Sebastian Velasquez',
-  roles: ['Full Stack Developer', 'Backend Developer', 'Programmer'],
+  role: 'Senior AI Developer',
+  company: 'Steamops',
+  lead: 'I build AI voice agents that understand context and connect in real time with CRMs, VoIP and Twilio.',
   description:
-    `I am a motivated and versatile person,
-     always willing to face new challenges. With a passion for learning, I am committed to growing in a comprehensive way.
-     With a positive attitude and a growth mindset.`,
+    'I also build full-stack applications end to end, from the database to the interface, with Python, NestJS, Next.js and .NET.',
+  email: 'sebastianavb2291@gmail.com',
   github: 'https://github.com/SebastianVelasquez22901',
   resume: 'https://drive.google.com/file/d/1c_RGwJ3mq1rep3AhEWpCenekliOwKhVR/view?usp=sharing',
   linkedin: 'https://www.linkedin.com/in/sebastian-alejandro-velasquez-bonilla-49189726b/',
-  insta: 'https://www.instagram.com',
 };
 
 const skills = [
   {
-    title: 'Frontend',
-    skills: [
-      { name: 'React Js', image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMS41IC0xMC4yMzE3NCAyMyAyMC40NjM0OCI+CiAgPHRpdGxlPlJlYWN0IExvZ288L3RpdGxlPgogIDxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSIyLjA1IiBmaWxsPSIjNjFkYWZiIi8+CiAgPGcgc3Ryb2tlPSIjNjFkYWZiIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiPgogICAgPGVsbGlwc2Ugcng9IjExIiByeT0iNC4yIi8+CiAgICA8ZWxsaXBzZSByeD0iMTEiIHJ5PSI0LjIiIHRyYW5zZm9ybT0icm90YXRlKDYwKSIvPgogICAgPGVsbGlwc2Ugcng9IjExIiByeT0iNC4yIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+CiAgPC9nPgo8L3N2Zz4K' },
-      { name: 'Next Js', image: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACTklEQVR4Ab1XAaQqURB9DyohSykREpRIQSAlBCoECKUFCSRCBBEAaSEABQEoCIEASCwAUICALgCo83do0//9v819XX845O7VnDkzOzP7JWGaBd3C3IJpQVjAHeJ+Rs9a97vKLGrBsB1KgMhEP3FMUUwt4ENMfxr1yQIU4SSjRkbeOZtERmHk6pXQVDlnkHh9S+QLTm1hkiz4n/gzFQuny9FoFLquE+i34x+n02k0m00UCoV3BIzn3MMJrVYLtp1OJ0cS/X4f5/MZhmG8IyDsWtDfEaDIn2232/3zbrvdxuFwwGg04qRBt+VnETBNE0IIkE2n07/erdfrWK/X6Ha73Hb9ZXII3G43ivy3dNRqtZe7lUoFs9mM6oBDwCQCgquALT1FT3a5XF7qIZ/PYzgcolqtcggIIgBZAgRKB6lCRalp2uM8k8mAVMrlchwC+DEBipycE4n5fP44j8ViKJVKSCaTbAJCpgaez4vFIsjoWa/XA50FAgEkEgmEw2F2CkxZBZ5Br5tt1ITcbjd8Ph88Hg+7CBefECCsVitS4aVJcV9D/VMCVITk/Hq9YrPZyBBo2a1YMGvAcQYcj0cCtWMugcdYNhjDiBrP25mx3++x3W6RzWZZ8isfxzQLlsslJpMJpYY5jhkqcOH1ejEYDDAej9FoNOByuZxGsfqVzC7KTqcDSkkqleKsZOqX0mAwiHK5DGrJfr+fs5SqX8sjkQji8ThCoRC+v78Za7l6JagrUh3YkUuZpqgwDaecc9VYSDoV5Fg+at7n+eLN57kuE/EvzHr/Kvs31aYAAAAASUVORK5CYII=' },
-      { name: 'HTML', image: 'https://www.w3.org/html/logo/badge/html5-badge-h-solo.png' },
-      { name: 'CSS', image: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg' },
-      { name: 'JavaScript', image: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png' },
-      { name: 'Bootstrap', image: 'https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo-shadow.png' },
-      { name: 'Blazor', image: 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Blazor.png' },
-      { name: 'Vue Js', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Vue.js_Logo_2.svg/3840px-Vue.js_Logo_2.svg.png' },
-    ],
+    title: 'Day to day',
+    items: ['Python', 'FastAPI', 'LangChain', 'LLMs & function calling', 'Twilio', 'NestJS', 'Next.js', 'React', 'TypeScript', 'Docker', 'AWS', 'CI/CD'],
   },
   {
-    title: 'Backend',
-    skills: [
-      { name: 'Node Js', image: 'https://nodejs.org/static/images/logo.svg' },
-      { name: 'NestJS', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg' },
-      { name: 'Python', image: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg' },
-      { name: 'MySQL', image: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg' },
-      { name: 'Postgresql', image: 'https://www.postgresql.org/media/img/about/press/elephant.png' },
-      { name: 'FastAPI', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg' },
-      { name: 'Spring Boot', image: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/spring/spring-original.svg' },
-      { name: 'Sql Server', image: 'https://img.icons8.com/color/600/microsoft-sql-server.png' },
-    ],
-  },
-  {
-    title: 'Others',
-    skills: [
-      { name: 'Git', image: 'https://miro.medium.com/0*5g3mp6zgIoqprOgV.png' },
-      { name: 'GitHub', image: 'https://cdn-icons-png.flaticon.com/512/25/25231.png' },
-      { name: 'Docker', image: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg' },
-      { name: 'Namecheap', image: 'https://images.icon-icons.com/2407/PNG/512/namecheap_icon_146138.png' },
-      { name: 'Claude Code', image: 'data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjRDk3NzU3Ij48cG9seWdvbiBwb2ludHM9IjUwLDYgNDYuNSw2OCA1MCw2MyA1My41LDY4Ii8+PHBvbHlnb24gcG9pbnRzPSIzMSwxMSAyMyw3MCAzMSw2NSA0Ni41LDY4Ii8+PHBvbHlnb24gcG9pbnRzPSI2OSwxMSA3Nyw3MCA2OSw2NSA1My41LDY4Ii8+PHBvbHlnb24gcG9pbnRzPSIxNCwyNCA3LDc4IDE3LDcxIDIzLDcwIi8+PHBvbHlnb24gcG9pbnRzPSI4NiwyNCA5Myw3OCA4Myw3MSA3Nyw3MCIvPjwvc3ZnPg==' },
-      { name: 'Postman', image: 'https://cdn.worldvectorlogo.com/logos/postman.svg' },
-      { name: 'FTP', image: 'https://cdn-icons-png.freepik.com/256/13983/13983127.png?semt=ais_white_label' },
-      { name: 'Odoo', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE7uExqWdSgzIRTVz-mieoSY3jPALVxBVzwQ&s' },
-    ],
+    title: 'Also worked with',
+    items: ['.NET Core', 'Blazor', 'Vue.js', 'Node.js', 'SQL Server', 'SSAS (OLAP cubes)', 'PostgreSQL', 'MySQL', 'Odoo', 'Spring Boot', 'Git', 'Postman', 'Claude Code'],
   },
 ];
 
 const courses = [
   {
-    name: 'Nest: Scalable backend development with Node',
-    image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg',
+    name: 'Nest: scalable backend development with Node',
+    issuer: 'Udemy',
     link: 'https://udemy-certificate.s3.amazonaws.com/image/UC-d8e7952a-4c30-4e5d-a60d-64bf6bcc83e2.jpg',
   },
 ];
 
+// Ordered newest first: the current role leads.
 const experiences = [
   {
-    id: 0,
-    img: 'https://directorio.industriaguate.com/wp-content/uploads/listing-uploads/logo/2023/04/logo-solurollo-2.jpg',
-    role: 'Fullstack Developer',
-    company: 'Solurollos (Gegosmart)',
-    date: 'May 2023 - April 2024',
-    desc: `I developed both frontend and backend using .Net Core 6, Next.js, NestJS, and Vue.js.
-    I used SQL Server as the main database, implementing robust and scalable solutions.`,
-    skills: ['.Net Core 6', 'SQL Server', 'MySQL', 'Blazor', 'NestJS', 'JavaScript', 'TypeScript', 'Node.js', 'Next.js'],
+    id: 3,
+    img: 'https://framerusercontent.com/images/5gz6pXyT1LLMVzsZOf27lhUzY.png?scale-down-to=512&lossless=1',
+    role: 'Senior AI Developer',
+    company: 'Steamops',
+    date: 'February 2026 – present',
+    current: true,
+    desc: 'I design, build and deploy AI-powered applications and voice automation flows, integrating LLMs with function calling for dynamic, context-aware interactions. I build real-time integrations with external systems (CRM, VoIP) and Twilio-based communication flows, working with modular, event-driven architectures and ensuring scalability, security and maintainability through CI/CD best practices.',
+    skills: ['Python', 'LangChain', 'FastAPI', 'Twilio', 'LLMs', 'NestJS', 'Next.js', 'React', 'AWS', 'Docker', 'CI/CD', 'REST APIs', 'ChatGPT', 'Brainbase'],
+  },
+  {
+    id: 2,
+    img: 'https://incomel.odoo.com/web/image/website/1/logo/INCOMEL?unique=685b70e',
+    role: 'Developer Analyst',
+    company: 'Incomel',
+    date: 'April 2025 – February 2026',
+    desc: 'I analyzed and transformed data and built solutions with .NET Core, Vue.js, Odoo and Python. I also built data warehouses and OLAP cubes with SQL Server Analysis Services to improve business decision-making.',
+    skills: ['.NET Core', 'Vue.js', 'Odoo', 'Python', 'SQL Server', 'SSAS', 'Data warehouses'],
   },
   {
     id: 1,
@@ -80,26 +59,18 @@ const experiences = [
     role: 'Frontend Developer',
     company: 'Marevi',
     date: 'January 2025',
-    desc: "I developed the frontend of a web application using modern technologies, implementing a responsive design and optimizing the application's performance. The page can be seen at https://marevi.art.",
-    skills: ['React.js', 'JavaScript', 'HTML', 'CSS', 'Bootstrap', 'Git', 'Namecheap'],
+    link: 'https://marevi.art',
+    desc: 'I built the frontend of a web application with a responsive design optimized for performance.',
+    skills: ['React', 'JavaScript', 'HTML', 'CSS', 'Bootstrap', 'Git'],
   },
   {
-    id: 2,
-    img: 'https://incomel.odoo.com/web/image/website/1/logo/INCOMEL?unique=685b70e',
-    role: 'Developer Analyst',
-    company: 'Incomel',
-    date: 'April 2025 - February 2026',
-    desc: 'I performed data analysis and manipulation, developing solutions with technologies such as .Net Core, Vue.js, Odoo, and Python. I also worked on creating warehouses and using OLAP cubes with SQL Server Analysis Services to improve business decision-making.',
-    skills: ['.Net Core', 'Vue.js', 'Odoo', 'Python', 'FTP', 'SQL Server', 'SQL Server Analysis Services (SSAS)', 'Data Warehouses'],
-  },
-  {
-    id: 3,
-    img: 'https://framerusercontent.com/images/5gz6pXyT1LLMVzsZOf27lhUzY.png?scale-down-to=512&lossless=1',
-    role: 'Senior AI Developer',
-    company: 'Steamops',
-    date: 'February 2026 - Present',
-    desc: 'Design, build, and deploy AI-powered applications and voice automation flows, integrating LLMs with function calling capabilities for dynamic, context-aware interactions. I build real-time integrations with external systems (CRM, VoIP) and Twilio-based communication flows. I work with modular and event-driven architectures, ensuring scalability, security, and maintainability through CI/CD best practices.',
-    skills: ['Python', 'LangChain', 'FastAPI', 'Twilio', 'LLMs', 'NestJS', 'Next.js', 'React', 'AWS', 'Docker', 'CI/CD', 'REST APIs', 'ChatGPT', 'Brainbase'],
+    id: 0,
+    img: 'https://directorio.industriaguate.com/wp-content/uploads/listing-uploads/logo/2023/04/logo-solurollo-2.jpg',
+    role: 'Full Stack Developer',
+    company: 'Solurollos (Gegosmart)',
+    date: 'May 2023 – April 2024',
+    desc: 'I built both frontend and backend with .NET Core 6, Next.js, NestJS and Vue.js, using SQL Server as the main database and delivering robust, scalable solutions.',
+    skills: ['.NET Core 6', 'SQL Server', 'MySQL', 'Blazor', 'NestJS', 'TypeScript', 'Node.js', 'Next.js'],
   },
 ];
 
@@ -107,20 +78,18 @@ const education = [
   {
     id: 0,
     img: 'https://ceur.usac.edu.gt/imagen/usac.gif',
-    school: 'University of San Carlos of Guatemala',
-    date: '2020 - Present',
-    grade: 'Completed Pensum',
-    desc: 'Completed pensum student in the Computer Science and Systems Engineering degree. I have finished all required courses of the program.',
-    degree: 'Completed Pensum — Computer Science and Systems Engineering',
+    school: 'Universidad de San Carlos de Guatemala',
+    date: '2020 – present',
+    degree: 'Computer Science and Systems Engineering',
+    desc: 'All coursework completed.',
   },
   {
     id: 1,
     img: 'https://www.flacsi.net/web2019/wp-content/uploads/2011/12/2-4.jpg',
     school: 'Colegio Loyola',
-    date: 'January 2015 - October 2019',
-    grade: 'High School',
-    desc: 'I completed the high school degree oriented to computing at Colegio Loyola',
-    degree: '',
+    date: '2015 – 2019',
+    degree: 'High school diploma, computing track',
+    desc: 'High school with a focus on computing.',
   },
 ];
 
@@ -128,44 +97,86 @@ const projects = [
   {
     id: 0,
     title: 'Solar System',
-    date: '01 Jan 2026 - Present',
+    date: 'January 2026 – present',
     description:
-      'One day I asked myself, what would the solar system look like in 3D? So I decided to create this web application that shows the solar system in 3D using React and Three.js.',
+      'One day I wondered what the solar system would look like in 3D, so I built this interactive web app with React, TypeScript and Three.js.',
     image: 'space.webp',
-    tags: ['React', 'Github', 'Git', 'Three', 'TypeScript'],
-    category: 'web app',
+    tags: ['React', 'TypeScript', 'Three.js'],
     github: 'https://github.com/SebastianVelasquez22901/solar-system',
     webapp: 'https://sebastianvelasquez22901.github.io/solar-system/',
-    member: [
-      {
-        name: 'Sebastian Alejandro Velasquez Bonilla',
-        img: 'https://avatars.githubusercontent.com/u/82614830?v=4',
-        linkedin: 'https://www.linkedin.com/in/sebastian-alejandro-velasquez-bonilla-49189726b/',
-        github: 'https://github.com/SebastianVelasquez22901',
-      },
-    ],
   },
   {
     id: 1,
     title: 'Aransasú Aguilar',
     date: '2025',
     description:
-      'I developed the official website for Aransasú Aguilar, a humanist-existential psychologist. The site presents her therapeutic services with a clean, professional design focused on well-being.',
+      'Official website for Aransasú Aguilar, a humanist-existential psychologist. It presents her therapy services with a clean, professional design centered on well-being.',
     image: 'aranzasu.webp',
-    tags: ['React', 'JavaScript', 'HTML', 'CSS', 'Bootstrap', 'Namecheap'],
-    category: 'web app',
+    tags: ['React', 'JavaScript', 'Bootstrap'],
     github: '',
     webapp: 'https://aransasu.com/',
-    member: [
-      {
-        name: 'Sebastian Alejandro Velasquez Bonilla',
-        img: 'https://avatars.githubusercontent.com/u/82614830?v=4',
-        linkedin: 'https://www.linkedin.com/in/sebastian-alejandro-velasquez-bonilla-49189726b/',
-        github: 'https://github.com/SebastianVelasquez22901',
-      },
-    ],
   },
 ];
 
-const constants: Constants = { Bio, courses, education, experiences, projects, skills, lang: 'en' };
+const copy = {
+  nav: {
+    experience: 'Experience',
+    projects: 'Projects',
+    skills: 'Skills',
+    education: 'Education',
+    contact: 'Contact',
+    skip: 'Skip to content',
+    menu: 'Menu',
+    home: 'Home',
+  },
+  hero: {
+    contact: 'Get in touch',
+    resume: 'View résumé',
+    photoAlt: 'Portrait of Sebastian Velasquez',
+  },
+  experience: {
+    title: 'Experience',
+    intro: 'Most recent first.',
+    current: 'Current',
+    showMore: 'Show details',
+    showLess: 'Hide details',
+    visit: 'Visit site',
+  },
+  projects: {
+    title: 'Projects',
+    intro: 'Things I have built that you can open right now.',
+    live: 'Open site',
+    code: 'View code',
+  },
+  skills: {
+    title: 'What I work with',
+    intro: 'On top, what I use in production; below, what I have used on other projects.',
+  },
+  education: {
+    title: 'Education',
+    courses: 'Courses',
+    certificate: 'View certificate',
+  },
+  contact: {
+    title: "Let's talk",
+    intro: "I'm happy to answer any question or work together, whether it's a role or a project.",
+    directTitle: 'Email me directly',
+    copy: 'Copy email',
+    copied: 'Email copied',
+    formTitle: 'Or leave me a message',
+    email: 'Your email',
+    name: 'Your name',
+    subject: 'Subject',
+    message: 'Message',
+    send: 'Send message',
+    sending: 'Sending…',
+    success: 'Thanks! Your message arrived; I will reply to your email.',
+    error: 'The message could not be sent. Your text is still here; try again or email me at',
+  },
+  footer: {
+    rights: 'Designed and built by Sebastian Velasquez.',
+  },
+};
+
+const constants: Constants = { Bio, courses, education, experiences, projects, skills, copy, lang: 'en' };
 export default constants;

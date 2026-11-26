@@ -24,193 +24,208 @@ const drawV = keyframes`
 const drawFl = keyframes`
   0%   { stroke-dashoffset: 1; opacity: 0; }
   38%  { stroke-dashoffset: 1; opacity: 0; }
-  40%  { opacity: 0.65; }
-  55%  { stroke-dashoffset: 0; opacity: 0.65; }
-  68%  { stroke-dashoffset: 0; opacity: 0.65; }
+  40%  { opacity: 0.85; }
+  55%  { stroke-dashoffset: 0; opacity: 0.85; }
+  68%  { stroke-dashoffset: 0; opacity: 0.85; }
   80%  { opacity: 0; }
   81%  { stroke-dashoffset: 1; opacity: 0; }
   100% { stroke-dashoffset: 1; opacity: 0; }
 `;
 
-export const SPath = styled.path`
+// The signature writes itself on a loop; with reduced motion it simply stays drawn.
+const signatureStroke = `
   stroke-dasharray: 1 1;
-  animation: ${drawS} 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+`;
+
+export const SPath = styled.path`
+  ${signatureStroke}
+  animation: ${drawS} 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 `;
 
 export const VPath = styled.path`
-  stroke-dasharray: 1 1;
-  animation: ${drawV} 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  ${signatureStroke}
+  animation: ${drawV} 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 `;
 
 export const FlourishPath = styled.path`
-  stroke-dasharray: 1 1;
-  animation: ${drawFl} 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  ${signatureStroke}
+  animation: ${drawFl} 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 `;
 
-export const Nav = styled.div`
-  background-color: ${({ theme }) => theme.card_light};
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
+export const Header = styled.header`
   position: sticky;
   top: 0;
-  z-index: 10;
-  @media (max-width: 960px) {
-    transition: 0.8s all ease;
+  z-index: 20;
+  background: rgba(11, 14, 26, 0.94);
+  border-bottom: 1px solid ${({ theme }) => theme.line};
+`;
+
+export const SkipLink = styled.a`
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 30;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: ${({ theme }) => theme.accent};
+  color: ${({ theme }) => theme.ink};
+  font-weight: 700;
+  text-decoration: none;
+  &:focus {
+    top: 12px;
   }
 `;
 
-export const NavbarContainer = styled.div`
+export const Bar = styled.nav`
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  height: 60px;
-  z-index: 1;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;
   width: 100%;
+  max-width: 1168px;
+  margin: 0 auto;
   padding: 0 24px;
-  max-width: 1200px;
+  @media (max-width: 640px) {
+    padding: 0 16px;
+  }
 `;
 
 export const NavLogo = styled.a`
-  width: 80%;
-  padding: 0 6px;
   display: flex;
-  justify-content: start;
   align-items: center;
-  text-decoration: none;
-  cursor: pointer;
-  @media (max-width: 640px) {
-    padding: 0 0px;
-  }
+  flex-shrink: 0;
+  border-radius: 8px;
 `;
 
 export const NavItems = styled.ul`
-  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 32px;
-  padding: 0 6px;
+  gap: clamp(18px, 3vw, 36px);
   list-style: none;
-  @media screen and (max-width: 768px) {
+  @media (max-width: 860px) {
     display: none;
   }
 `;
 
 export const NavLink = styled.a`
-  color: ${({ theme }) => theme.text_primary};
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  position: relative;
+  display: inline-block;
+  padding: 8px 0;
+  color: ${({ theme }) => theme.textMuted};
+  font-weight: 600;
+  font-size: 0.9375rem;
   text-decoration: none;
-  &:hover {
-    color: ${({ theme }) => theme.primary};
+  transition: color 200ms ease;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: ${({ theme }) => theme.accent};
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  &.active {
-    border-bottom: 2px solid ${({ theme }) => theme.primary};
+  &:hover,
+  &[aria-current='true'] {
+    color: ${({ theme }) => theme.text};
+  }
+  &[aria-current='true']::after {
+    transform: scaleX(1);
   }
 `;
 
-export const GitHubButton = styled.a`
-  border: 1.8px solid ${({ theme }) => theme.text_primary + '55'};
-  justify-content: center;
+export const Actions = styled.div`
   display: flex;
   align-items: center;
-  height: 70%;
-  border-radius: 20px;
-  color: ${({ theme }) => theme.text_primary};
-  cursor: pointer;
-  padding: 0 20px;
-  font-weight: 500;
-  text-decoration: none;
-  font-size: 16px;
-  transition: all 0.6s ease-in-out;
-  &:hover {
-    background: #FCA311;
-    border-color: #FCA311;
-    color: #14213D;
-  }
-  @media screen and (max-width: 768px) {
-    font-size: 14px;
-  }
-`;
-
-export const ButtonContainer = styled.div`
-  width: 80%;
-  height: 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 0 6px;
-  @media screen and (max-width: 768px) {
+  gap: 12px;
+  @media (max-width: 860px) {
     display: none;
   }
 `;
 
-export const MobileIcon = styled.div`
-  display: none;
-  @media screen and (max-width: 768px) {
-    display: block;
-    position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(-100%, 60%);
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: ${({ theme }) => theme.text_primary};
-  }
-`;
-
-export const MobileMenu = styled.div<{ $isOpen: boolean }>`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  position: absolute;
-  top: 80px;
-  right: 0;
-  width: 100%;
-  padding: 12px 40px 24px 40px;
-  background: ${({ theme }) => theme.card_light + '99'};
-  transition: all 0.6s ease-in-out;
-  transform: ${({ $isOpen }) => ($isOpen ? 'translateY(0)' : 'translateY(-100%)')};
-  border-radius: 0 0 20px 20px;
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
-  opacity: ${({ $isOpen }) => ($isOpen ? '1' : '0')};
-  z-index: ${({ $isOpen }) => ($isOpen ? '1000' : '-1000')};
-`;
-
-export const MobileLink = styled.a`
-  color: ${({ theme }) => theme.text_primary};
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  text-decoration: none;
-  &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-  &.active {
-    border-bottom: 2px solid ${({ theme }) => theme.primary};
-  }
+export const LangSwitch = styled.div`
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid ${({ theme }) => theme.lineStrong};
 `;
 
 export const LangButton = styled.button<{ $active: boolean }>`
-  background: ${({ $active }) => ($active ? '#FCA311' : 'transparent')};
-  color: ${({ $active, theme }) => ($active ? '#14213D' : theme.text_primary)};
-  border: 1px solid ${({ $active, theme }) => ($active ? '#FCA311' : theme.text_primary + '55')};
-  border-radius: 8px;
-  margin: 0 2px;
-  padding: 6px 14px;
-  font-weight: bold;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-  opacity: ${({ $active }) => ($active ? 1 : 0.7)};
+  background: ${({ $active, theme }) => ($active ? theme.accent : 'transparent')};
+  color: ${({ $active, theme }) => ($active ? theme.ink : theme.textMuted)};
+  transition: background-color 200ms ease, color 200ms ease;
   &:hover {
-    background: #FCA311;
-    border-color: #FCA311;
-    color: #14213D;
-    opacity: 1;
+    color: ${({ $active, theme }) => ($active ? theme.ink : theme.text)};
+  }
+  &:focus-visible {
+    outline-color: ${({ theme }) => theme.text};
+    border-radius: 999px;
+  }
+`;
+
+export const MenuButton = styled.button`
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid ${({ theme }) => theme.lineStrong};
+  background: transparent;
+  color: ${({ theme }) => theme.text};
+  font-size: 1.375rem;
+  cursor: pointer;
+  @media (max-width: 860px) {
+    display: inline-flex;
+  }
+`;
+
+export const MobileMenu = styled.div`
+  display: grid;
+  gap: 20px;
+  padding: 8px 16px 24px;
+  border-top: 1px solid ${({ theme }) => theme.line};
+  background: ${({ theme }) => theme.bg};
+  ul {
+    list-style: none;
+    display: grid;
+  }
+  &[hidden] {
+    display: none;
+  }
+  @media (min-width: 861px) {
+    display: none;
+  }
+`;
+
+export const MobileLink = styled.a`
+  display: block;
+  padding: 14px 4px;
+  border-bottom: 1px solid ${({ theme }) => theme.line};
+  color: ${({ theme }) => theme.text};
+  font-family: ${({ theme }) => theme.fontDisplay};
+  font-size: 1.5rem;
+  text-decoration: none;
+  &[aria-current='true'] {
+    color: ${({ theme }) => theme.accent};
   }
 `;

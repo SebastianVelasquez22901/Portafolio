@@ -1,162 +1,76 @@
 import styled from 'styled-components';
 import { usePortfolio } from '../../context/PortfolioContext';
-import { skillIconSlugs } from '../../data/skillIconSlugs';
-import IconCloud from './IconCloud';
+import { Section, Inner, SectionHeader, H2, Intro } from '../ui';
 
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-  align-items: center;
+const Groups = styled.div`
+  display: grid;
+  gap: clamp(28px, 4vw, 44px);
 `;
 
-const Wrapper = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1100px;
-  gap: 12px;
-  @media (max-width: 960px) {
-    flex-direction: column;
+const Group = styled.div`
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px 32px;
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid ${({ theme }) => theme.line};
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
   }
 `;
 
-const Title = styled.div`
-  font-size: 42px;
-  text-align: center;
-  font-weight: 600;
-  margin-top: 20px;
-  color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 768px) {
-    margin-top: 12px;
-    font-size: 32px;
-  }
+const GroupTitle = styled.h3`
+  font-family: ${({ theme }) => theme.fontDisplay};
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  color: ${({ theme }) => theme.text};
 `;
 
-const Desc = styled.div`
-  font-size: 18px;
-  text-align: center;
-  max-width: 600px;
-  color: ${({ theme }) => theme.text_secondary};
-  @media (max-width: 768px) {
-    font-size: 16px;
-  }
-`;
-
-const SkillsContainer = styled.div`
-  width: 100%;
+const Items = styled.ul<{ $primary: boolean }>`
+  list-style: none;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: 20px;
-`;
-
-const TopRow = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
   flex-wrap: wrap;
-  gap: 32px;
-  width: 100%;
-  @media (max-width: 768px) {
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+  gap: 10px;
+  li {
+    padding: ${({ $primary }) => ($primary ? '10px 16px' : '8px 14px')};
+    border-radius: 999px;
+    font-weight: ${({ $primary }) => ($primary ? 700 : 600)};
+    font-size: ${({ $primary }) => ($primary ? '1rem' : '0.9375rem')};
+    line-height: 1.2;
+    color: ${({ theme, $primary }) => ($primary ? theme.text : theme.textMuted)};
+    background: ${({ $primary }) => ($primary ? 'rgba(29, 78, 137, 0.45)' : 'transparent')};
+    border: 1px solid
+      ${({ theme, $primary }) => ($primary ? 'rgba(127, 176, 234, 0.35)' : theme.line)};
   }
-`;
-
-const BottomRow = styled.div`
-  display: flex;
-  justify-content: center;
-  width: 100%;
-`;
-
-const SphereCard = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-`;
-
-const SkillTitle = styled.h2`
-  font-size: 22px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_primary};
-  margin: 0;
 `;
 
 const Skills = () => {
   const { constants } = usePortfolio();
-  const { skills, lang } = constants;
-
-  const sphereSize = 220;
-
-  const buildCloudProps = (categorySkills: { name: string; image: string }[]) => {
-    const slugs: string[] = [];
-    const customIcons: { name: string; image: string }[] = [];
-    categorySkills.forEach((skill) => {
-      const slug = skillIconSlugs[skill.name];
-      if (slug) {
-        slugs.push(slug);
-      } else {
-        customIcons.push(skill);
-      }
-    });
-    return { slugs, customIcons };
-  };
-
-  const [frontend, backend, others] = skills;
+  const t = constants.copy.skills;
 
   return (
-    <Container id="skills">
-      <Wrapper>
-        <Title>{lang === 'es' ? 'Habilidades' : 'Skills'}</Title>
-        <Desc>
-          {lang === 'es'
-            ? 'Tecnologías que he dominado a lo largo de mi carrera'
-            : 'Technologies I have mastered throughout my career'}
-        </Desc>
-        <SkillsContainer>
-          <TopRow>
-            {[frontend, backend].map((category) => {
-              const { slugs, customIcons } = buildCloudProps(category.skills);
-              return (
-                <SphereCard key={category.title}>
-                  <SkillTitle>{category.title}</SkillTitle>
-                  <IconCloud
-                    slugs={slugs}
-                    customIcons={customIcons}
-                    sphereSize={sphereSize}
-                  />
-                </SphereCard>
-              );
-            })}
-          </TopRow>
-          <BottomRow>
-            {others &&
-              (() => {
-                const { slugs, customIcons } = buildCloudProps(others.skills);
-                return (
-                  <SphereCard>
-                    <SkillTitle>{others.title}</SkillTitle>
-                    <IconCloud
-                      slugs={slugs}
-                      customIcons={customIcons}
-                      sphereSize={sphereSize}
-                    />
-                  </SphereCard>
-                );
-              })()}
-          </BottomRow>
-        </SkillsContainer>
-      </Wrapper>
-    </Container>
+    <Section id="skills" aria-labelledby="skills-title">
+      <Inner>
+        <SectionHeader>
+          <H2 id="skills-title">{t.title}</H2>
+          <Intro>{t.intro}</Intro>
+        </SectionHeader>
+        <Groups>
+          {constants.skills.map((group, index) => (
+            <Group key={group.title}>
+              <GroupTitle>{group.title}</GroupTitle>
+              <Items $primary={index === 0}>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </Items>
+            </Group>
+          ))}
+        </Groups>
+      </Inner>
+    </Section>
   );
 };
 

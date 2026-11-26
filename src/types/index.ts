@@ -1,21 +1,20 @@
+export type Lang = 'es' | 'en';
+
 export interface Bio {
   name: string;
-  roles: string[];
+  role: string;
+  company: string;
+  lead: string;
   description: string;
+  email: string;
   github: string;
   resume: string;
   linkedin: string;
-  insta: string;
 }
 
-export interface Skill {
-  name: string;
-  image: string;
-}
-
-export interface SkillCategory {
+export interface SkillGroup {
   title: string;
-  skills: Skill[];
+  items: string[];
 }
 
 export interface Experience {
@@ -26,7 +25,8 @@ export interface Experience {
   date: string;
   desc: string;
   skills: string[];
-  doc?: string;
+  current?: boolean;
+  link?: string;
 }
 
 export interface Education {
@@ -34,16 +34,8 @@ export interface Education {
   img: string;
   school: string;
   date: string;
-  grade: string;
-  desc: string;
   degree: string;
-}
-
-export interface ProjectMember {
-  name: string;
-  img: string;
-  linkedin: string;
-  github: string;
+  desc: string;
 }
 
 export interface Project {
@@ -53,29 +45,49 @@ export interface Project {
   description: string;
   image: string;
   tags: string[];
-  category: string;
   github: string;
   webapp: string;
-  member?: ProjectMember[];
 }
 
 export interface Course {
   name: string;
-  image: string;
+  issuer: string;
   link: string;
+}
+
+export interface Copy {
+  nav: { experience: string; projects: string; skills: string; education: string; contact: string; skip: string; menu: string; home: string };
+  hero: { contact: string; resume: string; photoAlt: string };
+  experience: { title: string; intro: string; current: string; showMore: string; showLess: string; visit: string };
+  projects: { title: string; intro: string; live: string; code: string };
+  skills: { title: string; intro: string };
+  education: { title: string; courses: string; certificate: string };
+  contact: {
+    title: string;
+    intro: string;
+    directTitle: string;
+    copy: string;
+    copied: string;
+    formTitle: string;
+    email: string;
+    name: string;
+    subject: string;
+    message: string;
+    send: string;
+    sending: string;
+    success: string;
+    error: string;
+  };
+  footer: { rights: string };
 }
 
 export interface Constants {
   Bio: Bio;
-  skills: SkillCategory[];
+  skills: SkillGroup[];
   experiences: Experience[];
   education: Education[];
   projects: Project[];
   courses: Course[];
-  lang: 'es' | 'en';
-}
-
-export interface ModalState {
-  state: boolean;
-  project: Project | null;
+  copy: Copy;
+  lang: Lang;
 }

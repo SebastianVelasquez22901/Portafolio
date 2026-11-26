@@ -1,55 +1,33 @@
 import { ThemeProvider } from 'styled-components';
-import { BrowserRouter as Router } from 'react-router-dom';
-import styled from 'styled-components';
-import { darkTheme, lightTheme } from './utils/Themes';
-import { usePortfolio } from './context/PortfolioContext';
+import { theme } from './utils/Themes';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import Skills from './components/Skills';
+import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Skills from './components/Skills';
+import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import Experience from './components/Experience';
-import Education from './components/Education';
-import ProjectDetails from './components/ProjectDetails';
+import { SilkThread } from './components/ui';
 
-const Body = styled.div`
-  background-color: ${({ theme }) => theme.bg};
-  width: 100%;
-  overflow-x: hidden;
-`;
-
-const Wrapper = styled.div`
-  background: linear-gradient(38.73deg, rgba(11, 14, 26, 0.4) 0%, rgba(11, 14, 26, 0) 50%),
-    linear-gradient(141.27deg, rgba(29, 78, 137, 0) 50%, rgba(29, 78, 137, 0.15) 100%);
-  width: 100%;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 98%, 0 100%);
-`;
-
-function AppContent() {
-  const { darkMode, openModal } = usePortfolio();
-
+function App() {
   return (
-    <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
-      <Router>
-        <Navbar />
-        <Body>
-          <HeroSection />
-          <Wrapper>
-            <Skills />
-            <Experience />
-          </Wrapper>
-          <Wrapper>
-            <Education />
-            <Projects />
-            <Contact />
-          </Wrapper>
-          <Footer />
-          {openModal.state && <ProjectDetails />}
-        </Body>
-      </Router>
+    <ThemeProvider theme={theme}>
+      <Navbar />
+      <main id="main" tabIndex={-1}>
+        <HeroSection />
+        <Experience />
+        <SilkThread />
+        <Projects />
+        <SilkThread />
+        <Skills />
+        <SilkThread />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
     </ThemeProvider>
   );
 }
 
-export default AppContent;
+export default App;

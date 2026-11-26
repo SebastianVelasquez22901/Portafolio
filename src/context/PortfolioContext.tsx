@@ -1,29 +1,51 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import constantsES from '../data/constants.es';
 import constantsEN from '../data/constants.en';
-import type { Constants, ModalState } from '../types';
+import type { Constants, Lang } from '../types';
 
 interface PortfolioContextValue {
-  lang: 'es' | 'en';
-  setLang: (lang: 'es' | 'en') => void;
-  darkMode: boolean;
-  setDarkMode: (dark: boolean) => void;
-  openModal: ModalState;
-  setOpenModal: (modal: ModalState) => void;
+  lang: Lang;
+  setLang: (lang: Lang) => void;
   constants: Constants;
 }
 
+const STORAGE_KEY = 'portfolio-lang';
+
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
+function readStoredLang(): Lang {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === 'es' || stored === 'en') return stored;
+  } catch {
+    // Storage blocked (private mode): fall back to Spanish.
+  }
+  return 'es';
+}
+
 export function PortfolioProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<'es' | 'en'>('es');
-  const [darkMode, setDarkMode] = useState(true);
-  const [openModal, setOpenModal] = useState<ModalState>({ state: false, project: null });
+  const [lang, setLangState] = useState<Lang>(readStoredLang);
+
+  const setLang = (next: Lang) => {
+    setLangState(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Ignore: the choice still applies for this visit.
+    }
+  };
 
   const constants: Constants = lang === 'es' ? constantsES : constantsEN;
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', constants.Bio.lead);
+  }, [lang, constants]);
+
   return (
-    <PortfolioContext.Provider value={{ lang, setLang, darkMode, setDarkMode, openModal, setOpenModal, constants }}>
+    <PortfolioContext.Provider value={{ lang, setLang, constants }}>
       {children}
     </PortfolioContext.Provider>
   );

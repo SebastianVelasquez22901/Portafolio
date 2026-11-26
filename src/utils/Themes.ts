@@ -1,27 +1,19 @@
 import type { DefaultTheme } from 'styled-components';
 
-export const darkTheme: DefaultTheme = {
+// Navy silk + amber thread. The light theme was never reachable from the UI, so it is gone.
+export const theme: DefaultTheme = {
   bg: '#0B0E1A',
-  bgLight: '#14213D',
-  primary: '#1D4E89',
-  text_primary: '#F2F3F4',
-  text_secondary: '#b1b2b3',
-  card: '#14213D',
-  card_light: '#1B2C4F',
-  button: '#1D4E89',
-  white: '#FFFFFF',
-  black: '#000000',
-};
-
-export const lightTheme: DefaultTheme = {
-  bg: '#FFFFFF',
-  bgLight: '#EFF3F8',
-  primary: '#1D4E89',
-  text_primary: '#14213D',
-  text_secondary: '#48494a',
-  card: '#FFFFFF',
-  card_light: '#EFF3F8',
-  button: '#1D4E89',
-  white: '#FFFFFF',
-  black: '#000000',
+  surface: '#111A30',
+  surfaceRaised: '#14213D',
+  line: 'rgba(127, 176, 234, 0.16)',
+  lineStrong: 'rgba(127, 176, 234, 0.32)',
+  text: '#F2F3F4',
+  textMuted: '#B4BCCD',
+  silk: '#1D4E89',
+  blueText: '#7FB0EA',
+  accent: '#FCA311',
+  accentSoft: '#FFC857',
+  ink: '#14213D',
+  fontDisplay: "'Bodoni Moda', Georgia, 'Times New Roman', serif",
+  fontBody: "'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif",
 };

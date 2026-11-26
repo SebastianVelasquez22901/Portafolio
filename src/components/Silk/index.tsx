@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '../../hooks/useReducedMotion';
 import { Renderer, Program, Mesh, Triangle, Color } from 'ogl';
 
 interface SilkProps {
@@ -81,7 +82,8 @@ const Silk = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Silk is soft by nature: it does not need retina resolution, and phones get 1x.
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5);
     const renderer = new Renderer({ dpr, alpha: false });
     const gl = renderer.gl;
     container.appendChild(gl.canvas);
@@ -114,27 +116,64 @@ const Silk = ({
 
     let raf = 0;
     let last = performance.now();
-    const update = (now: number) => {
-      raf = requestAnimationFrame(update);
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      const p = propsRef.current;
+    let onScreen = false;
+    const reduced = prefersReducedMotion();
 
-      program.uniforms.uTime.value += dt * 0.1;
+    const draw = () => {
+      const p = propsRef.current;
       program.uniforms.uSpeed.value = p.speed;
       program.uniforms.uScale.value = p.scale;
       program.uniforms.uRotation.value = p.rotation;
       program.uniforms.uNoiseIntensity.value = p.noiseIntensity;
       colorObj.set(p.color);
       program.uniforms.uColor.value = [colorObj.r, colorObj.g, colorObj.b];
-
       renderer.render({ scene: mesh });
     };
-    raf = requestAnimationFrame(update);
+
+    const update = (now: number) => {
+      raf = requestAnimationFrame(update);
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      program.uniforms.uTime.value += dt * 0.1;
+      draw();
+    };
+
+    const start = () => {
+      if (raf || reduced || !onScreen || document.hidden) return;
+      last = performance.now();
+      raf = requestAnimationFrame(update);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    // With reduced motion the cloth is painted once, as a still fabric.
+    program.uniforms.uTime.value = 1.2;
+    draw();
+
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) start();
+      else stop();
+    });
+    io.observe(container);
+
+    const onVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener('visibilitychange', onVisibility);
+
+    // A paused cloth still has to repaint after its canvas is resized.
+    const onResizeDraw = () => {
+      if (!raf) requestAnimationFrame(draw);
+    };
+    window.addEventListener('resize', onResizeDraw);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
+      io.disconnect();
       ro.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('resize', onResizeDraw);
       if (gl.canvas.parentNode === container) container.removeChild(gl.canvas);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
@@ -144,6 +183,7 @@ const Silk = ({
     <div
       ref={containerRef}
       className={className}
+      aria-hidden="true"
       style={{ width: '100%', height: '100%' }}
     />
   );

@@ -1,105 +1,78 @@
-import HeroBgAnimation from '../HeroBgAnimation';
-import {
-  HeroContainer,
-  HeroBg,
-  HeroLeftContainer,
-  Img,
-  HeroRightContainer,
-  HeroInnerContainer,
-  TextLoop,
-  Title,
-  Span,
-  SubTitle,
-  ResumeButtonWrapper,
-} from './HeroStyle';
-import HeroImg from '../../images/file.jpg';
-import Typewriter from 'typewriter-effect';
+import { FiArrowRight, FiArrowUpRight, FiMail } from 'react-icons/fi';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
+import Silk from '../Silk';
+import { PrimaryButton, GhostButton } from '../ui';
 import { usePortfolio } from '../../context/PortfolioContext';
-import SpecularButton from '../SpecularButton';
-import SplitText from '../SplitText';
+import portrait from '../../images/sebastian.webp';
+import {
+  Hero,
+  SilkLayer,
+  Veil,
+  Content,
+  Text,
+  Name,
+  Role,
+  Lead,
+  Description,
+  Ctas,
+  Socials,
+  SocialLink,
+  Portrait,
+  PortraitFrame,
+} from './HeroStyle';
 
 const HeroSection = () => {
   const { constants } = usePortfolio();
-  const { Bio, lang } = constants;
+  const { Bio, copy, lang } = constants;
+  const at = lang === 'es' ? 'en' : 'at';
 
   return (
-    <div id="about">
-      <HeroContainer>
-        <HeroBg>
-          <HeroBgAnimation />
-        </HeroBg>
-        <HeroInnerContainer>
-          <HeroLeftContainer id="Left">
-            <Title>
-              <SplitText
-                text={lang === 'es' ? 'Hola,' : 'Hello,'}
-                tag="span"
-                splitType="chars"
-                delay={40}
-                duration={0.6}
-                ease="power3.out"
-                from={{ opacity: 0, y: 40 }}
-                to={{ opacity: 1, y: 0 }}
-                threshold={0.1}
-                textAlign="inherit"
-              />
-              <br />
-              <SplitText
-                text={Bio.name}
-                tag="span"
-                splitType="chars"
-                delay={40}
-                duration={0.6}
-                ease="power3.out"
-                from={{ opacity: 0, y: 40 }}
-                to={{ opacity: 1, y: 0 }}
-                threshold={0.1}
-                textAlign="inherit"
-              />
-            </Title>
-            <TextLoop>
-              {lang === 'es' ? 'Yo soy' : 'I am'}
-              <Span>
-                <Typewriter
-                  options={{
-                    strings: Bio.roles,
-                    autoStart: true,
-                    loop: true,
-                  }}
-                />
-              </Span>
-            </TextLoop>
-            <SubTitle>{Bio.description}</SubTitle>
-            <ResumeButtonWrapper>
-              <SpecularButton
-                size="lg"
-                radius={18}
-                tint="#FCA311"
-                tintOpacity={0.12}
-                blur={6}
-                textColor="#FCA311"
-                lineColor="#FFE8B0"
-                baseColor="#FCA311"
-                intensity={1}
-                shineSize={10}
-                shineFade={40}
-                thickness={1}
-                speed={0.35}
-                followMouse
-                proximity={250}
-                autoAnimate={false}
-                onClick={() => window.open(Bio.resume, '_blank', 'noopener,noreferrer')}
-              >
-                {lang === 'es' ? 'Mira mis datos' : 'See my info'}
-              </SpecularButton>
-            </ResumeButtonWrapper>
-          </HeroLeftContainer>
-          <HeroRightContainer id="Right">
-            <Img src={HeroImg} alt="hero-image" />
-          </HeroRightContainer>
-        </HeroInnerContainer>
-      </HeroContainer>
-    </div>
+    <Hero id="top">
+      <SilkLayer>
+        <Silk speed={2.4} scale={1.15} color="#1D4E89" noiseIntensity={1.2} rotation={0.35} />
+      </SilkLayer>
+      <Veil aria-hidden="true" />
+      <Content>
+        <Text>
+          <Name>{Bio.name}</Name>
+          <Role>
+            {Bio.role} <span>{at}</span> {Bio.company}
+          </Role>
+          <Lead>{Bio.lead}</Lead>
+          <Description>{Bio.description}</Description>
+          <Ctas>
+            <PrimaryButton href="#contact">
+              <span>{copy.hero.contact}</span>
+              <FiArrowRight aria-hidden="true" />
+            </PrimaryButton>
+            <GhostButton href={Bio.resume} target="_blank" rel="noopener noreferrer">
+              {copy.hero.resume}
+              <FiArrowUpRight aria-hidden="true" />
+            </GhostButton>
+          </Ctas>
+          <Socials>
+            <li>
+              <SocialLink href={Bio.github} target="_blank" rel="noopener noreferrer">
+                <FaGithub aria-hidden="true" /> GitHub
+              </SocialLink>
+            </li>
+            <li>
+              <SocialLink href={Bio.linkedin} target="_blank" rel="noopener noreferrer">
+                <FaLinkedinIn aria-hidden="true" /> LinkedIn
+              </SocialLink>
+            </li>
+            <li>
+              <SocialLink href={`mailto:${Bio.email}`}>
+                <FiMail aria-hidden="true" /> {Bio.email}
+              </SocialLink>
+            </li>
+          </Socials>
+        </Text>
+        <PortraitFrame>
+          <Portrait src={portrait} alt={copy.hero.photoAlt} width={800} height={1067} fetchPriority="high" />
+        </PortraitFrame>
+      </Content>
+    </Hero>
   );
 };
 

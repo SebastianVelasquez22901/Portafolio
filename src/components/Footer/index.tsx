@@ -1,109 +1,141 @@
 import styled from 'styled-components';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import { FiMail } from 'react-icons/fi';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import { usePortfolio } from '../../context/PortfolioContext';
 
-const FooterContainer = styled.div`
-  width: 100%;
-  padding: 2rem 0;
-  display: flex;
-  justify-content: center;
+const Wrap = styled.footer`
+  padding: 48px 24px 40px;
+  border-top: 1px solid ${({ theme }) => theme.line};
+  @media (max-width: 640px) {
+    padding-inline: 16px;
+  }
 `;
 
-const FooterWrapper = styled.footer`
-  width: 100%;
-  max-width: 1200px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+const Inner = styled.div`
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px 40px;
   align-items: center;
-  padding: 1rem;
-  color: ${({ theme }) => theme.text_primary};
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
-const Logo = styled.h1`
+const Name = styled.p`
+  font-family: ${({ theme }) => theme.fontDisplay};
+  font-optical-sizing: auto;
   font-weight: 600;
-  font-size: 20px;
-  color: ${({ theme }) => theme.primary};
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  color: ${({ theme }) => theme.text};
+  span {
+    display: block;
+    margin-top: 4px;
+    font-family: ${({ theme }) => theme.fontBody};
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: ${({ theme }) => theme.accent};
+  }
 `;
 
-const FooterNav = styled.nav`
-  width: 100%;
-  max-width: 800px;
-  margin-top: 0.5rem;
+const Links = styled.ul`
+  list-style: none;
   display: flex;
-  flex-direction: row;
-  gap: 2rem;
-  justify-content: center;
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    gap: 1rem;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: ${({ theme }) => theme.textMuted};
+    font-weight: 600;
+    text-decoration: none;
+    &:hover {
+      color: ${({ theme }) => theme.text};
+    }
+  }
+`;
+
+const Socials = styled.ul`
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  a {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    text-align: center;
-    font-size: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid ${({ theme }) => theme.lineStrong};
+    color: ${({ theme }) => theme.text};
+    font-size: 1.125rem;
+    transition: border-color 200ms ease, color 200ms ease;
+    &:hover {
+      border-color: ${({ theme }) => theme.accent};
+      color: ${({ theme }) => theme.accent};
+    }
   }
 `;
 
-const FooterNavLink = styled.a`
-  color: ${({ theme }) => theme.text_primary};
-  text-decoration: none;
-  font-size: 1.2rem;
-  transition: color 0.2s ease-in-out;
-  &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-  @media (max-width: 768px) {
-    font-size: 1rem;
-  }
-`;
-
-const SocialMediaIcons = styled.div`
-  display: flex;
-  margin-top: 1rem;
-`;
-
-const SocialMediaIcon = styled.a`
-  display: inline-block;
-  margin: 0 1rem;
-  font-size: 1.5rem;
-  color: ${({ theme }) => theme.text_primary};
-  transition: color 0.2s ease-in-out;
-  &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-`;
-
-const Copyright = styled.p`
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.text_secondary};
-  text-align: center;
+const Small = styled.p`
+  grid-column: 1 / -1;
+  padding-top: 20px;
+  border-top: 1px solid ${({ theme }) => theme.line};
+  color: ${({ theme }) => theme.textMuted};
+  font-size: 0.875rem;
 `;
 
 const Footer = () => {
   const { constants } = usePortfolio();
-  const { Bio, lang } = constants;
+  const { Bio, copy } = constants;
+  const sections = ['experience', 'projects', 'skills', 'education', 'contact'] as const;
 
   return (
-    <FooterContainer>
-      <FooterWrapper>
-        <Logo>Sebastian Velasquez</Logo>
-        <FooterNav>
-          <FooterNavLink href="#about">{lang === 'es' ? 'Sobre mi' : 'About me'}</FooterNavLink>
-          <FooterNavLink href="#skills">{lang === 'es' ? 'Habilidades' : 'Skills'}</FooterNavLink>
-          <FooterNavLink href="#experience">{lang === 'es' ? 'Experiencia' : 'Experience'}</FooterNavLink>
-          <FooterNavLink href="#education">{lang === 'es' ? 'Educacion' : 'Education'}</FooterNavLink>
-        </FooterNav>
-        <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.linkedin} target="_blank">
-            <LinkedInIcon />
-          </SocialMediaIcon>
-        </SocialMediaIcons>
-        <Copyright>
-          &copy; 2026 Sebastian Velasquez.{' '}
-          {lang === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}
-        </Copyright>
-      </FooterWrapper>
-    </FooterContainer>
+    <Wrap>
+      <Inner>
+        <div>
+          <Name>
+            {Bio.name}
+            <span>
+              {Bio.role} · {Bio.company}
+            </span>
+          </Name>
+        </div>
+        <Socials>
+          <li>
+            <a href={Bio.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <FaGithub aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={Bio.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <FaLinkedinIn aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${Bio.email}`} aria-label={`Email: ${Bio.email}`}>
+              <FiMail aria-hidden="true" />
+            </a>
+          </li>
+        </Socials>
+        <nav aria-label={copy.nav.menu}>
+          <Links>
+            {sections.map((id) => (
+              <li key={id}>
+                <a href={`#${id}`}>{copy.nav[id]}</a>
+              </li>
+            ))}
+          </Links>
+        </nav>
+        <Small>
+          © {new Date().getFullYear()} {Bio.name}. {copy.footer.rights}
+        </Small>
+      </Inner>
+    </Wrap>
   );
 };
 
