@@ -27,7 +27,7 @@ Senior AI Developer at Steamops (Feb 2026 – present): designs, builds and depl
 ## Capabilities and Constraints
 - Single-page site, Vite + React 19 + TypeScript + styled-components; content lives in `src/data/constants.es.ts` and `constants.en.ts`.
 - Public contact email: sebastianavb2291@gmail.com.
-- CV is a Google Drive PDF link (`Bio.resume`).
+- CV is a PDF per language in `public/cv/` (`Bio.resume`), copied from the latest `resume_{en,es}.pdf`.
 
 ## Evidence on Hand
 - Work history: Solurollos (Gegosmart), Marevi, Incomel, Steamops — descriptions in the constants files.

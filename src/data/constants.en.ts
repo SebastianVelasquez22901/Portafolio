@@ -11,7 +11,7 @@ const Bio = {
     'I also build full-stack applications end to end, from the database to the interface, with Python, NestJS, Next.js and .NET.',
   email: 'sebastianavb2291@gmail.com',
   github: 'https://github.com/SebastianVelasquez22901',
-  resume: 'https://drive.google.com/file/d/1c_RGwJ3mq1rep3AhEWpCenekliOwKhVR/view?usp=sharing',
+  resume: '/Portafolio/cv/Sebastian-Velasquez-CV-EN.pdf',
   linkedin: 'https://www.linkedin.com/in/sebastian-alejandro-velasquez-bonilla-49189726b/',
 };
 
