@@ -206,14 +206,14 @@ export function remarkFor(section: SectionId, c: Constants): string {
           : 'It is late. You and I are still awake. Ask me anything about Sebastian.';
       }
       return es
-        ? 'A.E.G.I.S. en línea. Custodio este portafolio; pregúnteme lo que quiera sobre Sebastian.'
-        : 'A.E.G.I.S. online. I keep watch over this portfolio; ask me anything about Sebastian.';
+        ? 'Hola, soy A.E.G.I.S. Pregúnteme lo que quiera sobre Sebastian.'
+        : 'Hi, I’m A.E.G.I.S. Ask me anything about Sebastian.';
     }
     case 'experience': {
       const [current] = experiences;
       return es
-        ? `${experiences.length} empresas en registro. La más reciente: ${current.company}, como ${current.role}.`
-        : `${experiences.length} companies on record. The latest: ${current.company}, as ${current.role}.`;
+        ? `Ha trabajado en ${experiences.length} empresas. La más reciente es ${current.company}, como ${current.role}.`
+        : `He has worked at ${experiences.length} companies. The latest is ${current.company}, as ${current.role}.`;
     }
     case 'projects': {
       const live = projects.filter((p) => p.webapp).length;
@@ -238,28 +238,6 @@ export function remarkFor(section: SectionId, c: Constants): string {
       return es
         ? 'Fin del recorrido. Si me lo pide, le dejo el formulario listo.'
         : 'End of the tour. Ask, and I will get the form ready for you.';
-  }
-}
-
-// Unrequested asides: the system cannot help adding what the page leaves out.
-export function asideFor(section: SectionId, c: Constants): string | null {
-  const es = c.lang === 'es';
-  const { personal } = c;
-  switch (section) {
-    case 'skills':
-      return es
-        ? `Dato fuera de registro: también hace ${personal.technique} en la ${personal.instrument}. No lo puse en la lista porque no compila.`
-        : `Off the record: he also does ${personal.technique} on ${personal.instrument}. I left it off the list because it does not compile.`;
-    case 'education':
-      return es
-        ? `Su libro favorito es ${personal.book}. Viajes en el tiempo. Yo me conformo con viajar entre secciones.`
-        : `His favourite book is ${personal.book}. Time travel. I settle for travelling between sections.`;
-    case 'contact':
-      return es
-        ? `Un dato para romper el hielo: es del ${personal.team}. Úselo con sabiduría.`
-        : `An icebreaker for your message: he supports ${personal.team}. Use it wisely.`;
-    default:
-      return null;
   }
 }
 
@@ -291,8 +269,8 @@ export function reactionTo(kind: Behaviour, c: Constants): string {
       return es ? 'Deje de picarme el ojo.' : 'Stop poking my eye.';
     case 'portrait':
       return es
-        ? 'Ese es Sebastian, frente a la Torre Eiffel. Sí, lo estoy vigilando a él también.'
-        : 'That is Sebastian, in front of the Eiffel Tower. Yes, I watch him too.';
+        ? 'Ese es Sebastian, en París, frente a la Torre Eiffel.'
+        : 'That is Sebastian, in Paris, in front of the Eiffel Tower.';
   }
 }
 

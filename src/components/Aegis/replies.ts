@@ -118,13 +118,13 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
       if (!ents.SKILL) return reply('skills_overview', ents, { c, text, model });
       const found = findSkill(ents.SKILL, c);
       const name = found.daily[0] ?? found.earlier[0] ?? skillAliases(ents.SKILL)[0];
-      const where = found.usedAt.length ? (es ? ` En registro: ${list(found.usedAt, lang)}.` : ` On record: ${list(found.usedAt, lang)}.`) : '';
+      const where = found.usedAt.length ? (es ? ` Lo ha usado en ${list(found.usedAt, lang)}.` : ` He has used it at ${list(found.usedAt, lang)}.`) : '';
       const tools: ToolCall[] = found.daily.length || found.earlier.length ? [{ name: 'highlightSkill', aliases: skillAliases(ents.SKILL) }] : [];
       if (!found.daily.length && !found.earlier.length && !found.usedAt.length) {
         return {
           text: es
-            ? `${name} no está en mis registros. No le voy a decir que sí solo por quedar bien.`
-            : `${name} is not in my records. I will not say yes just to be agreeable.`,
+            ? `No veo ${name} en su experiencia, y no le voy a decir que sí solo por quedar bien.`
+            : `I don’t see ${name} in his experience, and I won’t say yes just to be agreeable.`,
           tools: [],
         };
       }
@@ -139,15 +139,15 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
       const level = found.daily.length
         ? es ? 'está en su día a día' : 'is part of his day to day'
         : found.earlier.length
-          ? es ? 'lo ha usado en proyectos anteriores' : 'is something he has used on earlier projects'
+          ? es ? 'es de proyectos anteriores' : 'is from earlier projects'
           : es ? 'aparece en su experiencia' : 'shows up in his experience';
       return { text: es ? `Sí. ${name} ${level}.${where}` : `Yes. ${name} ${level}.${where}`, tools };
     }
     case 'set_language': {
       const target = (ents.LANG as Lang | undefined) ?? (es ? 'en' : 'es');
       return target === 'en'
-        ? { text: 'Switching to English. I will keep watch in this language from now on.', lang: 'en', tools: [{ name: 'setLanguage', lang: 'en' }] }
-        : { text: 'Cambio a español. Seguiré vigilando en este idioma.', lang: 'es', tools: [{ name: 'setLanguage', lang: 'es' }] };
+        ? { text: 'Switching to English.', lang: 'en', tools: [{ name: 'setLanguage', lang: 'en' }] }
+        : { text: 'Cambio a español.', lang: 'es', tools: [{ name: 'setLanguage', lang: 'es' }] };
     }
     case 'open_link': {
       const link = ents.LINK ?? 'cv';
@@ -184,7 +184,7 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
         tools: [{ name: 'setVoice', on: true }],
       };
     case 'voice_off':
-      return { text: es ? 'Silencio. Seguiré observando, en silencio.' : 'Silence. I will keep watching, quietly.', tools: [{ name: 'setVoice', on: false }] };
+      return { text: es ? 'Silencio. Sigo aquí si me necesita.' : 'Going quiet. I’m still here if you need me.', tools: [{ name: 'setVoice', on: false }] };
     case 'mode_on':
       return {
         text: es ? 'Modo A.E.G.I.S. activado. La página sigue siendo suya; yo conduzco a su lado.' : 'A.E.G.I.S. mode on. The page is still yours; I drive alongside you.',
@@ -219,8 +219,8 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
       const [current] = experiences;
       return {
         text: es
-          ? `${experiences.length} empresas en registro: ${list(experiences.map((e) => e.company), lang)}. La actual es ${current.company}, como ${current.role}.`
-          : `${experiences.length} companies on record: ${list(experiences.map((e) => e.company), lang)}. The current one is ${current.company}, as ${current.role}.`,
+          ? `Ha trabajado en ${experiences.length} empresas: ${list(experiences.map((e) => e.company), lang)}. Hoy está en ${current.company}, como ${current.role}.`
+          : `He has worked at ${experiences.length} companies: ${list(experiences.map((e) => e.company), lang)}. Today he is at ${current.company}, as ${current.role}.`,
         tools: [{ name: 'scrollTo', section: 'experience' }],
       };
     }
@@ -237,8 +237,8 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
       const live = projects.filter((p) => p.webapp);
       return {
         text: es
-          ? `${projects.length === 2 ? 'Dos proyectos' : `${projects.length} proyectos`} en registro: ${list(projects.map((p) => p.title), lang)}. ${live.length === projects.length ? 'Todos están en línea ahora mismo.' : ''}`
-          : `${projects.length === 2 ? 'Two projects' : `${projects.length} projects`} on record: ${list(projects.map((p) => p.title), lang)}. ${live.length === projects.length ? 'All of them are live right now.' : ''}`,
+          ? `Tiene ${projects.length === 2 ? 'dos proyectos' : `${projects.length} proyectos`}: ${list(projects.map((p) => p.title), lang)}. ${live.length === projects.length ? (projects.length === 2 ? 'Los dos están en línea.' : 'Todos están en línea.') : ''}`
+          : `He has ${projects.length === 2 ? 'two projects' : `${projects.length} projects`}: ${list(projects.map((p) => p.title), lang)}. ${live.length === projects.length ? (projects.length === 2 ? 'Both are live.' : 'All of them are live.') : ''}`,
         tools: [{ name: 'scrollTo', section: 'projects' }],
         links: live.map((p) => ({ label: p.title, href: p.webapp })),
       };
@@ -318,12 +318,12 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
         text: es
           ? pick([
               'Operativo al 100 %. Ojo calibrado, núcleo estable. ¿Qué desea saber de Sebastian?',
-              'Vigilando, como siempre. No me canso; es una de mis ventajas. ¿En qué le ayudo?',
+              'Atento, como siempre. No me canso; es una de mis ventajas. ¿En qué le ayudo?',
               'Todos los sistemas en verde. Gracias por preguntar; casi nadie lo hace. ¿Qué busca?',
             ])
           : pick([
               'Fully operational. Eye calibrated, core stable. What would you like to know about Sebastian?',
-              'Keeping watch, as always. I do not get tired; it is one of my advantages. How can I help?',
+              'Paying attention, as always. I don’t get tired; it’s one of my advantages. How can I help?',
               'All systems green. Thank you for asking; hardly anyone does. What are you looking for?',
             ]),
         tools: [],
@@ -332,7 +332,7 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
     case 'thanks':
       return { text: es ? 'Para eso estoy.' : 'That is what I am here for.', tools: [] };
     case 'bye':
-      return { text: es ? 'Hasta pronto. Aquí seguiré, vigilando.' : 'Until next time. I will be here, keeping watch.', tools: [] };
+      return { text: es ? 'Hasta pronto. Aquí estaré.' : 'See you soon. I’ll be here.', tools: [] };
     case 'affirm':
       return { text: es ? '¿Sí a qué, exactamente? Pregúnteme algo concreto.' : 'Yes to what, exactly? Ask me something specific.', tools: [], suggest: true };
     case 'deny':
@@ -340,8 +340,8 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
     case 'aegis_identity':
       return {
         text: es
-          ? 'A.E.G.I.S.: Agente Experto de Guía e Inteligencia de Sebastian. Custodio este portafolio. Observo y, si me lo pide, actúo sobre él: le llevo a una sección, abro documentos o le dejo un mensaje encaminado.'
-          : 'A.E.G.I.S.: Autonomous Engineering & Guidance Intelligence System. I keep watch over this portfolio. I observe and, when asked, I act on it: I take you to a section, open documents or get a message started for you.',
+          ? 'A.E.G.I.S.: Agente Experto de Guía e Inteligencia de Sebastian. Soy el asistente de este portafolio: respondo lo que quiera saber de Sebastian y, si me lo pide, me muevo por la página por usted: le llevo a una sección, abro documentos o le ayudo a escribirle.'
+          : 'A.E.G.I.S.: Autonomous Engineering & Guidance Intelligence System. I’m the assistant on this portfolio: I answer what you want to know about Sebastian and, if you ask, I move around the page for you: I take you to a section, open documents or help you write to him.',
         tools: [],
       };
     case 'creator':
@@ -425,8 +425,8 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
     default:
       return {
         text: es
-          ? 'Eso no está en mis registros, y no invento datos. Puedo hablarle de su experiencia, sus proyectos, su stack, su formación o lo que hace fuera del código, u operar la página por usted.'
-          : 'That is not in my records, and I do not make things up. I can tell you about his experience, projects, stack, education or life away from code, or operate the page for you.',
+          ? 'Eso no lo sé, y prefiero no inventar. Puedo hablarle de su experiencia, sus proyectos, su stack o su formación, o moverme por la página por usted.'
+          : 'I don’t know that, and I’d rather not make things up. I can tell you about his experience, projects, stack or education, or move around the page for you.',
         tools: [],
         suggest: true,
       };
@@ -437,7 +437,7 @@ function askCompany(c: Constants): Reply {
   const es = c.lang === 'es';
   const names = c.experiences.map((e) => e.company.split(' (')[0]);
   return {
-    text: es ? `¿Cuál empresa? Tengo registro de ${list(names, 'es')}.` : `Which company? I have ${list(names, 'en')} on record.`,
+    text: es ? `¿Cuál empresa? Ha trabajado en ${list(names, 'es')}.` : `Which company? He has worked at ${list(names, 'en')}.`,
     tools: [],
     suggestions: names,
   };

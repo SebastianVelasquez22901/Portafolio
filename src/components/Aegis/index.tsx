@@ -21,7 +21,6 @@ import Lens from './Lens';
 import { aegisCopy } from './copy';
 import {
   anarchyScript,
-  asideFor,
   reactionTo,
   remarkFor,
   respond,
@@ -114,7 +113,7 @@ const contextChips = (section: SectionId, lang: Lang, companies: string[], proje
     case 'projects':
       return projects.slice(0, 1).map((p) => (es ? `Abre ${p}` : `Open ${p}`)).concat(es ? `¿Con qué hizo ${projects[0]}?` : `What is ${projects[0]} built with?`);
     case 'skills':
-      return es ? ['Resalta Python', '¿Sabe Docker?', '¿Qué hace fuera del código?'] : ['Highlight Python', 'Does he know Docker?', 'What does he do away from code?'];
+      return es ? ['Resalta Python', '¿Sabe Docker?', 'Siguiente sección'] : ['Highlight Python', 'Does he know Docker?', 'Next section'];
     case 'education':
       return es ? ['¿Qué estudió?', 'Siguiente sección'] : ['What did he study?', 'Next section'];
     case 'contact':
@@ -550,7 +549,7 @@ const Aegis = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // One remark per section once the visitor settles on it, sometimes an aside after.
+  // One remark per section once the visitor settles on it.
   const active = useActiveSection(WATCHED);
   useEffect(() => {
     if (!active) return;
@@ -577,15 +576,6 @@ const Aegis = () => {
       seen.current.add(section);
       writeSeen(seen.current);
       say(remarkFor(section, live.current.constants));
-      const aside = asideFor(section, live.current.constants);
-      if (!aside) return;
-      later(() => {
-        if (blocked() || seen.current.has(`aside:${section}`)) return;
-        seen.current.add(`aside:${section}`);
-        writeSeen(seen.current);
-        lastAsideAt.current = performance.now();
-        say(aside);
-      }, 7500);
     }, 1400);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps

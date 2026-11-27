@@ -1,7 +1,7 @@
 import type { Lang } from '../../types';
 
 // Interface strings for A.E.G.I.S. Its voice is formal on purpose: the site speaks as
-// Sebastian (tú), the system speaks as a custodian (usted).
+// Sebastian (tú), the assistant speaks about him (usted).
 export const aegisCopy = {
   es: {
     open: 'Abrir A.E.G.I.S., asistente del portafolio',
@@ -37,7 +37,7 @@ export const aegisCopy = {
     suggestions: 'Sugerencias',
     chips: ['¿Quién es Sebastian?', 'Dame un recorrido', '¿Qué hace fuera del código?', 'Quiero contratarlo'],
     intro:
-      'Soy A.E.G.I.S. Custodio el portafolio de Sebastian. Puedo darle un recorrido, llevarle a cualquier sección, abrir su CV, tocar un arpegio o dejarle un mensaje encaminado. ¿Por dónde empezamos?',
+      'Soy A.E.G.I.S., el asistente del portafolio de Sebastian. Puedo darle un recorrido, llevarle a cualquier sección, abrir su CV o ayudarle a escribirle. ¿Por dónde empezamos?',
     toolDone: 'ejecutado',
     toolFailed: 'falló',
   },
@@ -75,7 +75,7 @@ export const aegisCopy = {
     suggestions: 'Suggestions',
     chips: ['Who is Sebastian?', 'Give me a tour', 'What does he do away from code?', 'I want to hire him'],
     intro:
-      'I am A.E.G.I.S. I keep watch over Sebastian’s portfolio. I can give you a tour, take you to any section, open his CV, play an arpeggio or get a message started for you. Where shall we begin?',
+      'I’m A.E.G.I.S., the assistant on Sebastian’s portfolio. I can give you a tour, take you to any section, open his CV or help you write to him. Where shall we start?',
     toolDone: 'done',
     toolFailed: 'failed',
   },

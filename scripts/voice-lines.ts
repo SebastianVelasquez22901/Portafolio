@@ -99,7 +99,6 @@ try {
     for (const section of sections) {
       atHour(3, () => add(brain.remarkFor(section, c), lang, `remark.${section}`));
       atHour(14, () => add(brain.remarkFor(section, c), lang, `remark.${section}`));
-      add(brain.asideFor(section, c), lang, `aside.${section}`);
     }
     for (const kind of behaviours) add(brain.reactionTo(kind, c), lang, `reaction.${kind}`);
     brain.anarchyScript(c).forEach((line: string, i: number) => add(line, lang, `anarchy.${i}`));
