@@ -1,6 +1,6 @@
 # A.E.G.I.S.: voz pre-renderizada
 
-> **EN, in short:** every line A.E.G.I.S. can say is synthesised ahead of time with an open Piper voice, processed into a deeper, colder machine voice with ffmpeg, and shipped as a small MP3. Visitors download nothing until they turn the voice on, and then only the clip of the line being spoken. A line without a clip falls back to the browser's speech engine.
+> **EN, in short:** every line A.E.G.I.S. can say is synthesised ahead of time with an open Piper voice, shaped into a dark, mid-low, eloquent and melodic voice (Praat for the intonation, ffmpeg for the rest), and shipped as a small MP3. Visitors download nothing until they turn the voice on, and then only the clip of the line being spoken. A line without a clip falls back to the browser's speech engine.
 
 ## Cómo funciona
 
@@ -11,19 +11,34 @@
 
 Dos frases muestran algo que solo escribió el visitante (su nombre y su correo en el formulario de contacto). En pantalla se ven completas; en voz dicen una variante sin ese dato (`spoken` en la respuesta), para que también tengan clip.
 
+## Carácter
+
+Tenebrosa, semigrave, elocuente y melódica.
+
+| Rasgo | Cómo se logra |
+|---|---|
+| Semigrave | Tono 0,74 en español y 0,92 en inglés, con los formantes desplazados (un cuerpo más grande, no una cinta lenta): unos 139 Hz y 95 Hz |
+| Elocuente | 12 % más lenta que la voz original, 0,32 s de silencio entre oraciones y apenas un rastro de capa metálica, para que articule como una persona |
+| Melódica | La curva de entonación se amplía con Praat (PSOLA): las subidas suben más y las bajadas bajan más, sin tocar timbre ni ritmo. Factor 1,4 en español (de 8,4 a 11,3 semitonos de rango) y 1,6 en inglés (de 7,2 a 8,8) |
+| Tenebrosa | Una sombra una octava abajo, agudos oscurecidos y una cola larga y oscura detrás de la voz, como una sala grande |
+
+Subir `noise_scale` en Piper no la hace más melódica, solo más aleatoria: en las pruebas el rango de entonación no creció (en inglés incluso bajó). Por eso la melodía se trabaja después, con Praat.
+
 ## Procesamiento
 
 | Capa | Qué hace |
 |---|---|
-| Voz principal | Tono 0,66 en español y 0,84 en inglés (de 3 a 7 semitonos abajo), con los formantes desplazados: un cuerpo más grande, no una cinta lenta |
-| Doble de octava | La misma voz una octava abajo, formantes preservados, filtrada a 1 kHz, al 30 % |
-| Capa metálica | Filtro de peine con ecos de 4, 7 y 11 ms sobre los agudos, al 16 % |
-| Sala | Reflexiones tempranas de 29, 47 y 71 ms, cortas y duras |
-| Ecualización | +3,5 dB en 110 Hz, −3 dB en 400 Hz, +2,5 dB en 2,8 kHz |
+| Entonación | Contorno de tono ampliado alrededor de su media (`MELODY`) |
+| Voz principal | Tono bajado según `PITCH`, formantes desplazados |
+| Sombra de octava | La misma voz una octava abajo, formantes preservados, filtrada a 1 kHz, al 20 % |
+| Capa metálica | Filtro de peine con ecos de 4, 7 y 11 ms sobre los agudos, al 6 % |
+| Ecualización | +3,5 dB en 110 Hz, −3 dB en 400 Hz, +2 dB en 2,8 kHz, −4 dB por encima de 5 kHz |
+| Sala | Reflexiones tempranas de 29, 47 y 71 ms |
+| Cola | Ecos de 110 a 500 ms, filtrados entre 150 Hz y 2,6 kHz, al 22 % |
 | Saturación | Tanh suave |
 | Nivel | −19 dBFS de RMS en la parte hablada, picos por debajo de −1,5 dBFS |
 
-Todo vive en `FX`, `PITCH` y `SYNTH` al inicio de `generate.py`. Cambiar un valor y volver a correr el script regenera todos los clips.
+Todo vive en `SYNTH`, `MELODY`, `SENTENCE_PAUSE`, `FX` y `PITCH` al inicio de `generate.py`. Cambiar un valor y volver a correr el script regenera los clips afectados.
 
 ## Voces
 
@@ -31,8 +46,8 @@ Elegidas entre voces masculinas de licencia abierta, midiendo dos cosas: el tono
 
 | Idioma | Voz | Licencia del dataset | Tono seco → procesado |
 |---|---|---|---|
-| Español | `es_MX-claude-high` | Apache-2.0 | 182 → ~121 Hz (factor 0,66) |
-| Inglés | `en_US-joe-medium` | CC0 | 99 → ~90 Hz (factor 0,84) |
+| Español | `es_MX-claude-high` | Apache-2.0 | 182 → ~139 Hz (factor 0,74) |
+| Inglés | `en_US-joe-medium` | CC0 | 99 → ~95 Hz (factor 0,92) |
 
 **Cómo se eligió el español.** Una primera pasada con `ald` dio un 55 % de WER en los clips procesados. Para separar qué tenía la culpa, la voz o los efectos, se midieron las mismas 18 frases (navegación, reacciones, habilidades) con cada voz, en seco y con variantes de la cadena:
 
@@ -50,7 +65,7 @@ La culpa era de la voz: `ald` ya se entiende mal en seco. `claude` es la más cl
 | Mezcla ligera, 0,66 | 10,9 % | 121 Hz |
 | Mezcla media, 0,62 | 15,7 % | 115 Hz |
 
-Se quedó en 0,66 con la cadena completa: más abajo, las palabras empiezan a emborronarse. La diferencia entre variantes cercanas (±5 %) está dentro del ruido de 18 frases.
+Esa búsqueda dejó la primera versión en 0,66 (~121 Hz): más abajo, las palabras empiezan a emborronarse. El carácter actual, semigrave, usa 0,74. La diferencia entre variantes cercanas (±5 %) está dentro del ruido de 18 frases.
 
 Se descartaron `en_US-ryan-high` (CC BY-NC-SA: no comercial) y `en_GB-alan-medium` (licencia sin especificar).
 

@@ -1,5 +1,5 @@
 """Pre-renders A.E.G.I.S.'s voice: every line it can say, synthesised with an open Piper
-voice and processed into something colder and deeper, so the page plays a small clip
+voice, shaped into a dark, mid-low and melodic character, so the page plays a small clip
 instead of the browser's own speech engine.
 
   npm run aegis:voice                 lines.json (from the code), then render what changed
@@ -43,21 +43,33 @@ CANDIDATES = {
     "en": ["en_US-joe-medium", "en_US-john-medium", "en_US-norman-medium"],
 }
 
-# A little slower than natural: a machine that weighs its words.
-SYNTH = {"length_scale": 1.1}
+# The character: dark, mid-low, eloquent and melodic. Slower than natural, with more
+# intonation than each voice's default (noise_scale) and a freer rhythm (noise_w),
+# so it phrases rather than recites.
+SYNTH = {
+    "es_MX-claude-high": {"length_scale": 1.12, "noise_scale": 0.8, "noise_w_scale": 0.9},
+    "en_US-joe-medium": {"length_scale": 1.12},
+}
+# How much wider the intonation is made than the voice's own (1 = untouched), with Praat:
+# rises rise further and falls fall further, timbre and timing intact.
+MELODY = {"es_MX-claude-high": 1.4, "en_US-joe-medium": 1.6}
+# Silence between sentences: room for each line to land.
+SENTENCE_PAUSE = 0.32
 
-# The character: pitched down with the formants (a bigger body, not a sped-down tape),
-# an octave-down double underneath, a thin metallic comb, and a short hard room.
+# Pitched down with the formants (a bigger body, not a sped-down tape), an octave-down
+# shadow underneath, a trace of metal, a short room and a long dark hall behind it.
 FX = {
-    "octave": 0.30,  # level of the double an octave below
-    "metal": 0.16,  # level of the comb-filtered layer
-    "room": 0.10,  # level of the early reflections
-    "drive": 1.35,  # soft saturation before the final level
+    "octave": 0.20,  # level of the double an octave below
+    "metal": 0.06,  # level of the comb-filtered layer
+    "room": 0.08,  # level of the early reflections
+    "hall": 0.22,  # level of the long, low-passed tail
+    "dark": -4.0,  # dB above 5 kHz
+    "drive": 1.25,  # soft saturation before the final level
 }
 
-# Pitch factor per voice, as low as each goes before words start to blur (measured
-# with Whisper): about 121 Hz and 90 Hz after processing, from 182 Hz and 99 Hz dry.
-PITCH = {"es_MX-claude-high": 0.66, "en_US-joe-medium": 0.84}
+# Pitch factor per voice: mid-low, about 135 Hz and 91 Hz after processing, from
+# 182 Hz and 99 Hz dry.
+PITCH = {"es_MX-claude-high": 0.74, "en_US-joe-medium": 0.92}
 DEFAULT_PITCH = 0.84
 
 TARGET_RMS_DB = -19.0  # loudness of the speech itself, measured where there is speech
@@ -78,8 +90,13 @@ def fx_graph(fx: dict, p: float) -> str:
             "highpass=f=45,"
             "equalizer=f=110:t=q:w=0.9:g=3.5,"
             "equalizer=f=400:t=q:w=1.2:g=-3,"
-            "equalizer=f=2800:t=q:w=1.0:g=2.5,"
+            "equalizer=f=2800:t=q:w=1.0:g=2,"
+            f"treble=g={fx['dark']}:f=5000,"
             f"aecho=1:1:29|47|71:{fx['room']}|{fx['room'] * 0.7:.3f}|{fx['room'] * 0.45:.3f},"
+            "asplit=2[dry][send]",
+            # The hall: sparse late echoes, darker the later they come.
+            f"[send]aecho=1:1:110|170|250|360|500:0.5|0.38|0.28|0.2|0.13,lowpass=f=2600,highpass=f=150,volume={fx['hall']}[hall]",
+            "[dry][hall]amix=inputs=2:normalize=0,"
             f"volume={fx['drive']},asoftclip=type=tanh,volume={1 / fx['drive']:.3f}[out]",
         ]
     )
@@ -106,17 +123,43 @@ def piper_voice(name: str):
     return _voices[name]
 
 
-def synthesize(text: str, voice: str) -> tuple[np.ndarray, int]:
+def synthesize(text: str, voice: str, synth: dict | None = None) -> tuple[np.ndarray, int]:
     from piper import SynthesisConfig
 
     v = piper_voice(voice)
-    chunks = list(v.synthesize(text, SynthesisConfig(**SYNTH)))
-    audio = np.concatenate([c.audio_int16_array for c in chunks]).astype(np.float32) / 32768
-    return audio, chunks[0].sample_rate
+    chunks = list(v.synthesize(text, SynthesisConfig(**(synth if synth is not None else SYNTH.get(voice, {})))))
+    rate = chunks[0].sample_rate
+    pause = np.zeros(int(SENTENCE_PAUSE * rate), dtype=np.float32)
+    parts = []
+    for i, c in enumerate(chunks):
+        if i:
+            parts.append(pause)
+        parts.append(c.audio_int16_array.astype(np.float32) / 32768)
+    return np.concatenate(parts), rate
 
 
-def process(audio: np.ndarray, rate: int, fx: dict | None, pitch: float = DEFAULT_PITCH) -> np.ndarray:
-    """Effects (if any), then trimmed and levelled so every line sits at the same loudness."""
+def intonate(audio: np.ndarray, rate: int, k: float) -> np.ndarray:
+    """Widens the pitch contour around its median by `k` (on a log scale), by PSOLA."""
+    if k == 1:
+        return audio
+    import parselmouth
+    from parselmouth.praat import call
+
+    sound = parselmouth.Sound(audio.astype(np.float64), sampling_frequency=rate)
+    manipulation = call(sound, "To Manipulation", 0.01, 60, 400)
+    tier = call(manipulation, "Extract pitch tier")
+    if call(tier, "Get number of points") < 2:
+        return audio
+    ref = call(tier, "Get mean (curve)", 0, 0)
+    call(tier, "Formula", f"{ref} * (self / {ref}) ^ {k}")
+    call([manipulation, tier], "Replace pitch tier")
+    out = call(manipulation, "Get resynthesis (overlap-add)")
+    return out.values[0].astype(np.float32)
+
+
+def process(audio: np.ndarray, rate: int, fx: dict | None, pitch: float = DEFAULT_PITCH, melody: float = 1.0) -> np.ndarray:
+    """Intonation, effects (if any), then trimmed and levelled so every line sits at the same loudness."""
+    audio = intonate(audio, rate, melody)
     if fx:
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / "in.wav"
@@ -144,7 +187,7 @@ def trim(audio: np.ndarray) -> np.ndarray:
     if not len(loud):
         return audio
     start = max(0, loud[0] * size - int(0.03 * RATE))
-    end = min(len(audio), (loud[-1] + 1) * size + int(0.25 * RATE))  # keep the room's tail
+    end = min(len(audio), (loud[-1] + 1) * size + int(0.6 * RATE))  # keep the hall's tail
     return audio[start:end]
 
 
@@ -179,7 +222,7 @@ def encode_mp3(audio: np.ndarray, path: Path) -> None:
 
 
 def version(line: dict, voice: str) -> str:
-    recipe = json.dumps([line["say"], voice, SYNTH, FX, PITCH.get(voice, DEFAULT_PITCH), TARGET_RMS_DB, PEAK_DB, MP3_BITRATE, RATE], sort_keys=True, ensure_ascii=False)
+    recipe = json.dumps([line["say"], voice, SYNTH.get(voice, {}), MELODY.get(voice, 1.0), SENTENCE_PAUSE, FX, PITCH.get(voice, DEFAULT_PITCH), TARGET_RMS_DB, PEAK_DB, MP3_BITRATE, RATE], sort_keys=True, ensure_ascii=False)
     return hashlib.sha1(recipe.encode()).hexdigest()[:8]
 
 
@@ -210,7 +253,8 @@ def render() -> None:
 
     def finish(job):
         line, v, audio, rate = job
-        out = process(audio, rate, FX, PITCH.get(VOICES[line["lang"]], DEFAULT_PITCH))
+        voice = VOICES[line["lang"]]
+        out = process(audio, rate, FX, PITCH.get(voice, DEFAULT_PITCH), MELODY.get(voice, 1.0))
         encode_mp3(out, OUT / line["lang"] / f"{line['key']}.mp3")
         return line, v, round(len(out) / RATE * 1000)
 
@@ -331,7 +375,7 @@ def audition() -> None:
             f0d, f0f, wd, wf = [], [], [], []
             for i, line in enumerate(samples(lines, lang)):
                 audio, rate = synthesize(line["say"], name)
-                dry, wet = process(audio, rate, None), process(audio, rate, FX, PITCH.get(name, DEFAULT_PITCH))
+                dry, wet = process(audio, rate, None), process(audio, rate, FX, PITCH.get(name, DEFAULT_PITCH), MELODY.get(name, 1.0))
                 base = AUDITION / lang / f"{name}_{i}"
                 encode_mp3(dry, base.with_name(base.name + "_dry.mp3"))
                 encode_mp3(wet, base.with_name(base.name + "_fx.mp3"))
