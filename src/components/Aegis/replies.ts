@@ -199,11 +199,12 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
       };
 
     // ── Knowledge ─────────────────────────────────────────────────────────
+    // Bio.intro in his own words, retold in the third person and kept plain.
     case 'about':
       return {
         text: es
-          ? `${Bio.name} es ${Bio.role} en ${Bio.company}, donde ${thirdPerson(Bio.lead)} ${thirdPerson(Bio.description)}`
-          : `${Bio.name} is a ${Bio.role} at ${Bio.company}, where ${thirdPerson(Bio.lead)} ${thirdPerson(Bio.description)}`,
+          ? `${Bio.name} es una persona motivada y versátil, siempre dispuesta a enfrentar nuevos retos. Le apasiona aprender, busca crecer en todos los sentidos y lo hace con actitud positiva y mentalidad de crecimiento.`
+          : `${Bio.name} is a motivated and versatile person, always willing to take on new challenges. He loves to learn, wants to grow in every sense, and does it with a positive attitude and a growth mindset.`,
         tools: [],
       };
     case 'current_role': {

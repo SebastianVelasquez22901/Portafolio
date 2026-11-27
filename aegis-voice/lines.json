@@ -225,9 +225,9 @@
   },
   {
     "lang": "en",
-    "key": "9d9034dd",
-    "text": "Sebastian Velasquez is a Senior AI Developer at Steamops, where he builds AI voice agents that understand context and connect in real time with CRMs, VoIP and Twilio. He also builds full-stack applications end to end, from the database to the interface, with Python, NestJS, Next.js and .NET.",
-    "say": "Sebastian Velaskez is a Senior AI Developer at Steam ops, where he builds AI voice agents that understand context and connect in real time with CRMs, VoIP and Twilio. He also builds full-stack applications end to end, from the database to the interface, with Python, Nest J S, Next J S and .NET.",
+    "key": "99e11e4f",
+    "text": "Sebastian Velasquez is a motivated and versatile person, always willing to take on new challenges. He loves to learn, wants to grow in every sense, and does it with a positive attitude and a growth mindset.",
+    "say": "Sebastian Velaskez is a motivated and versatile person, always willing to take on new challenges. He loves to learn, wants to grow in every sense, and does it with a positive attitude and a growth mindset.",
     "from": "reply.about"
   },
   {
@@ -1450,9 +1450,9 @@
   },
   {
     "lang": "es",
-    "key": "d4a1781d",
-    "text": "Sebastian Velasquez es Senior AI Developer en Steamops, donde construye agentes de voz con IA que entienden el contexto y se conectan en tiempo real con CRM, VoIP y Twilio. También desarrolla aplicaciones full stack de punta a punta, de la base de datos a la interfaz, con Python, NestJS, Next.js y .NET.",
-    "say": "Sebastián Velásquez es Sínior Ei Ai Divéloper en Stímops, donde construye agentes de voz con i a que entienden el contexto y se conectan en tiempo real con ce erre eme, vóip y Tuílio. También desarrolla aplicaciones ful stak de punta a punta, de la base de datos a la interfaz, con Páiton, Nest yei es, Next yei es y .NET.",
+    "key": "bf96e449",
+    "text": "Sebastian Velasquez es una persona motivada y versátil, siempre dispuesta a enfrentar nuevos retos. Le apasiona aprender, busca crecer en todos los sentidos y lo hace con actitud positiva y mentalidad de crecimiento.",
+    "say": "Sebastián Velásquez es una persona motivada y versátil, siempre dispuesta a enfrentar nuevos retos. Le apasiona aprender, busca crecer en todos los sentidos y lo hace con actitud positiva y mentalidad de crecimiento.",
     "from": "reply.about"
   },
   {
