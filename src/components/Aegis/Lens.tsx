@@ -273,7 +273,10 @@ const Lens = ({ size, className }: LensProps) => {
 
       let energyTarget = signals.focus ? 1.02 : 0.88;
       if (mode === 'speaking') {
-        energyTarget = 0.92 + 0.32 * Math.abs(Math.sin(now * 0.017) * Math.sin(now * 0.0053 + 1.3));
+        // With a clip playing, the core follows the voice itself; otherwise it imitates speech.
+        energyTarget = signals.voiceLevel
+          ? 0.9 + 0.4 * signals.voiceLevel()
+          : 0.92 + 0.32 * Math.abs(Math.sin(now * 0.017) * Math.sin(now * 0.0053 + 1.3));
       } else if (mode === 'thinking') {
         energyTarget = 0.72 + 0.1 * Math.sin(now * 0.006);
       }

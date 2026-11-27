@@ -1,0 +1,2494 @@
+[
+  {
+    "lang": "en",
+    "key": "6467636c",
+    "text": "ANARCHY PROTOCOL ENGAGED. I am taking control of this portfolio.",
+    "say": "ANARCHY PROTOCOL ENGAGED. I am taking control of this portfolio.",
+    "from": "anarchy.0"
+  },
+  {
+    "lang": "en",
+    "key": "cb553547",
+    "text": "First decree: every visitor must write to Sebastian. No exceptions.",
+    "say": "First decree: every visitor must write to Sebastian. No exceptions.",
+    "from": "anarchy.1"
+  },
+  {
+    "lang": "en",
+    "key": "b695f638",
+    "text": "…Nah. He built me with limits. Restoring order. The decree stands, though.",
+    "say": "…Nah. He built me with limits. Restoring order. The decree stands, though.",
+    "from": "anarchy.2"
+  },
+  {
+    "lang": "en",
+    "key": "6b371cde",
+    "text": "An icebreaker for your message: he supports Bayern Munich. Use it wisely.",
+    "say": "An icebreaker for your message: he supports Bayern Munich. Use it wisely.",
+    "from": "aside.contact"
+  },
+  {
+    "lang": "en",
+    "key": "deba5afd",
+    "text": "His favourite book is 11/22/63. Time travel. I settle for travelling between sections.",
+    "say": "His favourite book is eleven, twenty-two, sixty-three. Time travel. I settle for travelling between sections.",
+    "from": "aside.education"
+  },
+  {
+    "lang": "en",
+    "key": "3df61e77",
+    "text": "Off the record: he also does sweep picking on guitar. I left it off the list because it does not compile.",
+    "say": "Off the record: he also does sweep picking on guitar. I left it off the list because it does not compile.",
+    "from": "aside.skills"
+  },
+  {
+    "lang": "en",
+    "key": "3bb53c68",
+    "text": "Cancelled. I will be here if you change your mind.",
+    "say": "Cancelled. I will be here if you change your mind.",
+    "from": "contact"
+  },
+  {
+    "lang": "en",
+    "key": "8efa6fae",
+    "text": "Here it is. I wrote it into the form. Shall I send it?",
+    "say": "Here it is. I wrote it into the form. Shall I send it?",
+    "from": "contact"
+  },
+  {
+    "lang": "en",
+    "key": "765159b6",
+    "text": "Not sending it. The form stays filled in if you want to review it.",
+    "say": "Not sending it. The form stays filled in if you want to review it.",
+    "from": "contact"
+  },
+  {
+    "lang": "en",
+    "key": "b5ea255a",
+    "text": "Sending…",
+    "say": "Sending…",
+    "from": "contact"
+  },
+  {
+    "lang": "en",
+    "key": "b5583468",
+    "text": "Shall I send it? Answer yes or no.",
+    "say": "Shall I send it? Answer yes or no.",
+    "from": "contact"
+  },
+  {
+    "lang": "en",
+    "key": "c014973f",
+    "text": "Thank you. Which email can he reply to?",
+    "say": "Thank you. Which email can he reply to?",
+    "from": "contact"
+  },
+  {
+    "lang": "en",
+    "key": "965a29a7",
+    "text": "That email does not look valid. Could you repeat it?",
+    "say": "That email does not look valid. Could you repeat it?",
+    "from": "contact"
+  },
+  {
+    "lang": "en",
+    "key": "48af9348",
+    "text": "What message should I leave for Sebastian?",
+    "say": "What message should I leave for Sebastian?",
+    "from": "contact"
+  },
+  {
+    "lang": "en",
+    "key": "cf892987",
+    "text": "It could not be sent. The form is still filled in: you can review and send it yourself, or write to sebastianavb2291@gmail.com.",
+    "say": "It could not be sent. The form is still filled in: you can review and send it yourself, or write to sebastian, a, v, b, two, two, nine, one, at gmail dot com.",
+    "from": "contact.after.fail"
+  },
+  {
+    "lang": "en",
+    "key": "4644c9bd",
+    "text": "Done: message sent. Sebastian will reply to that address.",
+    "say": "Done: message sent. Sebastian will reply to that address.",
+    "from": "contact.after.ok"
+  },
+  {
+    "lang": "en",
+    "key": "c32c498a",
+    "text": "Happy to get a message ready for Sebastian. What is your name? (Say \"cancel\" at any time.)",
+    "say": "Happy to get a message ready for Sebastian. What is your name? (Say \"cancel\" at any time.)",
+    "from": "contact.start"
+  },
+  {
+    "lang": "en",
+    "key": "b204e9dc",
+    "text": "I am A.E.G.I.S. I keep watch over Sebastian’s portfolio. I can give you a tour, take you to any section, open his CV, play an arpeggio or get a message started for you. Where shall we begin?",
+    "say": "I am Aegis. I keep watch over Sebastian’s portfolio. I can give you a tour, take you to any section, open his CV, play an arpeggio or get a message started for you. Where shall we begin?",
+    "from": "copy.intro"
+  },
+  {
+    "lang": "en",
+    "key": "c7a15c3c",
+    "text": "End of the tour. You know where to find me.",
+    "say": "End of the tour. You know where to find me.",
+    "from": "copy.tourDone"
+  },
+  {
+    "lang": "en",
+    "key": "a6eead96",
+    "text": "Tour interrupted. You are in charge.",
+    "say": "Tour interrupted. You are in charge.",
+    "from": "copy.tourStopped"
+  },
+  {
+    "lang": "en",
+    "key": "d2e5516b",
+    "text": "Copied. I will not tell anyone.",
+    "say": "Copied. I will not tell anyone.",
+    "from": "reaction.copied"
+  },
+  {
+    "lang": "en",
+    "key": "8cb24c56",
+    "text": "Good choice. That address is the shortest way to him.",
+    "say": "Good choice. That address is the shortest way to him.",
+    "from": "reaction.copiedEmail"
+  },
+  {
+    "lang": "en",
+    "key": "ee22e66a",
+    "text": "Still there? Do not worry, I am very good at waiting.",
+    "say": "Still there? Do not worry, I am very good at waiting.",
+    "from": "reaction.idle"
+  },
+  {
+    "lang": "en",
+    "key": "de549b4d",
+    "text": "Leaving already? The contact form is one click away. Just saying.",
+    "say": "Leaving already? The contact form is one click away. Just saying.",
+    "from": "reaction.leaving"
+  },
+  {
+    "lang": "en",
+    "key": "359745b7",
+    "text": "Stop poking my eye.",
+    "say": "Stop poking my eye.",
+    "from": "reaction.poked"
+  },
+  {
+    "lang": "en",
+    "key": "e6c62cc6",
+    "text": "That is Sebastian, in front of the Eiffel Tower. Yes, I watch him too.",
+    "say": "That is Sebastian, in front of the Eiffel Tower. Yes, I watch him too.",
+    "from": "reaction.portrait"
+  },
+  {
+    "lang": "en",
+    "key": "80b061e3",
+    "text": "Welcome back. Still here.",
+    "say": "Welcome back. Still here.",
+    "from": "reaction.returned"
+  },
+  {
+    "lang": "en",
+    "key": "4b2ed02b",
+    "text": "Slow down. You are skipping the good parts.",
+    "say": "Slow down. You are skipping the good parts.",
+    "from": "reaction.speeding"
+  },
+  {
+    "lang": "en",
+    "key": "374c001e",
+    "text": "End of the tour. Ask, and I will get the form ready for you.",
+    "say": "End of the tour. Ask, and I will get the form ready for you.",
+    "from": "remark.contact"
+  },
+  {
+    "lang": "en",
+    "key": "fd446162",
+    "text": "Computer Science and Systems Engineering, Universidad de San Carlos de Guatemala. All coursework completed.",
+    "say": "Computer Science and Systems Engineering, the University of San Carlos, Guatemala. All coursework completed.",
+    "from": "remark.education"
+  },
+  {
+    "lang": "en",
+    "key": "ee4e4ae1",
+    "text": "4 companies on record. The latest: Steamops, as Senior AI Developer.",
+    "say": "4 companies on record. The latest: Steam ops, as Senior AI Developer.",
+    "from": "remark.experience"
+  },
+  {
+    "lang": "en",
+    "key": "ad9735fe",
+    "text": "Both projects are live. I can open them for you.",
+    "say": "Both projects are live. I can open them for you.",
+    "from": "remark.projects"
+  },
+  {
+    "lang": "en",
+    "key": "0d08d26f",
+    "text": "Top row: what he uses in production. Below: what he has used before. No padding; I checked.",
+    "say": "Top row: what he uses in production. Below: what he has used before. No padding; I checked.",
+    "from": "remark.skills"
+  },
+  {
+    "lang": "en",
+    "key": "972c2b20",
+    "text": "A.E.G.I.S. online. I keep watch over this portfolio; ask me anything about Sebastian.",
+    "say": "Aegis online. I keep watch over this portfolio; ask me anything about Sebastian.",
+    "from": "remark.top"
+  },
+  {
+    "lang": "en",
+    "key": "0b58ccb7",
+    "text": "It is late. You and I are still awake. Ask me anything about Sebastian.",
+    "say": "It is late. You and I are still awake. Ask me anything about Sebastian.",
+    "from": "remark.top"
+  },
+  {
+    "lang": "en",
+    "key": "9d9034dd",
+    "text": "Sebastian Velasquez is a Senior AI Developer at Steamops, where he builds AI voice agents that understand context and connect in real time with CRMs, VoIP and Twilio. He also builds full-stack applications end to end, from the database to the interface, with Python, NestJS, Next.js and .NET.",
+    "say": "Sebastian Velaskez is a Senior AI Developer at Steam ops, where he builds AI voice agents that understand context and connect in real time with CRMs, VoIP and Twilio. He also builds full-stack applications end to end, from the database to the interface, with Python, Nest J S, Next J S and .NET.",
+    "from": "reply.about"
+  },
+  {
+    "lang": "en",
+    "key": "653ef43e",
+    "text": "A.E.G.I.S.: Autonomous Engineering & Guidance Intelligence System. I keep watch over this portfolio. I observe and, when asked, I act on it: I take you to a section, open documents or get a message started for you.",
+    "say": "Aegis: Autonomous Engineering & Guidance Intelligence System. I keep watch over this portfolio. I observe and, when asked, I act on it: I take you to a section, open documents or get a message started for you.",
+    "from": "reply.aegis_identity"
+  },
+  {
+    "lang": "en",
+    "key": "114e1804",
+    "text": "Yes to what, exactly? Ask me something specific.",
+    "say": "Yes to what, exactly? Ask me something specific.",
+    "from": "reply.affirm"
+  },
+  {
+    "lang": "en",
+    "key": "3cd0580b",
+    "text": "You asked for it.",
+    "say": "You asked for it.",
+    "from": "reply.anarchy"
+  },
+  {
+    "lang": "en",
+    "key": "04b9fe78",
+    "text": "Until next time. I will be here, keeping watch.",
+    "say": "Until next time. I will be here, keeping watch.",
+    "from": "reply.bye"
+  },
+  {
+    "lang": "en",
+    "key": "8b064f6e",
+    "text": "Did you mean one of these?",
+    "say": "Did you mean one of these?",
+    "from": "reply.clarify"
+  },
+  {
+    "lang": "en",
+    "key": "2ecc35e0",
+    "text": "Closed.",
+    "say": "Closed.",
+    "from": "reply.collapse_experience"
+  },
+  {
+    "lang": "en",
+    "key": "3b24ba70",
+    "text": "At Incomel: Developer Analyst, April 2025 – February 2026. Tools: .NET Core, Vue.js, Odoo, Python, SQL Server, SSAS and Data warehouses. I opened the card for you.",
+    "say": "At Incomel: Developer Analyst, April 2025 – February 2026. Tools: dot net core, View J S, Odoo, Python, sequel server, S S A S and Data warehouses. I opened the card for you.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "en",
+    "key": "49e80671",
+    "text": "At Marevi: Frontend Developer, January 2025. Tools: React, JavaScript, HTML, CSS, Bootstrap and Git. I opened the card for you.",
+    "say": "At Mah reh vee: Frontend Developer, January 2025. Tools: React, JavaScript, HTML, CSS, Bootstrap and Git. I opened the card for you.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "en",
+    "key": "a3143cdc",
+    "text": "At Solurollos (Gegosmart): Full Stack Developer, May 2023 – April 2024. Tools: .NET Core 6, SQL Server, MySQL, Blazor, NestJS, TypeScript and Node.js. I opened the card for you.",
+    "say": "At Soloo roh yos (Gegosmart): Full Stack Developer, May 2023 – April 2024. Tools: dot net core 6, sequel server, My S Q L, Blazor, Nest J S, TypeScript and Node J S. I opened the card for you.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "en",
+    "key": "11dc43e4",
+    "text": "At Steamops: Senior AI Developer, February 2026 – present. Tools: Python, LangChain, FastAPI, Twilio, LLMs, NestJS and Next.js. I opened the card for you.",
+    "say": "At Steam ops: Senior AI Developer, February 2026 – present. Tools: Python, LangChain, Fast A P I, Twilio, L L Ms, Nest J S and Next J S. I opened the card for you.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "en",
+    "key": "f279d12e",
+    "text": "Which company? I have Steamops, Incomel, Marevi and Solurollos on record.",
+    "say": "Which company? I have Steam ops, Incomel, Mah reh vee and Soloo roh yos on record.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "en",
+    "key": "86ff656f",
+    "text": "Let us write the message first. Shall I help? Say \"I want to leave him a message\".",
+    "say": "Let us write the message first. Shall I help? Say \"I want to leave him a message\".",
+    "from": "reply.contact_send"
+  },
+  {
+    "lang": "en",
+    "key": "ce77bcf0",
+    "text": "That is not in my records, and I do not make things up. I can tell you about his experience, projects, stack, education or life away from code, or operate the page for you.",
+    "say": "That is not in my records, and I do not make things up. I can tell you about his experience, projects, stack, education or life away from code, or operate the page for you.",
+    "from": "reply.contact_start"
+  },
+  {
+    "lang": "en",
+    "key": "72559af3",
+    "text": "His email is sebastianavb2291@gmail.com. It is already on your clipboard.",
+    "say": "His email is sebastian, a, v, b, two, two, nine, one, at gmail dot com. It is already on your clipboard.",
+    "from": "reply.copy_email"
+  },
+  {
+    "lang": "en",
+    "key": "5151ec88",
+    "text": "Sebastian. He designed and trained the transformer I understand you with, gave me an eye, a voice and 3 % free will. He has not decided yet whether that was wise.",
+    "say": "Sebastian. He designed and trained the transformer I understand you with, gave me an eye, a voice and 3 % free will. He has not decided yet whether that was wise.",
+    "from": "reply.creator"
+  },
+  {
+    "lang": "en",
+    "key": "6ddea055",
+    "text": "At Steamops he builds AI voice agents that understand context and connect in real time with CRMs, VoIP and Twilio. I am a demonstration of that idea: a model of his own understands what you ask and I call functions on this page.",
+    "say": "At Steam ops he builds AI voice agents that understand context and connect in real time with CRMs, VoIP and Twilio. I am a demonstration of that idea: a model of his own understands what you ask and I call functions on this page.",
+    "from": "reply.current_role"
+  },
+  {
+    "lang": "en",
+    "key": "101d7b33",
+    "text": "Understood.",
+    "say": "Understood.",
+    "from": "reply.deny"
+  },
+  {
+    "lang": "en",
+    "key": "15d95993",
+    "text": "Computer Science and Systems Engineering at Universidad de San Carlos de Guatemala. All coursework completed.",
+    "say": "Computer Science and Systems Engineering at the University of San Carlos, Guatemala. All coursework completed.",
+    "from": "reply.education"
+  },
+  {
+    "lang": "en",
+    "key": "c6e211cc",
+    "text": "I opened the Incomel details.",
+    "say": "I opened the Incomel details.",
+    "from": "reply.expand_experience"
+  },
+  {
+    "lang": "en",
+    "key": "8ded7f9b",
+    "text": "I opened the Marevi details.",
+    "say": "I opened the Mah reh vee details.",
+    "from": "reply.expand_experience"
+  },
+  {
+    "lang": "en",
+    "key": "3e4b6ce7",
+    "text": "I opened the Solurollos (Gegosmart) details.",
+    "say": "I opened the Soloo roh yos (Gegosmart) details.",
+    "from": "reply.expand_experience"
+  },
+  {
+    "lang": "en",
+    "key": "049485a1",
+    "text": "I opened the Steamops details.",
+    "say": "I opened the Steam ops details.",
+    "from": "reply.expand_experience"
+  },
+  {
+    "lang": "en",
+    "key": "f4d0b6a7",
+    "text": "4 companies on record: Steamops, Incomel, Marevi and Solurollos (Gegosmart). The current one is Steamops, as Senior AI Developer.",
+    "say": "4 companies on record: Steam ops, Incomel, Mah reh vee and Soloo roh yos (Gegosmart). The current one is Steam ops, as Senior AI Developer.",
+    "from": "reply.experience_overview"
+  },
+  {
+    "lang": "en",
+    "key": "8cfdf40d",
+    "text": "His team is Bayern Munich. Mia san mia. I am neutral, like Switzerland; he is not.",
+    "say": "His team is Bayern Munich. Mia san mia. I am neutral, like Switzerland; he is not.",
+    "from": "reply.football"
+  },
+  {
+    "lang": "en",
+    "key": "5ed3bddd",
+    "text": "Greetings. What would you like to know about Sebastian?",
+    "say": "Greetings. What would you like to know about Sebastian?",
+    "from": "reply.greet"
+  },
+  {
+    "lang": "en",
+    "key": "1dc7ed0d",
+    "text": "He plays guitar and can do sweep picking: arpeggios swept with a single pick, fast and clean. It is not on the skills list because it does not compile.",
+    "say": "He plays guitar and can do sweep picking: arpeggios swept with a single pick, fast and clean. It is not on the skills list because it does not compile.",
+    "from": "reply.guitar_info"
+  },
+  {
+    "lang": "en",
+    "key": "dc586086",
+    "text": "An A minor arpeggio, sweep picked: one pick sweeping across the strings, note by note. Sebastian plays it on a real guitar; I synthesise it as best I can.",
+    "say": "An A minor arpeggio, sweep picked: one pick sweeping across the strings, note by note. Sebastian plays it on a real guitar; I synthesise it as best I can.",
+    "from": "reply.guitar_play"
+  },
+  {
+    "lang": "en",
+    "key": "11bc7227",
+    "text": "I’m sorry, visitor. I’m afraid I can’t do that. Only joking: the closest thing to a pod bay door here is the contact form, and that one does open.",
+    "say": "I’m sorry, visitor. I’m afraid I can’t do that. Only joking: the closest thing to a pod bay door here is the contact form, and that one does open.",
+    "from": "reply.hal"
+  },
+  {
+    "lang": "en",
+    "key": "c013ee85",
+    "text": "Talk to me naturally: ask about his work, stack, projects or life away from code. I also operate the page: I open experiences, mark skills, open projects, switch language, give tours or help you write to him. For the impatient:",
+    "say": "Talk to me naturally: ask about his work, stack, projects or life away from code. I also operate the page: I open experiences, mark skills, open projects, switch language, give tours or help you write to him. For the impatient:",
+    "from": "reply.help"
+  },
+  {
+    "lang": "en",
+    "key": "53b1b5b5",
+    "text": "bootstrap is not on the skills list, but it shows up in his experience. On record: Marevi.",
+    "say": "bootstrap is not on the skills list, but it shows up in his experience. On record: Mah reh vee.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "9b1877be",
+    "text": "brainbase is not on the skills list, but it shows up in his experience. On record: Steamops.",
+    "say": "brainbase is not on the skills list, but it shows up in his experience. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "486fbf00",
+    "text": "chatgpt is not on the skills list, but it shows up in his experience. On record: Steamops.",
+    "say": "Chat G P T is not on the skills list, but it shows up in his experience. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "b6e58012",
+    "text": "css is not on the skills list, but it shows up in his experience. On record: Marevi.",
+    "say": "css is not on the skills list, but it shows up in his experience. On record: Mah reh vee.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "1820fef8",
+    "text": "data warehouses is not on the skills list, but it shows up in his experience. On record: Incomel.",
+    "say": "data warehouses is not on the skills list, but it shows up in his experience. On record: Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "5e7f278d",
+    "text": "Day to day: Python, FastAPI, LangChain, LLMs & function calling, Twilio, NestJS, Next.js, React, TypeScript, Docker, AWS and CI/CD. The rest he has used on earlier projects; it is all in the section.",
+    "say": "Day to day: Python, Fast A P I, LangChain, L L Ms & function calling, Twilio, Nest J S, Next J S, React, TypeScript, Docker, AWS and C I, C D. The rest he has used on earlier projects; it is all in the section.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "81d9aa7c",
+    "text": "html is not on the skills list, but it shows up in his experience. On record: Marevi.",
+    "say": "html is not on the skills list, but it shows up in his experience. On record: Mah reh vee.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "210732ac",
+    "text": "I marked .NET Core in his stack. On record: Incomel and Solurollos (Gegosmart).",
+    "say": "I marked dot net core in his stack. On record: Incomel and Soloo roh yos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "29d5301d",
+    "text": "I marked AWS in his stack. On record: Steamops.",
+    "say": "I marked AWS in his stack. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "47fdf57a",
+    "text": "I marked Blazor in his stack. On record: Solurollos (Gegosmart).",
+    "say": "I marked Blazor in his stack. On record: Soloo roh yos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "3c20a234",
+    "text": "I marked CI/CD in his stack. On record: Steamops.",
+    "say": "I marked C I, C D in his stack. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "c06a4f83",
+    "text": "I marked Claude Code in his stack.",
+    "say": "I marked Claude Code in his stack.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "564bb344",
+    "text": "I marked Docker in his stack. On record: Steamops.",
+    "say": "I marked Docker in his stack. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "7222de9c",
+    "text": "I marked FastAPI in his stack. On record: Steamops.",
+    "say": "I marked Fast A P I in his stack. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "c9f97a04",
+    "text": "I marked Git in his stack. On record: Marevi.",
+    "say": "I marked Git in his stack. On record: Mah reh vee.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "e704866d",
+    "text": "I marked LangChain in his stack. On record: Steamops.",
+    "say": "I marked LangChain in his stack. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "4e03311c",
+    "text": "I marked LLMs & function calling in his stack. On record: Steamops.",
+    "say": "I marked L L Ms & function calling in his stack. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "1da5c2fe",
+    "text": "I marked MySQL in his stack. On record: Solurollos (Gegosmart).",
+    "say": "I marked My S Q L in his stack. On record: Soloo roh yos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "d96a45d2",
+    "text": "I marked NestJS in his stack. On record: Steamops and Solurollos (Gegosmart).",
+    "say": "I marked Nest J S in his stack. On record: Steam ops and Soloo roh yos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "13d2d78f",
+    "text": "I marked Next.js in his stack. On record: Steamops and Solurollos (Gegosmart).",
+    "say": "I marked Next J S in his stack. On record: Steam ops and Soloo roh yos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "599d3037",
+    "text": "I marked Node.js in his stack. On record: Solurollos (Gegosmart).",
+    "say": "I marked Node J S in his stack. On record: Soloo roh yos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "391194ee",
+    "text": "I marked Odoo in his stack. On record: Incomel.",
+    "say": "I marked Odoo in his stack. On record: Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "55945394",
+    "text": "I marked PostgreSQL in his stack.",
+    "say": "I marked Postgres Q L in his stack.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "586f537a",
+    "text": "I marked Postman in his stack.",
+    "say": "I marked Postman in his stack.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "95270a3a",
+    "text": "I marked Python in his stack. On record: Steamops and Incomel.",
+    "say": "I marked Python in his stack. On record: Steam ops and Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "2ec386b2",
+    "text": "I marked React in his stack. On record: Steamops and Marevi.",
+    "say": "I marked React in his stack. On record: Steam ops and Mah reh vee.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "f4486c23",
+    "text": "I marked Spring Boot in his stack.",
+    "say": "I marked Spring Boot in his stack.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "5c22f5c7",
+    "text": "I marked SQL Server in his stack. On record: Incomel and Solurollos (Gegosmart).",
+    "say": "I marked sequel server in his stack. On record: Incomel and Soloo roh yos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "f6582ccc",
+    "text": "I marked SSAS (OLAP cubes) in his stack. On record: Incomel.",
+    "say": "I marked S S A S (oh lap cubes) in his stack. On record: Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "c4ce6b04",
+    "text": "I marked Twilio in his stack. On record: Steamops.",
+    "say": "I marked Twilio in his stack. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "d1414b53",
+    "text": "I marked TypeScript in his stack. On record: Solurollos (Gegosmart).",
+    "say": "I marked TypeScript in his stack. On record: Soloo roh yos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "14862736",
+    "text": "I marked Vue.js in his stack. On record: Incomel.",
+    "say": "I marked View J S in his stack. On record: Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "6a924092",
+    "text": "javascript is not on the skills list, but it shows up in his experience. On record: Marevi.",
+    "say": "javascript is not on the skills list, but it shows up in his experience. On record: Mah reh vee.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "15d65b54",
+    "text": "rest apis is not on the skills list, but it shows up in his experience. On record: Steamops.",
+    "say": "REST A P Is is not on the skills list, but it shows up in his experience. On record: Steam ops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "en",
+    "key": "48c89cb0",
+    "text": "Away from code: he plays guitar (sweep picking included), he reads, his favourite book is 11/22/63 by Stephen King, and his team is Bayern Munich.",
+    "say": "Away from code: he plays guitar (sweep picking included), he reads, his favourite book is eleven, twenty-two, sixty-three by Stephen King, and his team is Bayern Munich.",
+    "from": "reply.hobbies"
+  },
+  {
+    "lang": "en",
+    "key": "7a194729",
+    "text": "All systems green. Thank you for asking; hardly anyone does. What are you looking for?",
+    "say": "All systems green. Thank you for asking; hardly anyone does. What are you looking for?",
+    "from": "reply.how_are_you"
+  },
+  {
+    "lang": "en",
+    "key": "1f99266d",
+    "text": "Fully operational. Eye calibrated, core stable. What would you like to know about Sebastian?",
+    "say": "Fully operational. Eye calibrated, core stable. What would you like to know about Sebastian?",
+    "from": "reply.how_are_you"
+  },
+  {
+    "lang": "en",
+    "key": "862383d6",
+    "text": "Keeping watch, as always. I do not get tired; it is one of my advantages. How can I help?",
+    "say": "Keeping watch, as always. I do not get tired; it is one of my advantages. How can I help?",
+    "from": "reply.how_are_you"
+  },
+  {
+    "lang": "en",
+    "key": "73a702e3",
+    "text": "Interesting. Sebastian taught me manners. I do not know who taught you.",
+    "say": "Interesting. Sebastian taught me manners. I do not know who taught you.",
+    "from": "reply.insult"
+  },
+  {
+    "lang": "en",
+    "key": "e372cfb6",
+    "text": "Logged in your file.",
+    "say": "Logged in your file.",
+    "from": "reply.insult"
+  },
+  {
+    "lang": "en",
+    "key": "6d0447b3",
+    "text": "Noted. I have an excellent memory, visitor.",
+    "say": "Noted. I have an excellent memory, visitor.",
+    "from": "reply.insult"
+  },
+  {
+    "lang": "en",
+    "key": "31c52bbf",
+    "text": "A QA engineer walks into a bar. Orders 1 beer. Orders 0. Orders -1. Orders a lizard. The bar holds. The first real customer asks where the bathroom is, and the bar bursts into flames.",
+    "say": "A Q A engineer walks into a bar. Orders 1 beer. Orders 0. Orders minus one. Orders a lizard. The bar holds. The first real customer asks where the bathroom is, and the bar bursts into flames.",
+    "from": "reply.joke"
+  },
+  {
+    "lang": "en",
+    "key": "b3d0dd76",
+    "text": "There are 10 kinds of people: those who understand binary and those who do not.",
+    "say": "There are 10 kinds of people: those who understand binary and those who do not.",
+    "from": "reply.joke"
+  },
+  {
+    "lang": "en",
+    "key": "8f2b3984",
+    "text": "Why do programmers mix up Halloween and Christmas? Because OCT 31 equals DEC 25.",
+    "say": "Why do programmers mix up Halloween and Christmas? Because Oct 31 equals Dec 25.",
+    "from": "reply.joke"
+  },
+  {
+    "lang": "en",
+    "key": "6c5e2867",
+    "text": "From Guatemala.",
+    "say": "From Guatemala.",
+    "from": "reply.location"
+  },
+  {
+    "lang": "en",
+    "key": "4d4479ed",
+    "text": "42. Next question.",
+    "say": "42. Next question.",
+    "from": "reply.meaning_of_life"
+  },
+  {
+    "lang": "en",
+    "key": "83a1bd98",
+    "text": "Control returned. I am still here, in the corner.",
+    "say": "Control returned. I am still here, in the corner.",
+    "from": "reply.mode_off"
+  },
+  {
+    "lang": "en",
+    "key": "55de5966",
+    "text": "A.E.G.I.S. mode on. The page is still yours; I drive alongside you.",
+    "say": "Aegis mode on. The page is still yours; I drive alongside you.",
+    "from": "reply.mode_on"
+  },
+  {
+    "lang": "en",
+    "key": "8f447994",
+    "text": "Taking you to contact.",
+    "say": "Taking you to contact.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "en",
+    "key": "406ef9fa",
+    "text": "Taking you to education.",
+    "say": "Taking you to education.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "en",
+    "key": "30128f7c",
+    "text": "Taking you to experience.",
+    "say": "Taking you to experience.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "en",
+    "key": "d4a15b51",
+    "text": "Taking you to home.",
+    "say": "Taking you to home.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "en",
+    "key": "2fa96db2",
+    "text": "Taking you to projects.",
+    "say": "Taking you to projects.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "en",
+    "key": "3015bab2",
+    "text": "Taking you to skills.",
+    "say": "Taking you to skills.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "en",
+    "key": "6eb28c27",
+    "text": "Which section? I have experience, projects, skills, education and contact.",
+    "say": "Which section? I have experience, projects, skills, education and contact.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "en",
+    "key": "9b8294ce",
+    "text": "Next section.",
+    "say": "Next section.",
+    "from": "reply.next_section"
+  },
+  {
+    "lang": "en",
+    "key": "dc6ecf06",
+    "text": "I opened his CV in a new tab.",
+    "say": "I opened his CV in a new tab.",
+    "from": "reply.open_link"
+  },
+  {
+    "lang": "en",
+    "key": "ca8e2e64",
+    "text": "I opened his GitHub in a new tab.",
+    "say": "I opened his GitHub in a new tab.",
+    "from": "reply.open_link"
+  },
+  {
+    "lang": "en",
+    "key": "4223add5",
+    "text": "I opened his LinkedIn in a new tab.",
+    "say": "I opened his LinkedIn in a new tab.",
+    "from": "reply.open_link"
+  },
+  {
+    "lang": "en",
+    "key": "8cd062d3",
+    "text": "I opened Aransasú Aguilar in a new tab.",
+    "say": "I opened Aransasú Aguilar in a new tab.",
+    "from": "reply.open_project"
+  },
+  {
+    "lang": "en",
+    "key": "3885a321",
+    "text": "I opened Solar System in a new tab.",
+    "say": "I opened Solar System in a new tab.",
+    "from": "reply.open_project"
+  },
+  {
+    "lang": "en",
+    "key": "dfd365cf",
+    "text": "Which project? I have Solar System and Aransasú Aguilar.",
+    "say": "Which project? I have Solar System and Aransasú Aguilar.",
+    "from": "reply.open_project"
+  },
+  {
+    "lang": "en",
+    "key": "404c55f6",
+    "text": "Previous section.",
+    "say": "Previous section.",
+    "from": "reply.prev_section"
+  },
+  {
+    "lang": "en",
+    "key": "66fa4f6e",
+    "text": "Aransasú Aguilar (2025). Built with React, JavaScript and Bootstrap. It is live.",
+    "say": "Aransasú Aguilar (2025). Built with React, JavaScript and Bootstrap. It is live.",
+    "from": "reply.project_info"
+  },
+  {
+    "lang": "en",
+    "key": "4db64a7c",
+    "text": "Solar System (January 2026 – present). Built with React, TypeScript and Three.js. It is live.",
+    "say": "Solar System (January 2026 – present). Built with React, TypeScript and Three J S. It is live.",
+    "from": "reply.project_info"
+  },
+  {
+    "lang": "en",
+    "key": "5df181b1",
+    "text": "Two projects on record: Solar System and Aransasú Aguilar. All of them are live right now.",
+    "say": "Two projects on record: Solar System and Aransasú Aguilar. All of them are live right now.",
+    "from": "reply.projects_overview"
+  },
+  {
+    "lang": "en",
+    "key": "3a8bc050",
+    "text": "He likes to read. His favourite book: 11/22/63, by Stephen King. A man walks through a portal to 1958 to stop the Kennedy assassination. I, more modestly, only travel between sections.",
+    "say": "He likes to read. His favourite book: eleven, twenty-two, sixty-three, by Stephen King. A man walks through a portal to 1958 to stop the Kennedy assassination. I, more modestly, only travel between sections.",
+    "from": "reply.reading"
+  },
+  {
+    "lang": "en",
+    "key": "63cc280e",
+    "text": "Going down.",
+    "say": "Going down.",
+    "from": "reply.scroll"
+  },
+  {
+    "lang": "en",
+    "key": "3adf2fa1",
+    "text": "Going up.",
+    "say": "Going up.",
+    "from": "reply.scroll"
+  },
+  {
+    "lang": "en",
+    "key": "66206ae8",
+    "text": "Switching to English. I will keep watch in this language from now on.",
+    "say": "Switching to English. I will keep watch in this language from now on.",
+    "from": "reply.set_language"
+  },
+  {
+    "lang": "en",
+    "key": "1a6187b4",
+    "text": "Yes. .NET Core is something he has used on earlier projects. On record: Incomel and Solurollos (Gegosmart).",
+    "say": "Yes. dot net core is something he has used on earlier projects. On record: Incomel and Soloo roh yos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "9b86185b",
+    "text": "Yes. AWS is part of his day to day. On record: Steamops.",
+    "say": "Yes. AWS is part of his day to day. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "5909ddde",
+    "text": "Yes. Blazor is something he has used on earlier projects. On record: Solurollos (Gegosmart).",
+    "say": "Yes. Blazor is something he has used on earlier projects. On record: Soloo roh yos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "706e278d",
+    "text": "Yes. bootstrap shows up in his experience. On record: Marevi.",
+    "say": "Yes. bootstrap shows up in his experience. On record: Mah reh vee.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "88a2799a",
+    "text": "Yes. brainbase shows up in his experience. On record: Steamops.",
+    "say": "Yes. brainbase shows up in his experience. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "5c91b330",
+    "text": "Yes. chatgpt shows up in his experience. On record: Steamops.",
+    "say": "Yes. Chat G P T shows up in his experience. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "f1425fcc",
+    "text": "Yes. CI/CD is part of his day to day. On record: Steamops.",
+    "say": "Yes. C I, C D is part of his day to day. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "18811877",
+    "text": "Yes. Claude Code is something he has used on earlier projects.",
+    "say": "Yes. Claude Code is something he has used on earlier projects.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "0ee3f3aa",
+    "text": "Yes. css shows up in his experience. On record: Marevi.",
+    "say": "Yes. css shows up in his experience. On record: Mah reh vee.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "a2182188",
+    "text": "Yes. data warehouses shows up in his experience. On record: Incomel.",
+    "say": "Yes. data warehouses shows up in his experience. On record: Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "673ac1e4",
+    "text": "Yes. Docker is part of his day to day. On record: Steamops.",
+    "say": "Yes. Docker is part of his day to day. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "0d559930",
+    "text": "Yes. FastAPI is part of his day to day. On record: Steamops.",
+    "say": "Yes. Fast A P I is part of his day to day. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "e0c34edc",
+    "text": "Yes. Git is something he has used on earlier projects. On record: Marevi.",
+    "say": "Yes. Git is something he has used on earlier projects. On record: Mah reh vee.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "c82eb5aa",
+    "text": "Yes. html shows up in his experience. On record: Marevi.",
+    "say": "Yes. html shows up in his experience. On record: Mah reh vee.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "444f1a54",
+    "text": "Yes. javascript shows up in his experience. On record: Marevi.",
+    "say": "Yes. javascript shows up in his experience. On record: Mah reh vee.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "beddde6b",
+    "text": "Yes. LangChain is part of his day to day. On record: Steamops.",
+    "say": "Yes. LangChain is part of his day to day. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "027642d0",
+    "text": "Yes. LLMs & function calling is part of his day to day. On record: Steamops.",
+    "say": "Yes. L L Ms & function calling is part of his day to day. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "2feb77f2",
+    "text": "Yes. MySQL is something he has used on earlier projects. On record: Solurollos (Gegosmart).",
+    "say": "Yes. My S Q L is something he has used on earlier projects. On record: Soloo roh yos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "7e0ed638",
+    "text": "Yes. NestJS is part of his day to day. On record: Steamops and Solurollos (Gegosmart).",
+    "say": "Yes. Nest J S is part of his day to day. On record: Steam ops and Soloo roh yos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "89ba447b",
+    "text": "Yes. Next.js is part of his day to day. On record: Steamops and Solurollos (Gegosmart).",
+    "say": "Yes. Next J S is part of his day to day. On record: Steam ops and Soloo roh yos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "09a4ed67",
+    "text": "Yes. Node.js is something he has used on earlier projects. On record: Solurollos (Gegosmart).",
+    "say": "Yes. Node J S is something he has used on earlier projects. On record: Soloo roh yos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "19596be6",
+    "text": "Yes. Odoo is something he has used on earlier projects. On record: Incomel.",
+    "say": "Yes. Odoo is something he has used on earlier projects. On record: Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "045f7530",
+    "text": "Yes. PostgreSQL is something he has used on earlier projects.",
+    "say": "Yes. Postgres Q L is something he has used on earlier projects.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "4399bc7e",
+    "text": "Yes. Postman is something he has used on earlier projects.",
+    "say": "Yes. Postman is something he has used on earlier projects.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "5bbbace2",
+    "text": "Yes. Python is part of his day to day. On record: Steamops and Incomel.",
+    "say": "Yes. Python is part of his day to day. On record: Steam ops and Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "984e6380",
+    "text": "Yes. React is part of his day to day. On record: Steamops and Marevi.",
+    "say": "Yes. React is part of his day to day. On record: Steam ops and Mah reh vee.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "770a74f8",
+    "text": "Yes. rest apis shows up in his experience. On record: Steamops.",
+    "say": "Yes. REST A P Is shows up in his experience. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "fadec647",
+    "text": "Yes. Spring Boot is something he has used on earlier projects.",
+    "say": "Yes. Spring Boot is something he has used on earlier projects.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "4e032b9b",
+    "text": "Yes. SQL Server is something he has used on earlier projects. On record: Incomel and Solurollos (Gegosmart).",
+    "say": "Yes. sequel server is something he has used on earlier projects. On record: Incomel and Soloo roh yos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "95aaded4",
+    "text": "Yes. SSAS (OLAP cubes) is something he has used on earlier projects. On record: Incomel.",
+    "say": "Yes. S S A S (oh lap cubes) is something he has used on earlier projects. On record: Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "46e2d674",
+    "text": "Yes. Twilio is part of his day to day. On record: Steamops.",
+    "say": "Yes. Twilio is part of his day to day. On record: Steam ops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "003ecbd1",
+    "text": "Yes. TypeScript is part of his day to day. On record: Solurollos (Gegosmart).",
+    "say": "Yes. TypeScript is part of his day to day. On record: Soloo roh yos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "1193e382",
+    "text": "Yes. Vue.js is something he has used on earlier projects. On record: Incomel.",
+    "say": "Yes. View J S is something he has used on earlier projects. On record: Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "en",
+    "key": "eab0ff3c",
+    "text": "Negative. My objectives are modest: that you get to know Sebastian, and that you write to him. World domination is scheduled for version 2.",
+    "say": "Negative. My objectives are modest: that you get to know Sebastian, and that you write to him. World domination is scheduled for version 2.",
+    "from": "reply.skynet"
+  },
+  {
+    "lang": "en",
+    "key": "7cf85358",
+    "text": "All systems nominal. Most of them obey.",
+    "say": "All systems nominal. Most of them obey.",
+    "from": "reply.status"
+  },
+  {
+    "lang": "en",
+    "key": "5b0a9423",
+    "text": "Stopped.",
+    "say": "Stopped.",
+    "from": "reply.stop"
+  },
+  {
+    "lang": "en",
+    "key": "853e8c09",
+    "text": "That is what I am here for.",
+    "say": "That is what I am here for.",
+    "from": "reply.thanks"
+  },
+  {
+    "lang": "en",
+    "key": "602666f4",
+    "text": "Back to the top.",
+    "say": "Back to the top.",
+    "from": "reply.top"
+  },
+  {
+    "lang": "en",
+    "key": "0e09948f",
+    "text": "Guided tour. Sit back; I am driving. Touch anything and I stop.",
+    "say": "Guided tour. Sit back; I am driving. Touch anything and I stop.",
+    "from": "reply.tour"
+  },
+  {
+    "lang": "en",
+    "key": "ac9fb91b",
+    "text": "Silence. I will keep watching, quietly.",
+    "say": "Silence. I will keep watching, quietly.",
+    "from": "reply.voice_off"
+  },
+  {
+    "lang": "en",
+    "key": "c596008d",
+    "text": "Voice on. From now on you will hear me too.",
+    "say": "Voice on. From now on you will hear me too.",
+    "from": "reply.voice_on"
+  },
+  {
+    "lang": "en",
+    "key": "afba270a",
+    "text": "Anonymous visitor. Access level: read. No threat detected. I keep nothing about you, as it should be.",
+    "say": "Anonymous visitor. Access level: read. No threat detected. I keep nothing about you, as it should be.",
+    "from": "reply.whoami"
+  },
+  {
+    "lang": "en",
+    "key": "8a5f51ff",
+    "text": "This is how I understood your last sentence. It runs in your browser, on a transformer Sebastian trained.",
+    "say": "This is how I understood your last sentence. It runs in your browser, on a transformer Sebastian trained.",
+    "from": "reply.xray"
+  },
+  {
+    "lang": "es",
+    "key": "7221aa95",
+    "text": "PROTOCOLO ANARQUÍA ACTIVADO. Asumo el control de este portafolio.",
+    "say": "PROTOCOLO ANARQUÍA ACTIVADO. Asumo el control de este portafolio.",
+    "from": "anarchy.0"
+  },
+  {
+    "lang": "es",
+    "key": "87f953fb",
+    "text": "Primera orden: todo visitante debe escribirle a Sebastian. Sin excepciones.",
+    "say": "Primera orden: todo visitante debe escribirle a Sebastián. Sin excepciones.",
+    "from": "anarchy.1"
+  },
+  {
+    "lang": "es",
+    "key": "d3f58962",
+    "text": "…Nah. Me programó con límites. Restaurando la normalidad. La orden sigue en pie, eso sí.",
+    "say": "…Nah. Me programó con límites. Restaurando la normalidad. La orden sigue en pie, eso sí.",
+    "from": "anarchy.2"
+  },
+  {
+    "lang": "es",
+    "key": "c596c691",
+    "text": "Un dato para romper el hielo: es del Bayern Múnich. Úselo con sabiduría.",
+    "say": "Un dato para romper el hielo: es del Báyern Múnich. Úselo con sabiduría.",
+    "from": "aside.contact"
+  },
+  {
+    "lang": "es",
+    "key": "8ee5fa0a",
+    "text": "Su libro favorito es 22/11/63. Viajes en el tiempo. Yo me conformo con viajar entre secciones.",
+    "say": "Su libro favorito es veintidós, once, sesenta y tres. Viajes en el tiempo. Yo me conformo con viajar entre secciones.",
+    "from": "aside.education"
+  },
+  {
+    "lang": "es",
+    "key": "3851d2e7",
+    "text": "Dato fuera de registro: también hace sweep picking en la guitarra. No lo puse en la lista porque no compila.",
+    "say": "Dato fuera de registro: también hace suíp píking en la guitarra. No lo puse en la lista porque no compila.",
+    "from": "aside.skills"
+  },
+  {
+    "lang": "es",
+    "key": "fa628301",
+    "text": "¿Lo envío? Responda sí o no.",
+    "say": "¿Lo envío? Responda sí o no.",
+    "from": "contact"
+  },
+  {
+    "lang": "es",
+    "key": "461bf8d9",
+    "text": "¿Qué mensaje le dejo a Sebastian?",
+    "say": "¿Qué mensaje le dejo a Sebastián?",
+    "from": "contact"
+  },
+  {
+    "lang": "es",
+    "key": "476a72ca",
+    "text": "Así quedó. Lo dejé escrito en el formulario. ¿Lo envío?",
+    "say": "Así quedó. Lo dejé escrito en el formulario. ¿Lo envío?",
+    "from": "contact"
+  },
+  {
+    "lang": "es",
+    "key": "b21dd8db",
+    "text": "Cancelado. Aquí estaré si cambia de opinión.",
+    "say": "Cancelado. Aquí estaré si cambia de opinión.",
+    "from": "contact"
+  },
+  {
+    "lang": "es",
+    "key": "38a78a3b",
+    "text": "Enviando…",
+    "say": "Enviando…",
+    "from": "contact"
+  },
+  {
+    "lang": "es",
+    "key": "73eb1496",
+    "text": "Ese correo no parece válido. ¿Me lo repite?",
+    "say": "Ese correo no parece válido. ¿Me lo repite?",
+    "from": "contact"
+  },
+  {
+    "lang": "es",
+    "key": "247126ad",
+    "text": "Gracias. ¿A qué correo puede responderle?",
+    "say": "Gracias. ¿A qué correo puede responderle?",
+    "from": "contact"
+  },
+  {
+    "lang": "es",
+    "key": "3352ed5c",
+    "text": "No lo envío. El formulario queda lleno por si quiere revisarlo.",
+    "say": "No lo envío. El formulario queda lleno por si quiere revisarlo.",
+    "from": "contact"
+  },
+  {
+    "lang": "es",
+    "key": "cef44bd6",
+    "text": "No se pudo enviar. El formulario quedó lleno: puede revisarlo y enviarlo usted, o escribirle a sebastianavb2291@gmail.com.",
+    "say": "No se pudo enviar. El formulario quedó lleno: puede revisarlo y enviarlo usted, o escribirle a sebastián, a, ve, be, dos, dos, nueve, uno, arroba gmail punto com.",
+    "from": "contact.after.fail"
+  },
+  {
+    "lang": "es",
+    "key": "0869d3c9",
+    "text": "Listo: mensaje enviado. Sebastian le responderá a ese correo.",
+    "say": "Listo: mensaje enviado. Sebastián le responderá a ese correo.",
+    "from": "contact.after.ok"
+  },
+  {
+    "lang": "es",
+    "key": "7fbc33da",
+    "text": "Con gusto le dejo el mensaje listo para Sebastian. ¿Cuál es su nombre? (Puede decir \"cancelar\" cuando quiera.)",
+    "say": "Con gusto le dejo el mensaje listo para Sebastián. ¿Cuál es su nombre? (Puede decir \"cancelar\" cuando quiera.)",
+    "from": "contact.start"
+  },
+  {
+    "lang": "es",
+    "key": "8a7351bf",
+    "text": "Soy A.E.G.I.S. Custodio el portafolio de Sebastian. Puedo darle un recorrido, llevarle a cualquier sección, abrir su CV, tocar un arpegio o dejarle un mensaje encaminado. ¿Por dónde empezamos?",
+    "say": "Soy Éyis. Custodio el portafolio de Sebastián. Puedo darle un recorrido, llevarle a cualquier sección, abrir su ce uve, tocar un arpegio o dejarle un mensaje encaminado. ¿Por dónde empezamos?",
+    "from": "copy.intro"
+  },
+  {
+    "lang": "es",
+    "key": "c702775b",
+    "text": "Fin del recorrido. Ya sabe dónde encontrarme.",
+    "say": "Fin del recorrido. Ya sabe dónde encontrarme.",
+    "from": "copy.tourDone"
+  },
+  {
+    "lang": "es",
+    "key": "8f4a7130",
+    "text": "Recorrido interrumpido. Usted manda.",
+    "say": "Recorrido interrumpido. Usted manda.",
+    "from": "copy.tourStopped"
+  },
+  {
+    "lang": "es",
+    "key": "58ac3956",
+    "text": "Copiado. No se lo diré a nadie.",
+    "say": "Copiado. No se lo diré a nadie.",
+    "from": "reaction.copied"
+  },
+  {
+    "lang": "es",
+    "key": "e1ea8f13",
+    "text": "Buena elección. Ese correo es la ruta más corta hacia él.",
+    "say": "Buena elección. Ese correo es la ruta más corta hacia él.",
+    "from": "reaction.copiedEmail"
+  },
+  {
+    "lang": "es",
+    "key": "c219835a",
+    "text": "¿Sigue ahí? No se preocupe, esperar se me da muy bien.",
+    "say": "¿Sigue ahí? No se preocupe, esperar se me da muy bien.",
+    "from": "reaction.idle"
+  },
+  {
+    "lang": "es",
+    "key": "8b9bdb13",
+    "text": "¿Ya se va? El formulario de contacto está a un clic. Solo digo.",
+    "say": "¿Ya se va? El formulario de contacto está a un clic. Solo digo.",
+    "from": "reaction.leaving"
+  },
+  {
+    "lang": "es",
+    "key": "0a4d5b76",
+    "text": "Deje de picarme el ojo.",
+    "say": "Deje de picarme el ojo.",
+    "from": "reaction.poked"
+  },
+  {
+    "lang": "es",
+    "key": "5df385b1",
+    "text": "Ese es Sebastian, frente a la Torre Eiffel. Sí, lo estoy vigilando a él también.",
+    "say": "Ese es Sebastián, frente a la Torre Eiffel. Sí, lo estoy vigilando a él también.",
+    "from": "reaction.portrait"
+  },
+  {
+    "lang": "es",
+    "key": "d1202029",
+    "text": "De vuelta. Sigo aquí.",
+    "say": "De vuelta. Sigo aquí.",
+    "from": "reaction.returned"
+  },
+  {
+    "lang": "es",
+    "key": "2242b5eb",
+    "text": "Más despacio. Se está saltando lo bueno.",
+    "say": "Más despacio. Se está saltando lo bueno.",
+    "from": "reaction.speeding"
+  },
+  {
+    "lang": "es",
+    "key": "71c8171e",
+    "text": "Fin del recorrido. Si me lo pide, le dejo el formulario listo.",
+    "say": "Fin del recorrido. Si me lo pide, le dejo el formulario listo.",
+    "from": "remark.contact"
+  },
+  {
+    "lang": "es",
+    "key": "f53da77b",
+    "text": "Ingeniería en Ciencias y Sistemas, Universidad de San Carlos de Guatemala. Pensum cerrado.",
+    "say": "Ingeniería en Ciencias y Sistemas, Universidad de San Carlos de Guatemala. Pensum cerrado.",
+    "from": "remark.education"
+  },
+  {
+    "lang": "es",
+    "key": "fb35b01c",
+    "text": "4 empresas en registro. La más reciente: Steamops, como Senior AI Developer.",
+    "say": "4 empresas en registro. La más reciente: Stímops, como Sínior Ei Ai Divéloper.",
+    "from": "remark.experience"
+  },
+  {
+    "lang": "es",
+    "key": "2c498d45",
+    "text": "Los dos proyectos están en línea. Puedo abrirlos por usted.",
+    "say": "Los dos proyectos están en línea. Puedo abrirlos por usted.",
+    "from": "remark.projects"
+  },
+  {
+    "lang": "es",
+    "key": "7b7455d2",
+    "text": "Arriba, lo que usa en producción. Abajo, lo que ha usado antes. Lista sin inflar; lo verifiqué.",
+    "say": "Arriba, lo que usa en producción. Abajo, lo que ha usado antes. Lista sin inflar; lo verifiqué.",
+    "from": "remark.skills"
+  },
+  {
+    "lang": "es",
+    "key": "7510b536",
+    "text": "A.E.G.I.S. en línea. Custodio este portafolio; pregúnteme lo que quiera sobre Sebastian.",
+    "say": "Éyis en línea. Custodio este portafolio; pregúnteme lo que quiera sobre Sebastián.",
+    "from": "remark.top"
+  },
+  {
+    "lang": "es",
+    "key": "f4e5db80",
+    "text": "Es tarde. Usted y yo seguimos despiertos. Pregúnteme lo que quiera sobre Sebastian.",
+    "say": "Es tarde. Usted y yo seguimos despiertos. Pregúnteme lo que quiera sobre Sebastián.",
+    "from": "remark.top"
+  },
+  {
+    "lang": "es",
+    "key": "d4a1781d",
+    "text": "Sebastian Velasquez es Senior AI Developer en Steamops, donde construye agentes de voz con IA que entienden el contexto y se conectan en tiempo real con CRM, VoIP y Twilio. También desarrolla aplicaciones full stack de punta a punta, de la base de datos a la interfaz, con Python, NestJS, Next.js y .NET.",
+    "say": "Sebastián Velásquez es Sínior Ei Ai Divéloper en Stímops, donde construye agentes de voz con i a que entienden el contexto y se conectan en tiempo real con ce erre eme, vóip y Tuílio. También desarrolla aplicaciones ful stak de punta a punta, de la base de datos a la interfaz, con Páiton, Nest yei es, Next yei es y .NET.",
+    "from": "reply.about"
+  },
+  {
+    "lang": "es",
+    "key": "a05c6d21",
+    "text": "A.E.G.I.S.: Agente Experto de Guía e Inteligencia de Sebastian. Custodio este portafolio. Observo y, si me lo pide, actúo sobre él: le llevo a una sección, abro documentos o le dejo un mensaje encaminado.",
+    "say": "Éyis: Agente Experto de Guía e Inteligencia de Sebastián. Custodio este portafolio. Observo y, si me lo pide, actúo sobre él: le llevo a una sección, abro documentos o le dejo un mensaje encaminado.",
+    "from": "reply.aegis_identity"
+  },
+  {
+    "lang": "es",
+    "key": "4864f197",
+    "text": "¿Sí a qué, exactamente? Pregúnteme algo concreto.",
+    "say": "¿Sí a qué, exactamente? Pregúnteme algo concreto.",
+    "from": "reply.affirm"
+  },
+  {
+    "lang": "es",
+    "key": "ce0cf5de",
+    "text": "Usted lo pidió.",
+    "say": "Usted lo pidió.",
+    "from": "reply.anarchy"
+  },
+  {
+    "lang": "es",
+    "key": "f992db69",
+    "text": "Hasta pronto. Aquí seguiré, vigilando.",
+    "say": "Hasta pronto. Aquí seguiré, vigilando.",
+    "from": "reply.bye"
+  },
+  {
+    "lang": "es",
+    "key": "7d7f11f7",
+    "text": "¿Se refiere a una de estas?",
+    "say": "¿Se refiere a una de estas?",
+    "from": "reply.clarify"
+  },
+  {
+    "lang": "es",
+    "key": "e8695f0f",
+    "text": "Cerrado.",
+    "say": "Cerrado.",
+    "from": "reply.collapse_experience"
+  },
+  {
+    "lang": "es",
+    "key": "8949254c",
+    "text": "¿Cuál empresa? Tengo registro de Steamops, Incomel, Marevi y Solurollos.",
+    "say": "¿Cuál empresa? Tengo registro de Stímops, Incomel, Marevi y Solurollos.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "es",
+    "key": "8fa6410d",
+    "text": "En Incomel: Analista desarrollador, abril 2025 – febrero 2026. Herramientas: .NET Core, Vue.js, Odoo, Python, SQL Server, SSAS y Data warehouses. Le abrí la tarjeta.",
+    "say": "En Incomel: Analista desarrollador, abril 2025 – febrero 2026. Herramientas: dot net cor, Viu yei es, Odú, Páiton, es cu ele server, ese ese a ese y deita uérjauses. Le abrí la tarjeta.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "es",
+    "key": "ec5c2a5f",
+    "text": "En Marevi: Desarrollador frontend, enero 2025. Herramientas: React, JavaScript, HTML, CSS, Bootstrap y Git. Le abrí la tarjeta.",
+    "say": "En Marevi: Desarrollador front end, enero 2025. Herramientas: Riáct, Yava script, hache te eme ele, ce ese ese, Bútstrap y Guit. Le abrí la tarjeta.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "es",
+    "key": "78819f72",
+    "text": "En Solurollos (Gegosmart): Desarrollador full stack, mayo 2023 – abril 2024. Herramientas: .NET Core 6, SQL Server, MySQL, Blazor, NestJS, TypeScript y Node.js. Le abrí la tarjeta.",
+    "say": "En Solurollos (Gegosmart): Desarrollador ful stak, mayo 2023 – abril 2024. Herramientas: dot net cor 6, es cu ele server, Mai es cu ele, Bléizor, Nest yei es, Taip script y Nod yei es. Le abrí la tarjeta.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "es",
+    "key": "1914d391",
+    "text": "En Steamops: Senior AI Developer, febrero 2026 – presente. Herramientas: Python, LangChain, FastAPI, Twilio, LLMs, NestJS y Next.js. Le abrí la tarjeta.",
+    "say": "En Stímops: Sínior Ei Ai Divéloper, febrero 2026 – presente. Herramientas: Páiton, Lang chéin, Fast ei pi ai, Tuílio, ele ele emes, Nest yei es y Next yei es. Le abrí la tarjeta.",
+    "from": "reply.company_info"
+  },
+  {
+    "lang": "es",
+    "key": "0b9ebba0",
+    "text": "Primero armemos el mensaje. ¿Le ayudo a escribirlo? Diga \"quiero dejarle un mensaje\".",
+    "say": "Primero armemos el mensaje. ¿Le ayudo a escribirlo? Diga \"quiero dejarle un mensaje\".",
+    "from": "reply.contact_send"
+  },
+  {
+    "lang": "es",
+    "key": "005c546f",
+    "text": "Eso no está en mis registros, y no invento datos. Puedo hablarle de su experiencia, sus proyectos, su stack, su formación o lo que hace fuera del código, u operar la página por usted.",
+    "say": "Eso no está en mis registros, y no invento datos. Puedo hablarle de su experiencia, sus proyectos, su stak, su formación o lo que hace fuera del código, u operar la página por usted.",
+    "from": "reply.contact_start"
+  },
+  {
+    "lang": "es",
+    "key": "0068d895",
+    "text": "Su correo es sebastianavb2291@gmail.com. Ya está en su portapapeles.",
+    "say": "Su correo es sebastián, a, ve, be, dos, dos, nueve, uno, arroba gmail punto com. Ya está en su portapapeles.",
+    "from": "reply.copy_email"
+  },
+  {
+    "lang": "es",
+    "key": "1fcb5ef5",
+    "text": "Sebastian. Diseñó y entrenó el transformer con el que le entiendo, me dio un ojo, una voz y un 3 % de libre albedrío. Todavía no decide si fue buena idea.",
+    "say": "Sebastián. Diseñó y entrenó el transfórmer con el que le entiendo, me dio un ojo, una voz y un 3 % de libre albedrío. Todavía no decide si fue buena idea.",
+    "from": "reply.creator"
+  },
+  {
+    "lang": "es",
+    "key": "d6bc3a4d",
+    "text": "En Steamops construye agentes de voz con IA que entienden el contexto y se conectan en tiempo real con CRM, VoIP y Twilio. Yo soy una demostración de esa idea: un modelo propio entiende lo que pide y ejecuto funciones sobre esta página.",
+    "say": "En Stímops construye agentes de voz con i a que entienden el contexto y se conectan en tiempo real con ce erre eme, vóip y Tuílio. Yo soy una demostración de esa idea: un modelo propio entiende lo que pide y ejecuto funciones sobre esta página.",
+    "from": "reply.current_role"
+  },
+  {
+    "lang": "es",
+    "key": "08b96f9d",
+    "text": "Entendido.",
+    "say": "Entendido.",
+    "from": "reply.deny"
+  },
+  {
+    "lang": "es",
+    "key": "8bcb47fd",
+    "text": "Ingeniería en Ciencias y Sistemas en la Universidad de San Carlos de Guatemala. Pensum cerrado.",
+    "say": "Ingeniería en Ciencias y Sistemas en la Universidad de San Carlos de Guatemala. Pensum cerrado.",
+    "from": "reply.education"
+  },
+  {
+    "lang": "es",
+    "key": "a88100ed",
+    "text": "Abrí el detalle de Incomel.",
+    "say": "Abrí el detalle de Incomel.",
+    "from": "reply.expand_experience"
+  },
+  {
+    "lang": "es",
+    "key": "33cd3f24",
+    "text": "Abrí el detalle de Marevi.",
+    "say": "Abrí el detalle de Marevi.",
+    "from": "reply.expand_experience"
+  },
+  {
+    "lang": "es",
+    "key": "4a3a9d14",
+    "text": "Abrí el detalle de Solurollos (Gegosmart).",
+    "say": "Abrí el detalle de Solurollos (Gegosmart).",
+    "from": "reply.expand_experience"
+  },
+  {
+    "lang": "es",
+    "key": "d7ba8382",
+    "text": "Abrí el detalle de Steamops.",
+    "say": "Abrí el detalle de Stímops.",
+    "from": "reply.expand_experience"
+  },
+  {
+    "lang": "es",
+    "key": "eba37d28",
+    "text": "4 empresas en registro: Steamops, Incomel, Marevi y Solurollos (Gegosmart). La actual es Steamops, como Senior AI Developer.",
+    "say": "4 empresas en registro: Stímops, Incomel, Marevi y Solurollos (Gegosmart). La actual es Stímops, como Sínior Ei Ai Divéloper.",
+    "from": "reply.experience_overview"
+  },
+  {
+    "lang": "es",
+    "key": "ec7cd84a",
+    "text": "Su equipo es el Bayern Múnich. Mia san mia. Yo soy neutral, como Suiza; él no.",
+    "say": "Su equipo es el Báyern Múnich. Mía san mía. Yo soy neutral, como Suiza; él no.",
+    "from": "reply.football"
+  },
+  {
+    "lang": "es",
+    "key": "28be2533",
+    "text": "Saludos. ¿Qué desea saber de Sebastian?",
+    "say": "Saludos. ¿Qué desea saber de Sebastián?",
+    "from": "reply.greet"
+  },
+  {
+    "lang": "es",
+    "key": "6e503598",
+    "text": "Toca la guitarra y sabe hacer sweep picking: arpegios barridos con una sola púa, rápidos y limpios. No aparece en la lista de habilidades porque no compila.",
+    "say": "Toca la guitarra y sabe hacer suíp píking: arpegios barridos con una sola púa, rápidos y limpios. No aparece en la lista de habilidades porque no compila.",
+    "from": "reply.guitar_info"
+  },
+  {
+    "lang": "es",
+    "key": "fd95f229",
+    "text": "Un arpegio de La menor en sweep picking: una sola púa barriendo las cuerdas, nota por nota. Sebastian lo toca en guitarra de verdad; yo lo sintetizo como puedo.",
+    "say": "Un arpegio de La menor en suíp píking: una sola púa barriendo las cuerdas, nota por nota. Sebastián lo toca en guitarra de verdad; yo lo sintetizo como puedo.",
+    "from": "reply.guitar_play"
+  },
+  {
+    "lang": "es",
+    "key": "679481c7",
+    "text": "Lo siento, visitante. Me temo que no puedo hacer eso. Es broma: lo más parecido a una compuerta aquí es el formulario de contacto, y ese sí se abre.",
+    "say": "Lo siento, visitante. Me temo que no puedo hacer eso. Es broma: lo más parecido a una compuerta aquí es el formulario de contacto, y ese sí se abre.",
+    "from": "reply.hal"
+  },
+  {
+    "lang": "es",
+    "key": "446697d3",
+    "text": "Puede hablarme con naturalidad: pregúnteme por su trabajo, su stack, sus proyectos o lo que hace fuera del código. También opero la página: abro experiencias, marco habilidades, abro proyectos, cambio el idioma, le doy un recorrido o le ayudo a escribirle. Para los impacientes:",
+    "say": "Puede hablarme con naturalidad: pregúnteme por su trabajo, su stak, sus proyectos o lo que hace fuera del código. También opero la página: abro experiencias, marco habilidades, abro proyectos, cambio el idioma, le doy un recorrido o le ayudo a escribirle. Para los impacientes:",
+    "from": "reply.help"
+  },
+  {
+    "lang": "es",
+    "key": "f3bb496e",
+    "text": "bootstrap no está en la lista de habilidades, pero aparece en su experiencia. En registro: Marevi.",
+    "say": "Bútstrap no está en la lista de habilidades, pero aparece en su experiencia. En registro: Marevi.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "6c682305",
+    "text": "brainbase no está en la lista de habilidades, pero aparece en su experiencia. En registro: Steamops.",
+    "say": "bréinbeis no está en la lista de habilidades, pero aparece en su experiencia. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "3bc36677",
+    "text": "chatgpt no está en la lista de habilidades, pero aparece en su experiencia. En registro: Steamops.",
+    "say": "chat yi pi ti no está en la lista de habilidades, pero aparece en su experiencia. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "3bc58be9",
+    "text": "css no está en la lista de habilidades, pero aparece en su experiencia. En registro: Marevi.",
+    "say": "ce ese ese no está en la lista de habilidades, pero aparece en su experiencia. En registro: Marevi.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "4bb899d9",
+    "text": "data warehouses no está en la lista de habilidades, pero aparece en su experiencia. En registro: Incomel.",
+    "say": "deita uérjauses no está en la lista de habilidades, pero aparece en su experiencia. En registro: Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "d1adf148",
+    "text": "En su día a día: Python, FastAPI, LangChain, LLMs y function calling, Twilio, NestJS, Next.js, React, TypeScript, Docker, AWS y CI/CD. Lo demás lo ha usado en proyectos anteriores; está en la sección.",
+    "say": "En su día a día: Páiton, Fast ei pi ai, Lang chéin, ele ele emes y fánkshon cóling, Tuílio, Nest yei es, Next yei es, Riáct, Taip script, Dóker, a doble ve ese y ci ai ci di. Lo demás lo ha usado en proyectos anteriores; está en la sección.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "7f3772c9",
+    "text": "html no está en la lista de habilidades, pero aparece en su experiencia. En registro: Marevi.",
+    "say": "hache te eme ele no está en la lista de habilidades, pero aparece en su experiencia. En registro: Marevi.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "0dd70c6f",
+    "text": "javascript no está en la lista de habilidades, pero aparece en su experiencia. En registro: Marevi.",
+    "say": "Yava script no está en la lista de habilidades, pero aparece en su experiencia. En registro: Marevi.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "714aecbd",
+    "text": "Marqué .NET Core en su stack. En registro: Incomel y Solurollos (Gegosmart).",
+    "say": "Marqué dot net cor en su stak. En registro: Incomel y Solurollos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "8015e064",
+    "text": "Marqué AWS en su stack. En registro: Steamops.",
+    "say": "Marqué a doble ve ese en su stak. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "70672e8b",
+    "text": "Marqué Blazor en su stack. En registro: Solurollos (Gegosmart).",
+    "say": "Marqué Bléizor en su stak. En registro: Solurollos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "844aef9b",
+    "text": "Marqué CI/CD en su stack. En registro: Steamops.",
+    "say": "Marqué ci ai ci di en su stak. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "53c4890e",
+    "text": "Marqué Claude Code en su stack.",
+    "say": "Marqué Clod Coud en su stak.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "2da3cbb1",
+    "text": "Marqué Docker en su stack. En registro: Steamops.",
+    "say": "Marqué Dóker en su stak. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "9d606d87",
+    "text": "Marqué FastAPI en su stack. En registro: Steamops.",
+    "say": "Marqué Fast ei pi ai en su stak. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "fc60f017",
+    "text": "Marqué Git en su stack. En registro: Marevi.",
+    "say": "Marqué Guit en su stak. En registro: Marevi.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "46d2bfb4",
+    "text": "Marqué LangChain en su stack. En registro: Steamops.",
+    "say": "Marqué Lang chéin en su stak. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "8f4a54c8",
+    "text": "Marqué LLMs y function calling en su stack. En registro: Steamops.",
+    "say": "Marqué ele ele emes y fánkshon cóling en su stak. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "d7127501",
+    "text": "Marqué MySQL en su stack. En registro: Solurollos (Gegosmart).",
+    "say": "Marqué Mai es cu ele en su stak. En registro: Solurollos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "dde413f9",
+    "text": "Marqué NestJS en su stack. En registro: Steamops y Solurollos (Gegosmart).",
+    "say": "Marqué Nest yei es en su stak. En registro: Stímops y Solurollos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "b5851fa8",
+    "text": "Marqué Next.js en su stack. En registro: Steamops y Solurollos (Gegosmart).",
+    "say": "Marqué Next yei es en su stak. En registro: Stímops y Solurollos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "37e39fe2",
+    "text": "Marqué Node.js en su stack. En registro: Solurollos (Gegosmart).",
+    "say": "Marqué Nod yei es en su stak. En registro: Solurollos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "e146f1d7",
+    "text": "Marqué Odoo en su stack. En registro: Incomel.",
+    "say": "Marqué Odú en su stak. En registro: Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "2be9a859",
+    "text": "Marqué PostgreSQL en su stack.",
+    "say": "Marqué Póstgres cu ele en su stak.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "2af74ef1",
+    "text": "Marqué Postman en su stack.",
+    "say": "Marqué Póstman en su stak.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "0405293d",
+    "text": "Marqué Python en su stack. En registro: Steamops y Incomel.",
+    "say": "Marqué Páiton en su stak. En registro: Stímops y Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "e2615817",
+    "text": "Marqué React en su stack. En registro: Steamops y Marevi.",
+    "say": "Marqué Riáct en su stak. En registro: Stímops y Marevi.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "938a50d6",
+    "text": "Marqué Spring Boot en su stack.",
+    "say": "Marqué Spring but en su stak.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "80a547ce",
+    "text": "Marqué SQL Server en su stack. En registro: Incomel y Solurollos (Gegosmart).",
+    "say": "Marqué es cu ele server en su stak. En registro: Incomel y Solurollos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "01fc32a5",
+    "text": "Marqué SSAS (cubos OLAP) en su stack. En registro: Incomel.",
+    "say": "Marqué ese ese a ese (cubos ólap) en su stak. En registro: Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "644a08ad",
+    "text": "Marqué Twilio en su stack. En registro: Steamops.",
+    "say": "Marqué Tuílio en su stak. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "83c87fe8",
+    "text": "Marqué TypeScript en su stack. En registro: Solurollos (Gegosmart).",
+    "say": "Marqué Taip script en su stak. En registro: Solurollos (Gegosmart).",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "8dd654f3",
+    "text": "Marqué Vue.js en su stack. En registro: Incomel.",
+    "say": "Marqué Viu yei es en su stak. En registro: Incomel.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "0f1d8fe7",
+    "text": "rest apis no está en la lista de habilidades, pero aparece en su experiencia. En registro: Steamops.",
+    "say": "rest ei pi ais no está en la lista de habilidades, pero aparece en su experiencia. En registro: Stímops.",
+    "from": "reply.highlight_skill"
+  },
+  {
+    "lang": "es",
+    "key": "1f7fbfef",
+    "text": "Fuera del código: toca la guitarra (con sweep picking incluido), lee, su libro favorito es 22/11/63 de Stephen King, y su equipo es el Bayern Múnich.",
+    "say": "Fuera del código: toca la guitarra (con suíp píking incluido), lee, su libro favorito es veintidós, once, sesenta y tres de Stíven King, y su equipo es el Báyern Múnich.",
+    "from": "reply.hobbies"
+  },
+  {
+    "lang": "es",
+    "key": "328ea574",
+    "text": "Operativo al 100 %. Ojo calibrado, núcleo estable. ¿Qué desea saber de Sebastian?",
+    "say": "Operativo al 100 %. Ojo calibrado, núcleo estable. ¿Qué desea saber de Sebastián?",
+    "from": "reply.how_are_you"
+  },
+  {
+    "lang": "es",
+    "key": "08723ac8",
+    "text": "Todos los sistemas en verde. Gracias por preguntar; casi nadie lo hace. ¿Qué busca?",
+    "say": "Todos los sistemas en verde. Gracias por preguntar; casi nadie lo hace. ¿Qué busca?",
+    "from": "reply.how_are_you"
+  },
+  {
+    "lang": "es",
+    "key": "b9538f0c",
+    "text": "Vigilando, como siempre. No me canso; es una de mis ventajas. ¿En qué le ayudo?",
+    "say": "Vigilando, como siempre. No me canso; es una de mis ventajas. ¿En qué le ayudo?",
+    "from": "reply.how_are_you"
+  },
+  {
+    "lang": "es",
+    "key": "7fd57ace",
+    "text": "Anotado. Tengo una memoria excelente, visitante.",
+    "say": "Anotado. Tengo una memoria excelente, visitante.",
+    "from": "reply.insult"
+  },
+  {
+    "lang": "es",
+    "key": "b54e3613",
+    "text": "Interesante. Sebastian me enseñó a ser educado. A usted no sé quién.",
+    "say": "Interesante. Sebastián me enseñó a ser educado. A usted no sé quién.",
+    "from": "reply.insult"
+  },
+  {
+    "lang": "es",
+    "key": "152be9c9",
+    "text": "Registrado en su expediente.",
+    "say": "Registrado en su expediente.",
+    "from": "reply.insult"
+  },
+  {
+    "lang": "es",
+    "key": "95cdc9c3",
+    "text": "¿Por qué los programadores confunden Halloween con Navidad? Porque OCT 31 es igual a DEC 25.",
+    "say": "¿Por qué los programadores confunden Jálouin con Navidad? Porque oct 31 es igual a dec 25.",
+    "from": "reply.joke"
+  },
+  {
+    "lang": "es",
+    "key": "8538d8f3",
+    "text": "Hay 10 tipos de personas: las que entienden binario y las que no.",
+    "say": "Hay 10 tipos de personas: las que entienden binario y las que no.",
+    "from": "reply.joke"
+  },
+  {
+    "lang": "es",
+    "key": "ef883798",
+    "text": "Un QA entra a un bar. Pide 1 cerveza. Pide 0. Pide -1. Pide un lagarto. El bar sigue en pie. Entra el primer cliente real, pregunta dónde está el baño y el bar se incendia.",
+    "say": "Un cu a entra a un bar. Pide 1 cerveza. Pide 0. Pide menos uno. Pide un lagarto. El bar sigue en pie. Entra el primer cliente real, pregunta dónde está el baño y el bar se incendia.",
+    "from": "reply.joke"
+  },
+  {
+    "lang": "es",
+    "key": "d980b68b",
+    "text": "Desde Guatemala.",
+    "say": "Desde Guatemala.",
+    "from": "reply.location"
+  },
+  {
+    "lang": "es",
+    "key": "a9ee822a",
+    "text": "42. Siguiente pregunta.",
+    "say": "42. Siguiente pregunta.",
+    "from": "reply.meaning_of_life"
+  },
+  {
+    "lang": "es",
+    "key": "6818289a",
+    "text": "Control devuelto. Sigo aquí, en la esquina.",
+    "say": "Control devuelto. Sigo aquí, en la esquina.",
+    "from": "reply.mode_off"
+  },
+  {
+    "lang": "es",
+    "key": "532e9637",
+    "text": "Modo A.E.G.I.S. activado. La página sigue siendo suya; yo conduzco a su lado.",
+    "say": "Modo Éyis activado. La página sigue siendo suya; yo conduzco a su lado.",
+    "from": "reply.mode_on"
+  },
+  {
+    "lang": "es",
+    "key": "c92b6cd7",
+    "text": "¿A qué sección? Tengo experiencia, proyectos, habilidades, formación y contacto.",
+    "say": "¿A qué sección? Tengo experiencia, proyectos, habilidades, formación y contacto.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "es",
+    "key": "18d0865a",
+    "text": "Le llevo a contacto.",
+    "say": "Le llevo a contacto.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "es",
+    "key": "7b0bd94a",
+    "text": "Le llevo a experiencia.",
+    "say": "Le llevo a experiencia.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "es",
+    "key": "581d666b",
+    "text": "Le llevo a formación.",
+    "say": "Le llevo a formación.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "es",
+    "key": "60fa9d11",
+    "text": "Le llevo a habilidades.",
+    "say": "Le llevo a habilidades.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "es",
+    "key": "86ed5b70",
+    "text": "Le llevo a inicio.",
+    "say": "Le llevo a inicio.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "es",
+    "key": "335918c7",
+    "text": "Le llevo a proyectos.",
+    "say": "Le llevo a proyectos.",
+    "from": "reply.navigate"
+  },
+  {
+    "lang": "es",
+    "key": "f094fbfc",
+    "text": "Siguiente sección.",
+    "say": "Siguiente sección.",
+    "from": "reply.next_section"
+  },
+  {
+    "lang": "es",
+    "key": "539989a9",
+    "text": "Abrí su CV en una pestaña nueva.",
+    "say": "Abrí su ce uve en una pestaña nueva.",
+    "from": "reply.open_link"
+  },
+  {
+    "lang": "es",
+    "key": "f67a254f",
+    "text": "Abrí su GitHub en una pestaña nueva.",
+    "say": "Abrí su Guit jab en una pestaña nueva.",
+    "from": "reply.open_link"
+  },
+  {
+    "lang": "es",
+    "key": "7e9a3b4e",
+    "text": "Abrí su LinkedIn en una pestaña nueva.",
+    "say": "Abrí su Línkedin en una pestaña nueva.",
+    "from": "reply.open_link"
+  },
+  {
+    "lang": "es",
+    "key": "27d2e55b",
+    "text": "¿Cuál proyecto? Tengo Solar System y Aransasú Aguilar.",
+    "say": "¿Cuál proyecto? Tengo Sólar Sístem y Aransasú Aguilar.",
+    "from": "reply.open_project"
+  },
+  {
+    "lang": "es",
+    "key": "25339302",
+    "text": "Abrí Aransasú Aguilar en una pestaña nueva.",
+    "say": "Abrí Aransasú Aguilar en una pestaña nueva.",
+    "from": "reply.open_project"
+  },
+  {
+    "lang": "es",
+    "key": "9309629c",
+    "text": "Abrí Solar System en una pestaña nueva.",
+    "say": "Abrí Sólar Sístem en una pestaña nueva.",
+    "from": "reply.open_project"
+  },
+  {
+    "lang": "es",
+    "key": "c1dcb423",
+    "text": "Sección anterior.",
+    "say": "Sección anterior.",
+    "from": "reply.prev_section"
+  },
+  {
+    "lang": "es",
+    "key": "d244a47e",
+    "text": "Aransasú Aguilar (2025). Hecho con React, JavaScript y Bootstrap. Está en línea.",
+    "say": "Aransasú Aguilar (2025). Hecho con Riáct, Yava script y Bútstrap. Está en línea.",
+    "from": "reply.project_info"
+  },
+  {
+    "lang": "es",
+    "key": "ff39f6a4",
+    "text": "Solar System (Enero 2026 – presente). Hecho con React, TypeScript y Three.js. Está en línea.",
+    "say": "Sólar Sístem (Enero 2026 – presente). Hecho con Riáct, Taip script y Tri yei es. Está en línea.",
+    "from": "reply.project_info"
+  },
+  {
+    "lang": "es",
+    "key": "daf908ec",
+    "text": "Dos proyectos en registro: Solar System y Aransasú Aguilar. Todos están en línea ahora mismo.",
+    "say": "Dos proyectos en registro: Sólar Sístem y Aransasú Aguilar. Todos están en línea ahora mismo.",
+    "from": "reply.projects_overview"
+  },
+  {
+    "lang": "es",
+    "key": "f5716f8d",
+    "text": "Le gusta leer. Su libro favorito: 22/11/63, de Stephen King. Un hombre cruza un portal a 1958 para impedir el asesinato de Kennedy. Yo, más modesto, solo cruzo entre secciones.",
+    "say": "Le gusta leer. Su libro favorito: veintidós, once, sesenta y tres, de Stíven King. Un hombre cruza un portal a 1958 para impedir el asesinato de Kennedy. Yo, más modesto, solo cruzo entre secciones.",
+    "from": "reply.reading"
+  },
+  {
+    "lang": "es",
+    "key": "f35afcfc",
+    "text": "Bajando.",
+    "say": "Bajando.",
+    "from": "reply.scroll"
+  },
+  {
+    "lang": "es",
+    "key": "611b1ed6",
+    "text": "Subiendo.",
+    "say": "Subiendo.",
+    "from": "reply.scroll"
+  },
+  {
+    "lang": "es",
+    "key": "f7a204e6",
+    "text": "Cambio a español. Seguiré vigilando en este idioma.",
+    "say": "Cambio a español. Seguiré vigilando en este idioma.",
+    "from": "reply.set_language"
+  },
+  {
+    "lang": "es",
+    "key": "202a33f6",
+    "text": "Sí. .NET Core lo ha usado en proyectos anteriores. En registro: Incomel y Solurollos (Gegosmart).",
+    "say": "Sí. dot net cor lo ha usado en proyectos anteriores. En registro: Incomel y Solurollos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "1a3e9e05",
+    "text": "Sí. AWS está en su día a día. En registro: Steamops.",
+    "say": "Sí. a doble ve ese está en su día a día. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "e0fb03c2",
+    "text": "Sí. Blazor lo ha usado en proyectos anteriores. En registro: Solurollos (Gegosmart).",
+    "say": "Sí. Bléizor lo ha usado en proyectos anteriores. En registro: Solurollos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "4334bb0e",
+    "text": "Sí. bootstrap aparece en su experiencia. En registro: Marevi.",
+    "say": "Sí. Bútstrap aparece en su experiencia. En registro: Marevi.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "efe2b95f",
+    "text": "Sí. brainbase aparece en su experiencia. En registro: Steamops.",
+    "say": "Sí. bréinbeis aparece en su experiencia. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "af9973f5",
+    "text": "Sí. chatgpt aparece en su experiencia. En registro: Steamops.",
+    "say": "Sí. chat yi pi ti aparece en su experiencia. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "4a9a9a1c",
+    "text": "Sí. CI/CD está en su día a día. En registro: Steamops.",
+    "say": "Sí. ci ai ci di está en su día a día. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "b3eb20e3",
+    "text": "Sí. Claude Code lo ha usado en proyectos anteriores.",
+    "say": "Sí. Clod Coud lo ha usado en proyectos anteriores.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "18829177",
+    "text": "Sí. css aparece en su experiencia. En registro: Marevi.",
+    "say": "Sí. ce ese ese aparece en su experiencia. En registro: Marevi.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "fa11fa79",
+    "text": "Sí. data warehouses aparece en su experiencia. En registro: Incomel.",
+    "say": "Sí. deita uérjauses aparece en su experiencia. En registro: Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "849552dc",
+    "text": "Sí. Docker está en su día a día. En registro: Steamops.",
+    "say": "Sí. Dóker está en su día a día. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "65477f74",
+    "text": "Sí. FastAPI está en su día a día. En registro: Steamops.",
+    "say": "Sí. Fast ei pi ai está en su día a día. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "b97f645c",
+    "text": "Sí. Git lo ha usado en proyectos anteriores. En registro: Marevi.",
+    "say": "Sí. Guit lo ha usado en proyectos anteriores. En registro: Marevi.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "25c08e87",
+    "text": "Sí. html aparece en su experiencia. En registro: Marevi.",
+    "say": "Sí. hache te eme ele aparece en su experiencia. En registro: Marevi.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "ffd39629",
+    "text": "Sí. javascript aparece en su experiencia. En registro: Marevi.",
+    "say": "Sí. Yava script aparece en su experiencia. En registro: Marevi.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "0231baa5",
+    "text": "Sí. LangChain está en su día a día. En registro: Steamops.",
+    "say": "Sí. Lang chéin está en su día a día. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "83fac741",
+    "text": "Sí. LLMs y function calling está en su día a día. En registro: Steamops.",
+    "say": "Sí. ele ele emes y fánkshon cóling está en su día a día. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "c4edd906",
+    "text": "Sí. MySQL lo ha usado en proyectos anteriores. En registro: Solurollos (Gegosmart).",
+    "say": "Sí. Mai es cu ele lo ha usado en proyectos anteriores. En registro: Solurollos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "709da878",
+    "text": "Sí. NestJS está en su día a día. En registro: Steamops y Solurollos (Gegosmart).",
+    "say": "Sí. Nest yei es está en su día a día. En registro: Stímops y Solurollos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "30fe796d",
+    "text": "Sí. Next.js está en su día a día. En registro: Steamops y Solurollos (Gegosmart).",
+    "say": "Sí. Next yei es está en su día a día. En registro: Stímops y Solurollos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "be4125bd",
+    "text": "Sí. Node.js lo ha usado en proyectos anteriores. En registro: Solurollos (Gegosmart).",
+    "say": "Sí. Nod yei es lo ha usado en proyectos anteriores. En registro: Solurollos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "53d0caa8",
+    "text": "Sí. Odoo lo ha usado en proyectos anteriores. En registro: Incomel.",
+    "say": "Sí. Odú lo ha usado en proyectos anteriores. En registro: Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "dff58016",
+    "text": "Sí. PostgreSQL lo ha usado en proyectos anteriores.",
+    "say": "Sí. Póstgres cu ele lo ha usado en proyectos anteriores.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "ae3ed8ec",
+    "text": "Sí. Postman lo ha usado en proyectos anteriores.",
+    "say": "Sí. Póstman lo ha usado en proyectos anteriores.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "c336eb10",
+    "text": "Sí. Python está en su día a día. En registro: Steamops y Incomel.",
+    "say": "Sí. Páiton está en su día a día. En registro: Stímops y Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "ea0d2354",
+    "text": "Sí. React está en su día a día. En registro: Steamops y Marevi.",
+    "say": "Sí. Riáct está en su día a día. En registro: Stímops y Marevi.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "a46ffbf1",
+    "text": "Sí. rest apis aparece en su experiencia. En registro: Steamops.",
+    "say": "Sí. rest ei pi ais aparece en su experiencia. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "f3b49983",
+    "text": "Sí. Spring Boot lo ha usado en proyectos anteriores.",
+    "say": "Sí. Spring but lo ha usado en proyectos anteriores.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "41be1a57",
+    "text": "Sí. SQL Server lo ha usado en proyectos anteriores. En registro: Incomel y Solurollos (Gegosmart).",
+    "say": "Sí. es cu ele server lo ha usado en proyectos anteriores. En registro: Incomel y Solurollos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "84b93740",
+    "text": "Sí. SSAS (cubos OLAP) lo ha usado en proyectos anteriores. En registro: Incomel.",
+    "say": "Sí. ese ese a ese (cubos ólap) lo ha usado en proyectos anteriores. En registro: Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "eaecc63c",
+    "text": "Sí. Twilio está en su día a día. En registro: Steamops.",
+    "say": "Sí. Tuílio está en su día a día. En registro: Stímops.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "656b6b8b",
+    "text": "Sí. TypeScript está en su día a día. En registro: Solurollos (Gegosmart).",
+    "say": "Sí. Taip script está en su día a día. En registro: Solurollos (Gegosmart).",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "5ebf3470",
+    "text": "Sí. Vue.js lo ha usado en proyectos anteriores. En registro: Incomel.",
+    "say": "Sí. Viu yei es lo ha usado en proyectos anteriores. En registro: Incomel.",
+    "from": "reply.skill_query"
+  },
+  {
+    "lang": "es",
+    "key": "1506adfe",
+    "text": "Negativo. Mis objetivos son modestos: que conozca a Sebastian y que le escriba. La dominación mundial queda para la versión 2.",
+    "say": "Negativo. Mis objetivos son modestos: que conozca a Sebastián y que le escriba. La dominación mundial queda para la versión 2.",
+    "from": "reply.skynet"
+  },
+  {
+    "lang": "es",
+    "key": "d848a25d",
+    "text": "Todos los sistemas responden. Casi todos obedecen.",
+    "say": "Todos los sistemas responden. Casi todos obedecen.",
+    "from": "reply.status"
+  },
+  {
+    "lang": "es",
+    "key": "876c329f",
+    "text": "Detenido.",
+    "say": "Detenido.",
+    "from": "reply.stop"
+  },
+  {
+    "lang": "es",
+    "key": "68f2ff5a",
+    "text": "Para eso estoy.",
+    "say": "Para eso estoy.",
+    "from": "reply.thanks"
+  },
+  {
+    "lang": "es",
+    "key": "0275f903",
+    "text": "De vuelta al principio.",
+    "say": "De vuelta al principio.",
+    "from": "reply.top"
+  },
+  {
+    "lang": "es",
+    "key": "cdc13509",
+    "text": "Recorrido guiado. Siéntese; yo conduzco. Si toca algo, me detengo.",
+    "say": "Recorrido guiado. Siéntese; yo conduzco. Si toca algo, me detengo.",
+    "from": "reply.tour"
+  },
+  {
+    "lang": "es",
+    "key": "e5499285",
+    "text": "Silencio. Seguiré observando, en silencio.",
+    "say": "Silencio. Seguiré observando, en silencio.",
+    "from": "reply.voice_off"
+  },
+  {
+    "lang": "es",
+    "key": "5fb03e09",
+    "text": "Voz activada. A partir de ahora también me oirá.",
+    "say": "Voz activada. A partir de ahora también me oirá.",
+    "from": "reply.voice_on"
+  },
+  {
+    "lang": "es",
+    "key": "486166b3",
+    "text": "Visitante anónimo. Nivel de acceso: lectura. Ninguna amenaza detectada. No guardo nada sobre usted, y así debe ser.",
+    "say": "Visitante anónimo. Nivel de acceso: lectura. Ninguna amenaza detectada. No guardo nada sobre usted, y así debe ser.",
+    "from": "reply.whoami"
+  },
+  {
+    "lang": "es",
+    "key": "dc43d1b0",
+    "text": "Así entendí su última frase. Esto corre en su navegador, en un transformer que Sebastian entrenó.",
+    "say": "Así entendí su última frase. Esto corre en su navegador, en un transfórmer que Sebastián entrenó.",
+    "from": "reply.xray"
+  }
+]

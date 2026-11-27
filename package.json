@@ -12,7 +12,9 @@
     "deploy": "gh-pages -d dist",
     "aegis:knowledge": "node scripts/export-knowledge.ts",
     "aegis:train": "cd aegis-model && python generate.py && .venv/Scripts/python train.py && .venv/Scripts/python evaluate.py && .venv/Scripts/python evaluate.py --final && .venv/Scripts/python export.py",
-    "aegis:parity": "node scripts/parity.mjs"
+    "aegis:parity": "node scripts/parity.mjs",
+    "aegis:voice": "node scripts/voice-lines.ts && cd aegis-voice && .venv/Scripts/python generate.py",
+    "aegis:voice:check": "node scripts/voice-lines.ts && cd aegis-voice && .venv/Scripts/python generate.py --check"
   },
   "dependencies": {
     "@emailjs/browser": "^3.11.0",

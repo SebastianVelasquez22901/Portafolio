@@ -29,3 +29,9 @@ yarn-error.log*
 /aegis-model/data/external/
 /aegis-model/data/external.jsonl
 __pycache__/
+
+# A.E.G.I.S. voice rendering (the clips in public/voice/ and the manifest are committed)
+/aegis-voice/.venv
+/aegis-voice/models/
+/aegis-voice/audition/
+/aegis-voice/*.log

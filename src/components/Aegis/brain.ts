@@ -36,6 +36,11 @@ export type ToolCall =
 
 export interface Reply {
   text: string;
+  // What the voice says instead, when the text carries something only the visitor typed
+  // and so cannot have a pre-rendered clip.
+  spoken?: string;
+  // The language the line is in, when it is not the page's (switching language).
+  lang?: Lang;
   block?: string;
   tools: ToolCall[];
   links?: { label: string; href: string }[];
@@ -44,7 +49,7 @@ export interface Reply {
   // Chips specific to this reply, sent as the visitor's next message.
   suggestions?: string[];
   // A second line once the tools have run, depending on whether they worked.
-  after?: { ok: string; fail: string };
+  after?: { ok: string; fail: string; spokenOk?: string };
   // Close the console once the reply lands, so the visitor sees what changed.
   handOff?: boolean;
   clear?: boolean;
@@ -171,11 +176,7 @@ export async function respond(input: string, ctx: BrainContext): Promise<Thought
       if (a.intent !== 'ood' && b.intent !== 'ood' && a.p - b.p < 0.2 && CANON[a.intent] && CANON[b.intent]) {
         return {
           understanding: u,
-          reply: {
-            text: es ? '¿Se refiere a una de estas?' : 'Did you mean one of these?',
-            tools: [],
-            suggestions: [CANON[a.intent][es ? 0 : 1], CANON[b.intent][es ? 0 : 1]],
-          },
+          reply: { ...say('clarify'), suggestions: [CANON[a.intent][es ? 0 : 1], CANON[b.intent][es ? 0 : 1]] },
         };
       }
     }

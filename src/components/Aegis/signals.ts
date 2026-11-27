@@ -17,4 +17,6 @@ export const signals = {
   rageUntil: -10000,
   // A short electrical fault: the gaze jumps and the aperture stutters.
   glitchAt: -10000,
+  // How loud the voice is right now (0–1), while a clip plays.
+  voiceLevel: null as (() => number) | null,
 };

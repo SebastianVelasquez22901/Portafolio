@@ -146,8 +146,8 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
     case 'set_language': {
       const target = (ents.LANG as Lang | undefined) ?? (es ? 'en' : 'es');
       return target === 'en'
-        ? { text: 'Switching to English. I will keep watch in this language from now on.', tools: [{ name: 'setLanguage', lang: 'en' }] }
-        : { text: 'Cambio a español. Seguiré vigilando en este idioma.', tools: [{ name: 'setLanguage', lang: 'es' }] };
+        ? { text: 'Switching to English. I will keep watch in this language from now on.', lang: 'en', tools: [{ name: 'setLanguage', lang: 'en' }] }
+        : { text: 'Cambio a español. Seguiré vigilando en este idioma.', lang: 'es', tools: [{ name: 'setLanguage', lang: 'es' }] };
     }
     case 'open_link': {
       const link = ents.LINK ?? 'cv';
@@ -419,6 +419,9 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
       };
     case 'anarchy':
       return { text: es ? 'Usted lo pidió.' : 'You asked for it.', tools: [{ name: 'anarchy' }], handOff: true };
+    // Not a model intent: the brain asks this when two readings are equally likely.
+    case 'clarify':
+      return { text: es ? '¿Se refiere a una de estas?' : 'Did you mean one of these?', tools: [] };
     default:
       return {
         text: es

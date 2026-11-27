@@ -56,7 +56,11 @@ export function continueContact(
     case 'name': {
       draft.name = text.replace(NAME_PREFIX, '').slice(0, 120);
       draft.step = 'email';
-      return { text: es ? `Gracias, ${draft.name}. ¿A qué correo puede responderle?` : `Thank you, ${draft.name}. Which email can he reply to?`, tools: [] };
+      return {
+        text: es ? `Gracias, ${draft.name}. ¿A qué correo puede responderle?` : `Thank you, ${draft.name}. Which email can he reply to?`,
+        spoken: es ? 'Gracias. ¿A qué correo puede responderle?' : 'Thank you. Which email can he reply to?',
+        tools: [],
+      };
     }
     case 'email': {
       const email = text.match(/[^\s<>()]+@[^\s<>()]+/)?.[0] ?? text;
@@ -92,6 +96,7 @@ export function continueContact(
           tools: [{ name: 'sendContact' }],
           after: {
             ok: es ? `Listo: mensaje enviado. Sebastian le responderá a ${email}.` : `Done: message sent. Sebastian will reply to ${email}.`,
+            spokenOk: es ? 'Listo: mensaje enviado. Sebastian le responderá a ese correo.' : 'Done: message sent. Sebastian will reply to that address.',
             fail: es
               ? `No se pudo enviar. El formulario quedó lleno: puede revisarlo y enviarlo usted, o escribirle a ${c.Bio.email}.`
               : `It could not be sent. The form is still filled in: you can review and send it yourself, or write to ${c.Bio.email}.`,

@@ -36,8 +36,9 @@ import type { DialogState } from './dialog';
 import { loadNLU, loadWhenIdle } from './nlu/load.ts';
 import type { Understanding } from './nlu/nlu.ts';
 import XRay from './XRay';
-import { unlockAudio } from './guitar';
-import { canListen, canSpeak, hush, listen, primeSpeech, speak } from './voice';
+import { unlockAudio } from './audio';
+import { glitchBurst, powerDown, powerUp } from './sfx';
+import { canListen, canSpeak, hush, listen, prepareVoice, primeSpeech, speak, voiceMs } from './voice';
 import { signals, type AegisMode } from './signals';
 import * as S from './styles';
 
@@ -182,6 +183,8 @@ const Aegis = () => {
   const anarchyOn = useRef(false);
   const pokes = useRef<number[]>([]);
   const stopListening = useRef<(() => void) | null>(null);
+  // When the line being said aloud ends.
+  const voiceUntil = useRef(0);
 
   // Latest values for listeners registered once.
   const live = useRef({ panel, voiceOn, constants, setLang, docked });
@@ -206,9 +209,18 @@ const Aegis = () => {
     later(() => modeToken.current === token && setMode('idle'), Math.max(ms, 700));
   };
 
-  const voice = (text: string) => {
-    if (live.current.voiceOn) speak(text, live.current.constants.lang);
+  // Shows as speaking for as long as the words take to appear, or to be said aloud.
+  const transmit = (text: string, spoken = text, lang = live.current.constants.lang) => {
+    const voiced = live.current.voiceOn;
+    const heard = voiced ? voiceMs(spoken, lang) : 0;
+    voiceUntil.current = performance.now() + heard;
+    speakFor(Math.max(revealMs(text), heard));
+    if (voiced) speak(spoken, lang);
   };
+  const untilHeard = () => Math.max(0, voiceUntil.current - performance.now());
+
+  // How long to leave a line before the next, so the voice is never cut off.
+  const holdFor = (line: string, ms: number) => Math.max(ms, live.current.voiceOn ? voiceMs(line, live.current.constants.lang) + 500 : 0);
 
   const pushAegis = (m: Omit<Message, 'id' | 'from' | 'fresh'>) => {
     const id = nextId.current++;
@@ -217,11 +229,12 @@ const Aegis = () => {
   };
 
   // Docked, A.E.G.I.S. speaks in the console; otherwise in a caption by the lens.
-  const say = (text: string, suggestions?: string[]) => {
+  // `echo` repeats on screen a line that was already said aloud.
+  const say = (text: string, suggestions?: string[], { spoken, echo }: { spoken?: string; echo?: boolean } = {}) => {
     if (live.current.docked) pushAegis({ text, suggestions });
     else setCaption({ id: nextId.current++, text, leaving: false });
-    speakFor(revealMs(text));
-    voice(text);
+    if (echo) speakFor(revealMs(text));
+    else transmit(text, spoken);
   };
 
   const dismissCaption = () => {
@@ -236,8 +249,10 @@ const Aegis = () => {
     later(() => rageToken.current === token && setRage(false), ms);
   };
 
-  const glitch = () => {
+  // `loud` for faults the visitor caused; the core's idle flickers stay silent.
+  const glitch = (loud = true) => {
     signals.glitchAt = performance.now();
+    if (loud && live.current.voiceOn) glitchBurst();
   };
 
   // Comment on what the visitor does, sparingly: one aside every 20 s at most.
@@ -256,6 +271,8 @@ const Aegis = () => {
   };
 
   const setVoice = (on: boolean) => {
+    if (on !== live.current.voiceOn) (on ? powerUp : powerDown)();
+    if (on) void prepareVoice();
     setVoiceOn(on);
     live.current.voiceOn = on;
     try {
@@ -300,7 +317,7 @@ const Aegis = () => {
         if (!stillRunning()) return;
         const line = remarkFor(stop, live.current.constants);
         say(line);
-        await wait(prefersReducedMotion() ? 3500 : 3200 + line.length * 32);
+        await wait(holdFor(line, prefersReducedMotion() ? 3500 : 3200 + line.length * 32));
       }
       if (!stillRunning()) return;
       writeSeen(seen.current);
@@ -316,21 +333,24 @@ const Aegis = () => {
     anarchyOn.current = true;
     const lines = anarchyScript(live.current.constants);
     const root = document.documentElement;
-    quietUntil.current = performance.now() + 11000;
+    // Each decree waits for the last to be heard in full.
+    const second = holdFor(lines[0], 3600);
+    const third = second + holdFor(lines[1], 4300);
+    quietUntil.current = performance.now() + third + 3100;
     root.classList.add('aegis-anarchy');
-    rageFor(7600);
+    rageFor(third - 300);
     glitch();
     say(lines[0]);
     later(() => {
       glitch();
       say(lines[1]);
       void scrollTo('contact');
-    }, 3600);
+    }, second);
     later(() => {
       root.classList.remove('aegis-anarchy');
       say(lines[2]);
       anarchyOn.current = false;
-    }, 7900);
+    }, third);
   };
 
   const setDocked = (on: boolean) => {
@@ -380,6 +400,7 @@ const Aegis = () => {
     const offMode = onCommand('aegis.mode', (p) => setDocked(p.toggle ? !live.current.docked : Boolean(p.on)));
     const offModeQuery = onCommand('aegis.mode-query', () => ({ on: live.current.docked }));
     if (live.current.docked) later(() => setDocked(true), 900);
+    if (live.current.voiceOn) void prepareVoice();
     let lastY = window.scrollY;
     let lastInput = performance.now();
     let hiddenAt = 0;
@@ -491,7 +512,7 @@ const Aegis = () => {
     let faultTimer = 0;
     const scheduleFault = () => {
       faultTimer = window.setTimeout(() => {
-        if (!document.hidden && !prefersReducedMotion()) glitch();
+        if (!document.hidden && !prefersReducedMotion()) glitch(false);
         scheduleFault();
       }, 45000 + Math.random() * 65000);
     };
@@ -621,8 +642,7 @@ const Aegis = () => {
     void loadNLU();
     if (messages.length === 0) {
       setMessages([{ id: nextId.current++, from: 'aegis', text: t.intro, fresh: true, suggest: true }]);
-      speakFor(revealMs(t.intro));
-      voice(t.intro);
+      transmit(t.intro);
     }
     // On touch screens, focusing would throw the keyboard over the intro.
     if (!window.matchMedia('(pointer: coarse)').matches) {
@@ -746,9 +766,9 @@ const Aegis = () => {
         })),
       });
       if (understanding) dialog.current.lastUnderstanding = understanding;
-      const reveal = revealMs(reply.text);
-      speakFor(reveal);
-      voice(reply.text);
+      transmit(reply.text, reply.spoken, reply.lang);
+      // What follows waits for the line to be read, or heard.
+      const reveal = Math.max(revealMs(reply.text), untilHeard());
       if (reply.hostile) {
         rageFor(3200);
         glitch();
@@ -760,16 +780,17 @@ const Aegis = () => {
           quietUntil.current = performance.now() + 5000;
           closePanel(false);
           // The tour and the protocol narrate themselves; anything else is echoed.
-          if (!reply.tools.some((c) => c.name === 'tour' || c.name === 'anarchy')) later(() => say(reply.text), 500);
+          if (!reply.tools.some((c) => c.name === 'tour' || c.name === 'anarchy')) later(() => say(reply.text, undefined, { echo: true }), 500);
         }
         const ok = await runTools(id, reply.tools);
         if (reply.after) {
+          await wait(untilHeard());
           const line = ok ? reply.after.ok : reply.after.fail;
-          if (live.current.panel === 'closed' && !live.current.docked) say(line);
+          const spoken = ok ? reply.after.spokenOk : undefined;
+          if (live.current.panel === 'closed' && !live.current.docked) say(line, undefined, { spoken });
           else {
             pushAegis({ text: line });
-            speakFor(revealMs(line));
-            voice(line);
+            transmit(line, spoken);
           }
         }
       }, handOff ? reveal + 500 : Math.min(reveal * 0.6, 900));

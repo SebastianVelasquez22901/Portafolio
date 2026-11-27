@@ -1,17 +1,7 @@
 // A plucked, overdriven string synthesised in the browser (Karplus–Strong), so
 // A.E.G.I.S. can demonstrate a sweep-picked arpeggio without shipping audio files.
 
-let ctx: AudioContext | null = null;
-
-// Must run inside the visitor's click or keypress; browsers only allow audio after one.
-export function unlockAudio() {
-  try {
-    ctx ??= new AudioContext();
-    if (ctx.state === 'suspended') void ctx.resume();
-  } catch {
-    ctx = null;
-  }
-}
+import { audioContext, unlockAudio } from './audio';
 
 function pluck(audio: AudioContext, freq: number, seconds: number) {
   const rate = audio.sampleRate;
@@ -50,7 +40,7 @@ const ARPEGGIO = [0, 3, 7, 12, 15, 19, 24, 19, 15, 12, 7, 3, 0].map(semis);
 
 export function playArpeggio(): boolean {
   unlockAudio();
-  const audio = ctx;
+  const audio = audioContext();
   if (!audio) return false;
 
   const drive = audio.createWaveShaper();
