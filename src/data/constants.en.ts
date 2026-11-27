@@ -4,6 +4,8 @@ const Bio = {
   name: 'Sebastian Velasquez',
   role: 'Senior AI Developer',
   company: 'Steamops',
+  intro:
+    'I am a motivated and versatile person, always willing to face new challenges. With a passion for learning, I am committed to growing in a comprehensive way. With a positive attitude and a growth mindset.',
   lead: 'I build AI voice agents that understand context and connect in real time with CRMs, VoIP and Twilio.',
   description:
     'I also build full-stack applications end to end, from the database to the interface, with Python, NestJS, Next.js and .NET.',
@@ -39,6 +41,8 @@ const experiences = [
     img: 'https://framerusercontent.com/images/5gz6pXyT1LLMVzsZOf27lhUzY.png?scale-down-to=512&lossless=1',
     role: 'Senior AI Developer',
     company: 'Steamops',
+  intro:
+    'I am a motivated and versatile person, always willing to face new challenges. With a passion for learning, I am committed to growing in a comprehensive way. With a positive attitude and a growth mindset.',
     date: 'February 2026 – present',
     current: true,
     desc: 'I design, build and deploy AI-powered applications and voice automation flows, integrating LLMs with function calling for dynamic, context-aware interactions. I build real-time integrations with external systems (CRM, VoIP) and Twilio-based communication flows, working with modular, event-driven architectures and ensuring scalability, security and maintainability through CI/CD best practices.',
@@ -178,5 +182,14 @@ const copy = {
   },
 };
 
-const constants: Constants = { Bio, courses, education, experiences, projects, skills, copy, lang: 'en' };
+const personal = {
+  instrument: 'guitar',
+  technique: 'sweep picking',
+  team: 'Bayern Munich',
+  book: '11/22/63',
+  bookAuthor: 'Stephen King',
+  country: 'Guatemala',
+};
+
+const constants: Constants = { Bio, courses, education, experiences, projects, skills, copy, personal, lang: 'en' };
 export default constants;

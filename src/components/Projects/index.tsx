@@ -1,8 +1,10 @@
+import { useRef } from 'react';
 import styled from 'styled-components';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { FaGithub } from 'react-icons/fa6';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { Section, Inner, SectionHeader, H2, Intro, Tag, TagList, satinSheen } from '../ui';
+import { mark, slug, useAegisCommand } from '../Aegis/bridge';
 
 const Grid = styled.ul`
   list-style: none;
@@ -101,6 +103,14 @@ const CardLink = styled.a<{ $primary?: boolean }>`
 const Projects = () => {
   const { constants } = usePortfolio();
   const t = constants.copy.projects;
+  const cards = useRef(new Map<string, HTMLElement>());
+
+  useAegisCommand('projects.focus', (p) => {
+    const project = constants.projects.find((pr) => slug(pr.title) === p.id);
+    if (!project) return;
+    mark(cards.current.get(slug(project.title)) ?? null);
+    return project.title;
+  });
 
   return (
     <Section id="projects" aria-labelledby="projects-title">
@@ -111,7 +121,13 @@ const Projects = () => {
         </SectionHeader>
         <Grid>
           {constants.projects.map((project) => (
-            <Card key={project.id}>
+            <Card
+              key={project.id}
+              data-aegis={`project:${slug(project.title)}`}
+              ref={(el: HTMLElement | null) => {
+                if (el) cards.current.set(slug(project.title), el);
+              }}
+            >
               <Shot>
                 <img src={project.image} alt="" width={800} height={500} loading="lazy" decoding="async" />
               </Shot>

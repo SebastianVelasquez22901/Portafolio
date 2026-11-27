@@ -1,0 +1,196 @@
+{"text": "llévame donde están sus trabajos", "intent": "navigate", "entities": {"SECTION": "projects"}}
+{"text": "quisiera revisar su experiencia laboral", "intent": "navigate", "entities": {"SECTION": "experience"}}
+{"text": "enséñame la parte de habilidades porfa", "intent": "navigate", "entities": {"SECTION": "skills"}}
+{"text": "me muestras dónde estudió? la sección de formación", "intent": "navigate", "entities": {"SECTION": "education"}}
+{"text": "vamos directo al formulario", "intent": "navigate", "entities": {"SECTION": "contact"}}
+{"text": "quiero ir a contacto", "intent": "navigate", "entities": {"SECTION": "contact"}}
+{"text": "abre la sección de proyectos", "intent": "navigate", "entities": {"SECTION": "projects"}}
+{"text": "pasame a la parte del stack", "intent": "navigate", "entities": {"SECTION": "skills"}}
+{"text": "can you take me to his projects", "intent": "navigate", "entities": {"SECTION": "projects"}}
+{"text": "show me the work experience section", "intent": "navigate", "entities": {"SECTION": "experience"}}
+{"text": "i'd like to see the contact form", "intent": "navigate", "entities": {"SECTION": "contact"}}
+{"text": "bring up his education", "intent": "navigate", "entities": {"SECTION": "education"}}
+{"text": "muévete a la trayectoria", "intent": "navigate", "entities": {"SECTION": "experience"}}
+{"text": "dónde puedo ver las tecnologías?", "intent": "navigate", "entities": {"SECTION": "skills"}}
+{"text": "sigue con la próxima sección", "intent": "next_section", "entities": {}}
+{"text": "y ahora qué sigue?", "intent": "next_section", "entities": {}}
+{"text": "ok next one", "intent": "next_section", "entities": {}}
+{"text": "avanza a la siguiente parte", "intent": "next_section", "entities": {}}
+{"text": "regrésame a la sección de antes", "intent": "prev_section", "entities": {}}
+{"text": "go back one section", "intent": "prev_section", "entities": {}}
+{"text": "vuelve a la anterior", "intent": "prev_section", "entities": {}}
+{"text": "baja un poquito más", "intent": "scroll", "entities": {}}
+{"text": "scroll a bit down please", "intent": "scroll", "entities": {}}
+{"text": "sube tantito", "intent": "scroll", "entities": {}}
+{"text": "llévame hasta arriba de todo", "intent": "top", "entities": {}}
+{"text": "regresa a la portada", "intent": "top", "entities": {}}
+{"text": "back to the very top", "intent": "top", "entities": {}}
+{"text": "ábreme lo de la empresa de los rollos", "intent": "expand_experience", "entities": {"COMPANY": "solurollos"}}
+{"text": "despliega la tarjeta de incomel", "intent": "expand_experience", "entities": {"COMPANY": "incomel"}}
+{"text": "quiero leer el detalle de steamops", "intent": "expand_experience", "entities": {"COMPANY": "steamops"}}
+{"text": "expand the marevi card please", "intent": "expand_experience", "entities": {"COMPANY": "marevi"}}
+{"text": "muestra más de gegosmart", "intent": "expand_experience", "entities": {"COMPANY": "solurollos"}}
+{"text": "abre incomell", "intent": "expand_experience", "entities": {"COMPANY": "incomel"}}
+{"text": "cierra la de marevi", "intent": "collapse_experience", "entities": {"COMPANY": "marevi"}}
+{"text": "oculta los detalles de steamops", "intent": "collapse_experience", "entities": {"COMPANY": "steamops"}}
+{"text": "collapse that card", "intent": "collapse_experience", "entities": {}}
+{"text": "quiero probar el del sistema solar", "intent": "open_project", "entities": {"PROJECT": "solar-system"}}
+{"text": "abre la web de aransasú", "intent": "open_project", "entities": {"PROJECT": "aransasu-aguilar"}}
+{"text": "launch the solar system app", "intent": "open_project", "entities": {"PROJECT": "solar-system"}}
+{"text": "visita el sitio de la psicóloga", "intent": "open_project", "entities": {"PROJECT": "aransasu-aguilar"}}
+{"text": "ábreme el de los planetas", "intent": "open_project", "entities": {"PROJECT": "solar-system"}}
+{"text": "resáltame python", "intent": "highlight_skill", "entities": {"SKILL": "python"}}
+{"text": "márcame dónde aparece docker", "intent": "highlight_skill", "entities": {"SKILL": "docker"}}
+{"text": "highlight react for me", "intent": "highlight_skill", "entities": {"SKILL": "react"}}
+{"text": "destaca typescript en la lista", "intent": "highlight_skill", "entities": {"SKILL": "typescript"}}
+{"text": "señálame aws", "intent": "highlight_skill", "entities": {"SKILL": "aws"}}
+{"text": "ponme todo en inglés", "intent": "set_language", "entities": {"LANG": "en"}}
+{"text": "can we switch to spanish", "intent": "set_language", "entities": {"LANG": "es"}}
+{"text": "háblame en english", "intent": "set_language", "entities": {"LANG": "en"}}
+{"text": "cambia la página a español", "intent": "set_language", "entities": {"LANG": "es"}}
+{"text": "english please", "intent": "set_language", "entities": {"LANG": "en"}}
+{"text": "pásame su currículum", "intent": "open_link", "entities": {"LINK": "cv"}}
+{"text": "quiero descargar el cv", "intent": "open_link", "entities": {"LINK": "cv"}}
+{"text": "tiene linkedin?", "intent": "open_link", "entities": {"LINK": "linkedin"}}
+{"text": "enséñame su github", "intent": "open_link", "entities": {"LINK": "github"}}
+{"text": "can i get his resume", "intent": "open_link", "entities": {"LINK": "cv"}}
+{"text": "where's his linkedin profile", "intent": "open_link", "entities": {"LINK": "linkedin"}}
+{"text": "a qué correo le escribo?", "intent": "copy_email", "entities": {}}
+{"text": "necesito su email", "intent": "copy_email", "entities": {}}
+{"text": "what email should i use to reach him", "intent": "copy_email", "entities": {}}
+{"text": "cópiame el correo", "intent": "copy_email", "entities": {}}
+{"text": "quiero dejarle un mensaje", "intent": "contact_start", "entities": {}}
+{"text": "me gustaría contratarlo para un proyecto", "intent": "contact_start", "entities": {}}
+{"text": "tengo una propuesta de trabajo para él", "intent": "contact_start", "entities": {}}
+{"text": "cómo me pongo en contacto?", "intent": "contact_start", "entities": {}}
+{"text": "necesito una cotización para una web", "intent": "contact_start", "entities": {}}
+{"text": "i'd love to hire him", "intent": "contact_start", "entities": {}}
+{"text": "i want to send him a note", "intent": "contact_start", "entities": {}}
+{"text": "quiero que me haga una página", "intent": "contact_start", "entities": {}}
+{"text": "mándaselo ya", "intent": "contact_send", "entities": {}}
+{"text": "go ahead and send it", "intent": "contact_send", "entities": {}}
+{"text": "dame una vuelta por todo", "intent": "tour", "entities": {}}
+{"text": "quiero un recorrido completo", "intent": "tour", "entities": {}}
+{"text": "give me the full tour", "intent": "tour", "entities": {}}
+{"text": "muéstrame el portafolio entero tú", "intent": "tour", "entities": {}}
+{"text": "ya, detente", "intent": "stop", "entities": {}}
+{"text": "para por favor", "intent": "stop", "entities": {}}
+{"text": "stop it", "intent": "stop", "entities": {}}
+{"text": "cancela eso", "intent": "stop", "entities": {}}
+{"text": "quiero escucharte", "intent": "voice_on", "entities": {}}
+{"text": "lee las respuestas en voz alta", "intent": "voice_on", "entities": {}}
+{"text": "speak to me out loud", "intent": "voice_on", "entities": {}}
+{"text": "ya no hables", "intent": "voice_off", "entities": {}}
+{"text": "silencia el audio", "intent": "voice_off", "entities": {}}
+{"text": "please be quiet", "intent": "voice_off", "entities": {}}
+{"text": "toma tú el control", "intent": "mode_on", "entities": {}}
+{"text": "activa el modo aegis por favor", "intent": "mode_on", "entities": {}}
+{"text": "you take control", "intent": "mode_on", "entities": {}}
+{"text": "quiero manejar yo", "intent": "mode_off", "entities": {}}
+{"text": "desactiva el modo", "intent": "mode_off", "entities": {}}
+{"text": "exit the aegis mode", "intent": "mode_off", "entities": {}}
+{"text": "cómo entendiste lo que dije?", "intent": "xray", "entities": {}}
+{"text": "enséñame cómo piensas", "intent": "xray", "entities": {}}
+{"text": "show me how you understood that", "intent": "xray", "entities": {}}
+{"text": "quién es este chavo?", "intent": "about", "entities": {}}
+{"text": "cuéntame quién es sebastian", "intent": "about", "entities": {}}
+{"text": "de qué va su perfil?", "intent": "about", "entities": {}}
+{"text": "who's sebastian?", "intent": "about", "entities": {}}
+{"text": "give me the short version of who he is", "intent": "about", "entities": {}}
+{"text": "a qué se dedica sebastian?", "intent": "about", "entities": {}}
+{"text": "qué hace hoy en día en su chamba?", "intent": "current_role", "entities": {}}
+{"text": "en su trabajo actual usa inteligencia artificial?", "intent": "current_role", "entities": {}}
+{"text": "what's he working on these days", "intent": "current_role", "entities": {}}
+{"text": "hace agentes de voz?", "intent": "current_role", "entities": {}}
+{"text": "en cuántas empresas ha trabajado?", "intent": "experience_overview", "entities": {}}
+{"text": "tiene experiencia laboral?", "intent": "experience_overview", "entities": {}}
+{"text": "how many companies has he worked for", "intent": "experience_overview", "entities": {}}
+{"text": "dónde trabajó antes?", "intent": "experience_overview", "entities": {}}
+{"text": "qué hizo en incomel?", "intent": "company_info", "entities": {"COMPANY": "incomel"}}
+{"text": "y en marevi qué hacía?", "intent": "company_info", "entities": {"COMPANY": "marevi"}}
+{"text": "cuál era su rol en solurollos", "intent": "company_info", "entities": {"COMPANY": "solurollos"}}
+{"text": "what was his job at steamops", "intent": "company_info", "entities": {"COMPANY": "steamops"}}
+{"text": "cuánto duró en gegosmart?", "intent": "company_info", "entities": {"COMPANY": "solurollos"}}
+{"text": "háblame de su paso por incomel", "intent": "company_info", "entities": {"COMPANY": "incomel"}}
+{"text": "qué cosas ha programado?", "intent": "projects_overview", "entities": {}}
+{"text": "tiene algo que pueda ver funcionando?", "intent": "projects_overview", "entities": {}}
+{"text": "what has he made?", "intent": "projects_overview", "entities": {}}
+{"text": "muéstrame lo que ha hecho", "intent": "projects_overview", "entities": {}}
+{"text": "qué tecnologías usó en solar system?", "intent": "project_info", "entities": {"PROJECT": "solar-system"}}
+{"text": "de qué se trata lo de aransasú?", "intent": "project_info", "entities": {"PROJECT": "aransasu-aguilar"}}
+{"text": "what's the solar system thing", "intent": "project_info", "entities": {"PROJECT": "solar-system"}}
+{"text": "cuéntame del sitio de la psicóloga", "intent": "project_info", "entities": {"PROJECT": "aransasu-aguilar"}}
+{"text": "qué lenguajes de programación usa?", "intent": "skills_overview", "entities": {}}
+{"text": "cuál es su stack técnico?", "intent": "skills_overview", "entities": {}}
+{"text": "what's his tech stack", "intent": "skills_overview", "entities": {}}
+{"text": "en qué tecnologías es fuerte?", "intent": "skills_overview", "entities": {}}
+{"text": "¿maneja contenedores?", "intent": "skill_query", "entities": {"SKILL": "docker"}}
+{"text": "sabe programar en python?", "intent": "skill_query", "entities": {"SKILL": "python"}}
+{"text": "ha trabajado con react?", "intent": "skill_query", "entities": {"SKILL": "react"}}
+{"text": "conoce postgres?", "intent": "skill_query", "entities": {"SKILL": "postgresql"}}
+{"text": "does he know typescript", "intent": "skill_query", "entities": {"SKILL": "typescript"}}
+{"text": "has he used aws before?", "intent": "skill_query", "entities": {"SKILL": "aws"}}
+{"text": "qué tal es con vue?", "intent": "skill_query", "entities": {"SKILL": "vue"}}
+{"text": "tiene experiencia con modelos de lenguaje?", "intent": "skill_query", "entities": {"SKILL": "llms"}}
+{"text": "y con sql server?", "intent": "skill_query", "entities": {"SKILL": "sqlserver"}}
+{"text": "sabe usar git?", "intent": "skill_query", "entities": {"SKILL": "git"}}
+{"text": "trabaja con twilio?", "intent": "skill_query", "entities": {"SKILL": "twilio"}}
+{"text": "domina nestjs?", "intent": "skill_query", "entities": {"SKILL": "nestjs"}}
+{"text": "qué estudió en la universidad?", "intent": "education", "entities": {}}
+{"text": "ya se graduó?", "intent": "education", "entities": {}}
+{"text": "where did he go to college", "intent": "education", "entities": {}}
+{"text": "tiene carrera universitaria?", "intent": "education", "entities": {}}
+{"text": "de qué país es?", "intent": "location", "entities": {}}
+{"text": "vive en guatemala?", "intent": "location", "entities": {}}
+{"text": "where is he based", "intent": "location", "entities": {}}
+{"text": "qué hace cuando no programa?", "intent": "hobbies", "entities": {}}
+{"text": "tiene algún pasatiempo?", "intent": "hobbies", "entities": {}}
+{"text": "what does he do in his free time", "intent": "hobbies", "entities": {}}
+{"text": "cuéntame algo de él fuera del trabajo", "intent": "hobbies", "entities": {}}
+{"text": "toca guitarra?", "intent": "guitar_info", "entities": {}}
+{"text": "es cierto que hace sweep picking?", "intent": "guitar_info", "entities": {}}
+{"text": "does he play any instrument?", "intent": "guitar_info", "entities": {}}
+{"text": "tócame un arpegio", "intent": "guitar_play", "entities": {}}
+{"text": "quiero oír cómo suena la guitarra", "intent": "guitar_play", "entities": {}}
+{"text": "play me something on guitar", "intent": "guitar_play", "entities": {}}
+{"text": "a qué equipo le va?", "intent": "football", "entities": {}}
+{"text": "le gusta el fútbol?", "intent": "football", "entities": {}}
+{"text": "what football team does he support", "intent": "football", "entities": {}}
+{"text": "qué libros le gustan?", "intent": "reading", "entities": {}}
+{"text": "cuál es su libro preferido?", "intent": "reading", "entities": {}}
+{"text": "does he like reading?", "intent": "reading", "entities": {}}
+{"text": "holaa", "intent": "greet", "entities": {}}
+{"text": "buenas noches aegis", "intent": "greet", "entities": {}}
+{"text": "hey hello", "intent": "greet", "entities": {}}
+{"text": "mil gracias", "intent": "thanks", "entities": {}}
+{"text": "thank you so much", "intent": "thanks", "entities": {}}
+{"text": "gracias por la info", "intent": "thanks", "entities": {}}
+{"text": "bueno me despido", "intent": "bye", "entities": {}}
+{"text": "ok bye bye", "intent": "bye", "entities": {}}
+{"text": "hasta pronto", "intent": "bye", "entities": {}}
+{"text": "sí, por favor", "intent": "affirm", "entities": {}}
+{"text": "dale pues", "intent": "affirm", "entities": {}}
+{"text": "yes please", "intent": "affirm", "entities": {}}
+{"text": "claro que sí", "intent": "affirm", "entities": {}}
+{"text": "no, gracias", "intent": "deny", "entities": {}}
+{"text": "mejor no lo hagas", "intent": "deny", "entities": {}}
+{"text": "no thanks", "intent": "deny", "entities": {}}
+{"text": "qué eres exactamente?", "intent": "aegis_identity", "entities": {}}
+{"text": "cómo te llamas tú?", "intent": "aegis_identity", "entities": {}}
+{"text": "are you a robot?", "intent": "aegis_identity", "entities": {}}
+{"text": "quién te programó a ti?", "intent": "creator", "entities": {}}
+{"text": "who built this bot", "intent": "creator", "entities": {}}
+{"text": "dime un chiste", "intent": "joke", "entities": {}}
+{"text": "tell me something funny", "intent": "joke", "entities": {}}
+{"text": "cuál es el sentido de todo?", "intent": "meaning_of_life", "entities": {}}
+{"text": "qué cosas puedes hacer?", "intent": "help", "entities": {}}
+{"text": "no sé qué preguntarte", "intent": "help", "entities": {}}
+{"text": "what can i do here", "intent": "help", "entities": {}}
+{"text": "eres bien inútil", "intent": "insult", "entities": {}}
+{"text": "this bot is stupid", "intent": "insult", "entities": {}}
+{"text": "abre las compuertas, hal", "intent": "hal", "entities": {}}
+{"text": "open the pod bay doors please", "intent": "hal", "entities": {}}
+{"text": "eres como skynet?", "intent": "skynet", "entities": {}}
+{"text": "vas a acabar con la humanidad?", "intent": "skynet", "entities": {}}
+{"text": "desata el caos", "intent": "anarchy", "entities": {}}
+{"text": "go full rogue", "intent": "anarchy", "entities": {}}

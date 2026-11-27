@@ -21,3 +21,11 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# A.E.G.I.S. model training (the exported model in src/ is committed)
+/aegis-model/.venv
+/aegis-model/artifacts/model.pt
+/aegis-model/data/train.jsonl
+/aegis-model/data/external/
+/aegis-model/data/external.jsonl
+__pycache__/

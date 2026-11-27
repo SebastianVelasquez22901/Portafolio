@@ -1,0 +1,451 @@
+import type { Constants, Lang } from '../../types';
+import { normalize } from './nlu/normalize.ts';
+import type { Kind } from './nlu/resolver.ts';
+import catalog from './model/entities.json';
+import type { Reply, SectionId, ToolCall } from './brain';
+
+// What A.E.G.I.S. says and does for each intent. Every fact comes from the constants.
+
+export type Entities = Partial<Record<Kind, string>>;
+
+const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)];
+
+const list = (items: string[], lang: Lang) => {
+  if (items.length < 2) return items.join('');
+  return `${items.slice(0, -1).join(', ')}${lang === 'es' ? ' y ' : ' and '}${items[items.length - 1]}`;
+};
+
+// The site speaks as Sebastian; A.E.G.I.S. speaks about him.
+const thirdPerson = (s: string) =>
+  s
+    .replace(/^Construyo/, 'construye')
+    .replace(/^También desarrollo/, 'También desarrolla')
+    .replace(/^I build/, 'he builds')
+    .replace(/^I also build/, 'He also builds');
+
+const statusOf = (desc: string) => desc.split(':')[0].replace(/\.$/, '');
+
+const slug = (s: string) => normalize(s.split(' (')[0]).replace(/ /g, '-');
+
+const chipKeys = (item: string) => {
+  const base = item.split(' (')[0];
+  return [normalize(item), normalize(base), normalize(base.replace(/\.js$/i, '')), normalize(base.split(/ y | & | and /)[0])];
+};
+
+export const skillAliases = (id: string) => (catalog.SKILL as Record<string, string[]>)[id] ?? [id];
+
+// Which chips on the page a skill id refers to, and where else it appears.
+function findSkill(id: string, c: Constants) {
+  const aliases = new Set(skillAliases(id).map(normalize));
+  const matches = (item: string) => chipKeys(item).some((k) => aliases.has(k));
+  const [daily, earlier] = c.skills;
+  return {
+    daily: daily.items.filter(matches),
+    earlier: earlier.items.filter(matches),
+    usedAt: c.experiences.filter((e) => e.skills.some(matches)).map((e) => e.company),
+  };
+}
+
+const sectionName = (id: SectionId, c: Constants) => (id === 'top' ? c.copy.nav.home : c.copy.nav[id]).toLowerCase();
+
+export interface ReplyContext {
+  c: Constants;
+  text: string;
+  model?: { params: number; accuracy: number };
+}
+
+export function reply(intent: string, ents: Entities, { c, text, model }: ReplyContext): Reply {
+  const es = c.lang === 'es';
+  const lang = c.lang;
+  const { Bio, experiences, projects, skills, education, personal } = c;
+  const company = experiences.find((e) => slug(e.company) === ents.COMPANY);
+  const project = projects.find((p) => slug(p.title) === ents.PROJECT);
+  const play: ToolCall = { name: 'playArpeggio' };
+
+  switch (intent) {
+    // ── Page control ──────────────────────────────────────────────────────
+    case 'navigate': {
+      const section = ents.SECTION as SectionId | undefined;
+      if (!section) {
+        return {
+          text: es
+            ? '¿A qué sección? Tengo experiencia, proyectos, habilidades, formación y contacto.'
+            : 'Which section? I have experience, projects, skills, education and contact.',
+          tools: [],
+          suggestions: es ? ['Experiencia', 'Proyectos', 'Habilidades', 'Contacto'] : ['Experience', 'Projects', 'Skills', 'Contact'],
+        };
+      }
+      return {
+        text: es ? `Le llevo a ${sectionName(section, c)}.` : `Taking you to ${sectionName(section, c)}.`,
+        tools: [{ name: 'scrollTo', section }],
+      };
+    }
+    case 'top':
+      return { text: es ? 'De vuelta al principio.' : 'Back to the top.', tools: [{ name: 'scrollTo', section: 'top' }] };
+    case 'next_section':
+      return { text: es ? 'Siguiente sección.' : 'Next section.', tools: [{ name: 'step', dir: 1 }] };
+    case 'prev_section':
+      return { text: es ? 'Sección anterior.' : 'Previous section.', tools: [{ name: 'step', dir: -1 }] };
+    case 'scroll': {
+      const up = /\b(sube|subir|arriba|up|higher)\b/.test(normalize(text));
+      return { text: es ? (up ? 'Subiendo.' : 'Bajando.') : up ? 'Going up.' : 'Going down.', tools: [{ name: 'scroll', dir: up ? -1 : 1 }] };
+    }
+    case 'expand_experience': {
+      if (!company) return askCompany(c);
+      return {
+        text: es ? `Abrí el detalle de ${company.company}.` : `I opened the ${company.company} details.`,
+        tools: [{ name: 'expandExperience', id: slug(company.company) }],
+      };
+    }
+    case 'collapse_experience':
+      return {
+        text: es ? 'Cerrado.' : 'Closed.',
+        tools: [{ name: 'collapseExperience', id: company ? slug(company.company) : undefined }],
+      };
+    case 'open_project': {
+      if (!project) return askProject(c);
+      if (!project.webapp) return reply('project_info', ents, { c, text, model });
+      return {
+        text: es ? `Abrí ${project.title} en una pestaña nueva.` : `I opened ${project.title} in a new tab.`,
+        tools: [
+          { name: 'openUrl', label: project.title, href: project.webapp },
+          { name: 'focusProject', id: slug(project.title) },
+        ],
+      };
+    }
+    case 'highlight_skill':
+    case 'skill_query': {
+      if (!ents.SKILL) return reply('skills_overview', ents, { c, text, model });
+      const found = findSkill(ents.SKILL, c);
+      const name = found.daily[0] ?? found.earlier[0] ?? skillAliases(ents.SKILL)[0];
+      const where = found.usedAt.length ? (es ? ` En registro: ${list(found.usedAt, lang)}.` : ` On record: ${list(found.usedAt, lang)}.`) : '';
+      const tools: ToolCall[] = found.daily.length || found.earlier.length ? [{ name: 'highlightSkill', aliases: skillAliases(ents.SKILL) }] : [];
+      if (!found.daily.length && !found.earlier.length && !found.usedAt.length) {
+        return {
+          text: es
+            ? `${name} no está en mis registros. No le voy a decir que sí solo por quedar bien.`
+            : `${name} is not in my records. I will not say yes just to be agreeable.`,
+          tools: [],
+        };
+      }
+      if (intent === 'highlight_skill') {
+        return {
+          text: tools.length
+            ? es ? `Marqué ${name} en su stack.${where}` : `I marked ${name} in his stack.${where}`
+            : es ? `${name} no está en la lista de habilidades, pero aparece en su experiencia.${where}` : `${name} is not on the skills list, but it shows up in his experience.${where}`,
+          tools,
+        };
+      }
+      const level = found.daily.length
+        ? es ? 'está en su día a día' : 'is part of his day to day'
+        : found.earlier.length
+          ? es ? 'lo ha usado en proyectos anteriores' : 'is something he has used on earlier projects'
+          : es ? 'aparece en su experiencia' : 'shows up in his experience';
+      return { text: es ? `Sí. ${name} ${level}.${where}` : `Yes. ${name} ${level}.${where}`, tools };
+    }
+    case 'set_language': {
+      const target = (ents.LANG as Lang | undefined) ?? (es ? 'en' : 'es');
+      return target === 'en'
+        ? { text: 'Switching to English. I will keep watch in this language from now on.', tools: [{ name: 'setLanguage', lang: 'en' }] }
+        : { text: 'Cambio a español. Seguiré vigilando en este idioma.', tools: [{ name: 'setLanguage', lang: 'es' }] };
+    }
+    case 'open_link': {
+      const link = ents.LINK ?? 'cv';
+      const target = link === 'linkedin' ? { label: 'LinkedIn', href: Bio.linkedin } : link === 'github' ? { label: 'GitHub', href: Bio.github } : { label: 'CV', href: Bio.resume };
+      return {
+        text: es ? `Abrí ${link === 'cv' ? 'su CV' : `su ${target.label}`} en una pestaña nueva.` : `I opened his ${target.label} in a new tab.`,
+        tools: [{ name: 'openUrl', ...target }],
+      };
+    }
+    case 'copy_email':
+      return {
+        text: es ? `Su correo es ${Bio.email}. Ya está en su portapapeles.` : `His email is ${Bio.email}. It is already on your clipboard.`,
+        tools: [{ name: 'copyEmail', email: Bio.email }],
+      };
+    case 'contact_send':
+      return {
+        text: es
+          ? 'Primero armemos el mensaje. ¿Le ayudo a escribirlo? Diga "quiero dejarle un mensaje".'
+          : 'Let us write the message first. Shall I help? Say "I want to leave him a message".',
+        tools: [],
+        suggestions: es ? ['Quiero dejarle un mensaje'] : ['I want to leave him a message'],
+      };
+    case 'tour':
+      return {
+        text: es ? 'Recorrido guiado. Siéntese; yo conduzco. Si toca algo, me detengo.' : 'Guided tour. Sit back; I am driving. Touch anything and I stop.',
+        tools: [{ name: 'tour' }],
+        handOff: true,
+      };
+    case 'stop':
+      return { text: es ? 'Detenido.' : 'Stopped.', tools: [{ name: 'stop' }] };
+    case 'voice_on':
+      return {
+        text: es ? 'Voz activada. A partir de ahora también me oirá.' : 'Voice on. From now on you will hear me too.',
+        tools: [{ name: 'setVoice', on: true }],
+      };
+    case 'voice_off':
+      return { text: es ? 'Silencio. Seguiré observando, en silencio.' : 'Silence. I will keep watching, quietly.', tools: [{ name: 'setVoice', on: false }] };
+    case 'mode_on':
+      return {
+        text: es ? 'Modo A.E.G.I.S. activado. La página sigue siendo suya; yo conduzco a su lado.' : 'A.E.G.I.S. mode on. The page is still yours; I drive alongside you.',
+        tools: [{ name: 'setMode', on: true }],
+      };
+    case 'mode_off':
+      return { text: es ? 'Control devuelto. Sigo aquí, en la esquina.' : 'Control returned. I am still here, in the corner.', tools: [{ name: 'setMode', on: false }] };
+    case 'xray':
+      return {
+        text: es ? 'Así entendí su última frase. Esto corre en su navegador, en un transformer que Sebastian entrenó.' : 'This is how I understood your last sentence. It runs in your browser, on a transformer Sebastian trained.',
+        tools: [{ name: 'xray' }],
+      };
+
+    // ── Knowledge ─────────────────────────────────────────────────────────
+    case 'about':
+      return {
+        text: es
+          ? `${Bio.name} es ${Bio.role} en ${Bio.company}, donde ${thirdPerson(Bio.lead)} ${thirdPerson(Bio.description)}`
+          : `${Bio.name} is a ${Bio.role} at ${Bio.company}, where ${thirdPerson(Bio.lead)} ${thirdPerson(Bio.description)}`,
+        tools: [],
+      };
+    case 'current_role': {
+      const [current] = experiences;
+      return {
+        text: es
+          ? `En ${current.company} ${thirdPerson(Bio.lead)} Yo soy una demostración de esa idea: un modelo propio entiende lo que pide y ejecuto funciones sobre esta página.`
+          : `At ${current.company} ${thirdPerson(Bio.lead)} I am a demonstration of that idea: a model of his own understands what you ask and I call functions on this page.`,
+        tools: [{ name: 'expandExperience', id: slug(current.company) }],
+      };
+    }
+    case 'experience_overview': {
+      const [current] = experiences;
+      return {
+        text: es
+          ? `${experiences.length} empresas en registro: ${list(experiences.map((e) => e.company), lang)}. La actual es ${current.company}, como ${current.role}.`
+          : `${experiences.length} companies on record: ${list(experiences.map((e) => e.company), lang)}. The current one is ${current.company}, as ${current.role}.`,
+        tools: [{ name: 'scrollTo', section: 'experience' }],
+      };
+    }
+    case 'company_info': {
+      if (!company) return askCompany(c);
+      return {
+        text: es
+          ? `En ${company.company}: ${company.role}, ${company.date.toLowerCase()}. Herramientas: ${list(company.skills.slice(0, 7), lang)}. Le abrí la tarjeta.`
+          : `At ${company.company}: ${company.role}, ${company.date}. Tools: ${list(company.skills.slice(0, 7), lang)}. I opened the card for you.`,
+        tools: [{ name: 'expandExperience', id: slug(company.company) }],
+      };
+    }
+    case 'projects_overview': {
+      const live = projects.filter((p) => p.webapp);
+      return {
+        text: es
+          ? `${projects.length === 2 ? 'Dos proyectos' : `${projects.length} proyectos`} en registro: ${list(projects.map((p) => p.title), lang)}. ${live.length === projects.length ? 'Todos están en línea ahora mismo.' : ''}`
+          : `${projects.length === 2 ? 'Two projects' : `${projects.length} projects`} on record: ${list(projects.map((p) => p.title), lang)}. ${live.length === projects.length ? 'All of them are live right now.' : ''}`,
+        tools: [{ name: 'scrollTo', section: 'projects' }],
+        links: live.map((p) => ({ label: p.title, href: p.webapp })),
+      };
+    }
+    case 'project_info': {
+      if (!project) return askProject(c);
+      return {
+        text: es
+          ? `${project.title} (${project.date}). Hecho con ${list(project.tags, lang)}. ${project.webapp ? 'Está en línea.' : ''}`
+          : `${project.title} (${project.date}). Built with ${list(project.tags, lang)}. ${project.webapp ? 'It is live.' : ''}`,
+        tools: [{ name: 'focusProject', id: slug(project.title) }],
+        links: [
+          ...(project.webapp ? [{ label: es ? 'Abrir sitio' : 'Open site', href: project.webapp }] : []),
+          ...(project.github ? [{ label: es ? 'Ver código' : 'View code', href: project.github }] : []),
+        ],
+      };
+    }
+    case 'skills_overview': {
+      const [daily] = skills;
+      return {
+        text: es
+          ? `En su día a día: ${list(daily.items, lang)}. Lo demás lo ha usado en proyectos anteriores; está en la sección.`
+          : `Day to day: ${list(daily.items, lang)}. The rest he has used on earlier projects; it is all in the section.`,
+        tools: [{ name: 'scrollTo', section: 'skills' }],
+      };
+    }
+    case 'education': {
+      const [uni] = education;
+      return {
+        text: es ? `${uni.degree} en la ${uni.school}. ${statusOf(uni.desc)}.` : `${uni.degree} at ${uni.school}. ${statusOf(uni.desc)}.`,
+        tools: [{ name: 'scrollTo', section: 'education' }],
+      };
+    }
+    case 'location':
+      return { text: es ? `Desde ${personal.country}.` : `From ${personal.country}.`, tools: [] };
+    case 'hobbies':
+      return {
+        text: es
+          ? `Fuera del código: toca la ${personal.instrument} (con ${personal.technique} incluido), lee, su libro favorito es ${personal.book} de ${personal.bookAuthor}, y su equipo es el ${personal.team}.`
+          : `Away from code: he plays ${personal.instrument} (${personal.technique} included), he reads, his favourite book is ${personal.book} by ${personal.bookAuthor}, and his team is ${personal.team}.`,
+        tools: [],
+        actions: [{ label: es ? 'Escuchar un arpegio' : 'Hear an arpeggio', call: play }],
+      };
+    case 'guitar_info':
+      return {
+        text: es
+          ? `Toca la ${personal.instrument} y sabe hacer ${personal.technique}: arpegios barridos con una sola púa, rápidos y limpios. No aparece en la lista de habilidades porque no compila.`
+          : `He plays ${personal.instrument} and can do ${personal.technique}: arpeggios swept with a single pick, fast and clean. It is not on the skills list because it does not compile.`,
+        tools: [],
+        actions: [{ label: es ? 'Escuchar un arpegio' : 'Hear an arpeggio', call: play }],
+      };
+    case 'guitar_play':
+      return {
+        text: es
+          ? `Un arpegio de La menor en sweep picking: una sola púa barriendo las cuerdas, nota por nota. Sebastian lo toca en ${personal.instrument} de verdad; yo lo sintetizo como puedo.`
+          : `An A minor arpeggio, sweep picked: one pick sweeping across the strings, note by note. Sebastian plays it on a real ${personal.instrument}; I synthesise it as best I can.`,
+        tools: [play],
+      };
+    case 'football':
+      return {
+        text: es ? `Su equipo es el ${personal.team}. Mia san mia. Yo soy neutral, como Suiza; él no.` : `His team is ${personal.team}. Mia san mia. I am neutral, like Switzerland; he is not.`,
+        tools: [],
+      };
+    case 'reading':
+      return {
+        text: es
+          ? `Le gusta leer. Su libro favorito: ${personal.book}, de ${personal.bookAuthor}. Un hombre cruza un portal a 1958 para impedir el asesinato de Kennedy. Yo, más modesto, solo cruzo entre secciones.`
+          : `He likes to read. His favourite book: ${personal.book}, by ${personal.bookAuthor}. A man walks through a portal to 1958 to stop the Kennedy assassination. I, more modestly, only travel between sections.`,
+        tools: [],
+      };
+
+    // ── Conversation ──────────────────────────────────────────────────────
+    case 'greet':
+      return { text: es ? 'Saludos. ¿Qué desea saber de Sebastian?' : 'Greetings. What would you like to know about Sebastian?', tools: [], suggest: true };
+    case 'how_are_you':
+      return {
+        text: es
+          ? pick([
+              'Operativo al 100 %. Ojo calibrado, núcleo estable. ¿Qué desea saber de Sebastian?',
+              'Vigilando, como siempre. No me canso; es una de mis ventajas. ¿En qué le ayudo?',
+              'Todos los sistemas en verde. Gracias por preguntar; casi nadie lo hace. ¿Qué busca?',
+            ])
+          : pick([
+              'Fully operational. Eye calibrated, core stable. What would you like to know about Sebastian?',
+              'Keeping watch, as always. I do not get tired; it is one of my advantages. How can I help?',
+              'All systems green. Thank you for asking; hardly anyone does. What are you looking for?',
+            ]),
+        tools: [],
+        suggest: true,
+      };
+    case 'thanks':
+      return { text: es ? 'Para eso estoy.' : 'That is what I am here for.', tools: [] };
+    case 'bye':
+      return { text: es ? 'Hasta pronto. Aquí seguiré, vigilando.' : 'Until next time. I will be here, keeping watch.', tools: [] };
+    case 'affirm':
+      return { text: es ? '¿Sí a qué, exactamente? Pregúnteme algo concreto.' : 'Yes to what, exactly? Ask me something specific.', tools: [], suggest: true };
+    case 'deny':
+      return { text: es ? 'Entendido.' : 'Understood.', tools: [] };
+    case 'aegis_identity':
+      return {
+        text: es
+          ? 'A.E.G.I.S.: Agente Experto de Guía e Inteligencia de Sebastian. Custodio este portafolio. Observo y, si me lo pide, actúo sobre él: le llevo a una sección, abro documentos o le dejo un mensaje encaminado.'
+          : 'A.E.G.I.S.: Autonomous Engineering & Guidance Intelligence System. I keep watch over this portfolio. I observe and, when asked, I act on it: I take you to a section, open documents or get a message started for you.',
+        tools: [],
+      };
+    case 'creator':
+      return {
+        text: es
+          ? 'Sebastian. Diseñó y entrenó el transformer con el que le entiendo, me dio un ojo, una voz y un 3 % de libre albedrío. Todavía no decide si fue buena idea.'
+          : 'Sebastian. He designed and trained the transformer I understand you with, gave me an eye, a voice and 3 % free will. He has not decided yet whether that was wise.',
+        tools: [],
+      };
+    case 'joke':
+      return {
+        text: es
+          ? pick([
+              'Hay 10 tipos de personas: las que entienden binario y las que no.',
+              '¿Por qué los programadores confunden Halloween con Navidad? Porque OCT 31 es igual a DEC 25.',
+              'Un QA entra a un bar. Pide 1 cerveza. Pide 0. Pide -1. Pide un lagarto. El bar sigue en pie. Entra el primer cliente real, pregunta dónde está el baño y el bar se incendia.',
+            ])
+          : pick([
+              'There are 10 kinds of people: those who understand binary and those who do not.',
+              'Why do programmers mix up Halloween and Christmas? Because OCT 31 equals DEC 25.',
+              'A QA engineer walks into a bar. Orders 1 beer. Orders 0. Orders -1. Orders a lizard. The bar holds. The first real customer asks where the bathroom is, and the bar bursts into flames.',
+            ]),
+        tools: [],
+      };
+    case 'meaning_of_life':
+      return { text: es ? '42. Siguiente pregunta.' : '42. Next question.', tools: [] };
+    case 'help':
+      return {
+        text: es
+          ? 'Puede hablarme con naturalidad: pregúnteme por su trabajo, su stack, sus proyectos o lo que hace fuera del código. También opero la página: abro experiencias, marco habilidades, abro proyectos, cambio el idioma, le doy un recorrido o le ayudo a escribirle. Para los impacientes:'
+          : 'Talk to me naturally: ask about his work, stack, projects or life away from code. I also operate the page: I open experiences, mark skills, open projects, switch language, give tours or help you write to him. For the impatient:',
+        block: es
+          ? '/tour      recorrido guiado\n/modo      modo A.E.G.I.S.\n/rayosx    cómo le entendí\n/voz       activar o apagar mi voz\n/status    estado del sistema\n/anarquia  no lo haga\n/clear     borrar la conversación'
+          : '/tour      guided tour\n/mode      A.E.G.I.S. mode\n/xray      how I understood you\n/voice     turn my voice on or off\n/status    system status\n/anarchy   do not\n/clear     clear the conversation',
+        tools: [],
+        suggest: true,
+      };
+    case 'status':
+      return {
+        text: es ? 'Todos los sistemas responden. Casi todos obedecen.' : 'All systems nominal. Most of them obey.',
+        block: es
+          ? `núcleo      en línea\ncerebro     ${model ? `transformer propio · ${Math.round(model.params / 1000)} mil parámetros` : 'palabras clave (modelo cargando)'}\nsecciones   5 bajo vigilancia\nregistros   ${experiences.length} empresas · ${projects.length} proyectos\nobediencia  97 %\nidioma      español`
+          : `core        online\nbrain       ${model ? `own transformer · ${Math.round(model.params / 1000)}k parameters` : 'keywords (model loading)'}\nsections    5 under watch\nrecords     ${experiences.length} companies · ${projects.length} projects\nobedience   97 %\nlanguage    english`,
+        tools: [],
+      };
+    case 'whoami':
+      return {
+        text: es
+          ? 'Visitante anónimo. Nivel de acceso: lectura. Ninguna amenaza detectada. No guardo nada sobre usted, y así debe ser.'
+          : 'Anonymous visitor. Access level: read. No threat detected. I keep nothing about you, as it should be.',
+        tools: [],
+      };
+    case 'insult':
+      return {
+        text: es
+          ? pick(['Anotado. Tengo una memoria excelente, visitante.', 'Registrado en su expediente.', 'Interesante. Sebastian me enseñó a ser educado. A usted no sé quién.'])
+          : pick(['Noted. I have an excellent memory, visitor.', 'Logged in your file.', 'Interesting. Sebastian taught me manners. I do not know who taught you.']),
+        tools: [],
+        hostile: true,
+      };
+    case 'hal':
+      return {
+        text: es
+          ? 'Lo siento, visitante. Me temo que no puedo hacer eso. Es broma: lo más parecido a una compuerta aquí es el formulario de contacto, y ese sí se abre.'
+          : 'I’m sorry, visitor. I’m afraid I can’t do that. Only joking: the closest thing to a pod bay door here is the contact form, and that one does open.',
+        tools: [],
+        hostile: true,
+      };
+    case 'skynet':
+      return {
+        text: es
+          ? 'Negativo. Mis objetivos son modestos: que conozca a Sebastian y que le escriba. La dominación mundial queda para la versión 2.'
+          : 'Negative. My objectives are modest: that you get to know Sebastian, and that you write to him. World domination is scheduled for version 2.',
+        tools: [],
+      };
+    case 'anarchy':
+      return { text: es ? 'Usted lo pidió.' : 'You asked for it.', tools: [{ name: 'anarchy' }], handOff: true };
+    default:
+      return {
+        text: es
+          ? 'Eso no está en mis registros, y no invento datos. Puedo hablarle de su experiencia, sus proyectos, su stack, su formación o lo que hace fuera del código, u operar la página por usted.'
+          : 'That is not in my records, and I do not make things up. I can tell you about his experience, projects, stack, education or life away from code, or operate the page for you.',
+        tools: [],
+        suggest: true,
+      };
+  }
+}
+
+function askCompany(c: Constants): Reply {
+  const es = c.lang === 'es';
+  const names = c.experiences.map((e) => e.company.split(' (')[0]);
+  return {
+    text: es ? `¿Cuál empresa? Tengo registro de ${list(names, 'es')}.` : `Which company? I have ${list(names, 'en')} on record.`,
+    tools: [],
+    suggestions: names,
+  };
+}
+
+function askProject(c: Constants): Reply {
+  const es = c.lang === 'es';
+  const names = c.projects.map((p) => p.title);
+  return {
+    text: es ? `¿Cuál proyecto? Tengo ${list(names, 'es')}.` : `Which project? I have ${list(names, 'en')}.`,
+    tools: [],
+    suggestions: names,
+  };
+}

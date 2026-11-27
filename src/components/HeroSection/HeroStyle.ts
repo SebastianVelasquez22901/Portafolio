@@ -63,36 +63,17 @@ export const Name = styled.h1`
   text-wrap: balance;
 `;
 
-export const Role = styled.p`
-  margin-top: 18px;
-  font-weight: 700;
-  font-size: clamp(1rem, 1.6vw, 1.125rem);
-  letter-spacing: 0.02em;
-  color: ${({ theme }) => theme.accent};
-  span {
-    font-weight: 500;
-    color: ${({ theme }) => theme.textMuted};
-  }
-`;
-
 export const Lead = styled.p`
   margin-top: 28px;
-  max-width: 26ch;
+  max-width: 34ch;
   font-family: ${({ theme }) => theme.fontDisplay};
   font-optical-sizing: auto;
   font-weight: 400;
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
   line-height: 1.22;
   letter-spacing: -0.015em;
   color: ${({ theme }) => theme.text};
   text-wrap: balance;
-`;
-
-export const Description = styled.p`
-  margin-top: 18px;
-  max-width: 54ch;
-  color: ${({ theme }) => theme.textMuted};
-  font-size: 1.0625rem;
 `;
 
 export const Ctas = styled.div`

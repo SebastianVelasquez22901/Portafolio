@@ -1,0 +1,238 @@
+{
+  "sections": [
+    {
+      "id": "top",
+      "es": "Inicio",
+      "en": "Home"
+    },
+    {
+      "id": "experience",
+      "es": "Experiencia",
+      "en": "Experience"
+    },
+    {
+      "id": "projects",
+      "es": "Proyectos",
+      "en": "Projects"
+    },
+    {
+      "id": "skills",
+      "es": "Habilidades",
+      "en": "Skills"
+    },
+    {
+      "id": "education",
+      "es": "Formación",
+      "en": "Education"
+    },
+    {
+      "id": "contact",
+      "es": "Contacto",
+      "en": "Contact"
+    }
+  ],
+  "companies": [
+    {
+      "id": "steamops",
+      "name": "Steamops",
+      "role": "Senior AI Developer"
+    },
+    {
+      "id": "incomel",
+      "name": "Incomel",
+      "role": "Analista desarrollador"
+    },
+    {
+      "id": "marevi",
+      "name": "Marevi",
+      "role": "Desarrollador frontend"
+    },
+    {
+      "id": "solurollos",
+      "name": "Solurollos (Gegosmart)",
+      "role": "Desarrollador full stack"
+    }
+  ],
+  "projects": [
+    {
+      "id": "solar-system",
+      "name": "Solar System"
+    },
+    {
+      "id": "aransasu-aguilar",
+      "name": "Aransasú Aguilar"
+    }
+  ],
+  "skills": [
+    {
+      "id": "python",
+      "name": "Python"
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI"
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain"
+    },
+    {
+      "id": "llms-y-function-calling",
+      "name": "LLMs y function calling"
+    },
+    {
+      "id": "twilio",
+      "name": "Twilio"
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS"
+    },
+    {
+      "id": "next-js",
+      "name": "Next.js"
+    },
+    {
+      "id": "react",
+      "name": "React"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript"
+    },
+    {
+      "id": "docker",
+      "name": "Docker"
+    },
+    {
+      "id": "aws",
+      "name": "AWS"
+    },
+    {
+      "id": "ci-cd",
+      "name": "CI/CD"
+    },
+    {
+      "id": "net-core",
+      "name": ".NET Core"
+    },
+    {
+      "id": "blazor",
+      "name": "Blazor"
+    },
+    {
+      "id": "vue-js",
+      "name": "Vue.js"
+    },
+    {
+      "id": "node-js",
+      "name": "Node.js"
+    },
+    {
+      "id": "sql-server",
+      "name": "SQL Server"
+    },
+    {
+      "id": "ssas-cubos-olap",
+      "name": "SSAS (cubos OLAP)"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL"
+    },
+    {
+      "id": "odoo",
+      "name": "Odoo"
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot"
+    },
+    {
+      "id": "git",
+      "name": "Git"
+    },
+    {
+      "id": "postman",
+      "name": "Postman"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code"
+    },
+    {
+      "id": "llms",
+      "name": "LLMs"
+    },
+    {
+      "id": "rest-apis",
+      "name": "REST APIs"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT"
+    },
+    {
+      "id": "brainbase",
+      "name": "Brainbase"
+    },
+    {
+      "id": "ssas",
+      "name": "SSAS"
+    },
+    {
+      "id": "data-warehouses",
+      "name": "Data warehouses"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript"
+    },
+    {
+      "id": "html",
+      "name": "HTML"
+    },
+    {
+      "id": "css",
+      "name": "CSS"
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap"
+    },
+    {
+      "id": "net-core-6",
+      "name": ".NET Core 6"
+    },
+    {
+      "id": "llms-function-calling",
+      "name": "LLMs & function calling"
+    },
+    {
+      "id": "ssas-olap-cubes",
+      "name": "SSAS (OLAP cubes)"
+    }
+  ],
+  "personal": {
+    "es": {
+      "instrument": "guitarra",
+      "technique": "sweep picking",
+      "team": "Bayern Múnich",
+      "book": "22/11/63",
+      "bookAuthor": "Stephen King",
+      "country": "Guatemala"
+    },
+    "en": {
+      "instrument": "guitar",
+      "technique": "sweep picking",
+      "team": "Bayern Munich",
+      "book": "11/22/63",
+      "bookAuthor": "Stephen King",
+      "country": "Guatemala"
+    }
+  }
+}

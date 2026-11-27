@@ -1,6 +1,15 @@
+import { useRef } from 'react';
 import styled from 'styled-components';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { Section, Inner, SectionHeader, H2, Intro } from '../ui';
+import { mark, useAegisCommand } from '../Aegis/bridge';
+import { normalize } from '../Aegis/nlu/normalize.ts';
+
+// The ways a chip can be named: 'Vue.js' → vue js / vue, 'LLMs y function calling' → llms.
+const chipKeys = (item: string) => {
+  const base = item.split(' (')[0];
+  return new Set([normalize(item), normalize(base), normalize(base.replace(/\.js$/i, '')), normalize(base.split(/ y | & | and /)[0])]);
+};
 
 const Groups = styled.div`
   display: grid;
@@ -49,9 +58,19 @@ const Items = styled.ul<{ $primary: boolean }>`
 const Skills = () => {
   const { constants } = usePortfolio();
   const t = constants.copy.skills;
+  const ref = useRef<HTMLElement>(null);
+
+  // A.E.G.I.S. points at the chips that match a skill, in both lists.
+  useAegisCommand('skills.highlight', (p) => {
+    const aliases = new Set(((p.aliases as string[]) ?? []).map(normalize));
+    const lit = constants.skills.flatMap((g) => g.items).filter((item) => [...chipKeys(item)].some((k) => aliases.has(k)));
+    const chips = lit.flatMap((item) => [...(ref.current?.querySelectorAll(`[data-skill="${CSS.escape(item)}"]`) ?? [])]);
+    chips.forEach((chip, i) => mark(chip, i === 0));
+    return lit.length ? lit : undefined;
+  });
 
   return (
-    <Section id="skills" aria-labelledby="skills-title">
+    <Section id="skills" aria-labelledby="skills-title" ref={ref}>
       <Inner>
         <SectionHeader>
           <H2 id="skills-title">{t.title}</H2>
@@ -63,7 +82,9 @@ const Skills = () => {
               <GroupTitle>{group.title}</GroupTitle>
               <Items $primary={index === 0}>
                 {group.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item} data-skill={item}>
+                    {item}
+                  </li>
                 ))}
               </Items>
             </Group>

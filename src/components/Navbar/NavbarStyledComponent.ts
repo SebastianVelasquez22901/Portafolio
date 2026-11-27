@@ -182,6 +182,40 @@ export const LangButton = styled.button<{ $active: boolean }>`
   }
 `;
 
+// Turns A.E.G.I.S. mode on and off; the dot is a tiny version of the lens.
+export const ModeButton = styled.button<{ $active: boolean }>`
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid ${({ $active, theme }) => ($active ? theme.accent : theme.lineStrong)};
+  background: ${({ $active }) => ($active ? 'rgba(252, 163, 17, 0.12)' : 'transparent')};
+  color: ${({ $active, theme }) => ($active ? theme.accentSoft : theme.textMuted)};
+  font-weight: 800;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    color 200ms ease,
+    background-color 200ms ease;
+  &::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff3cf 0 18%, #fca311 45%, #5a1d02 100%);
+    box-shadow: 0 0 ${({ $active }) => ($active ? '10px' : '4px')} rgba(252, 163, 17, 0.8);
+  }
+  &:hover {
+    color: ${({ theme }) => theme.text};
+    border-color: ${({ theme }) => theme.accent};
+  }
+`;
+
 export const MenuButton = styled.button`
   display: none;
   align-items: center;

@@ -9,6 +9,7 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { SilkThread } from './components/ui';
+import Aegis from './components/Aegis';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <Aegis />
     </ThemeProvider>
   );
 }

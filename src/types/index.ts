@@ -4,6 +4,8 @@ export interface Bio {
   name: string;
   role: string;
   company: string;
+  // Personal, first-person line for the hero.
+  intro: string;
   lead: string;
   description: string;
   email: string;
@@ -81,6 +83,16 @@ export interface Copy {
   footer: { rights: string };
 }
 
+// Off-the-clock facts. Only A.E.G.I.S. mentions them, and only when asked.
+export interface Personal {
+  instrument: string;
+  technique: string;
+  team: string;
+  book: string;
+  bookAuthor: string;
+  country: string;
+}
+
 export interface Constants {
   Bio: Bio;
   skills: SkillGroup[];
@@ -89,5 +101,6 @@ export interface Constants {
   projects: Project[];
   courses: Course[];
   copy: Copy;
+  personal: Personal;
   lang: Lang;
 }

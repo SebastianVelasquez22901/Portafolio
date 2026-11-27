@@ -1,0 +1,120 @@
+{
+  "holdout_size": 77,
+  "intent_accuracy": 0.8961,
+  "intent_accuracy_strict": 0.8961,
+  "entity_precision": 1.0,
+  "entity_recall": 1.0,
+  "entity_f1": 1.0,
+  "ood_size": 14,
+  "ood_rejection": 0.7857,
+  "threshold": 0.548,
+  "mistakes": [
+    {
+      "text": "quiero echarle un ojo a los proyectos",
+      "expected": "navigate",
+      "got": "navigate",
+      "conf": 0.383
+    },
+    {
+      "text": "show me more about incomel's card",
+      "expected": "expand_experience",
+      "got": "expand_experience",
+      "conf": 0.535
+    },
+    {
+      "text": "detén todo",
+      "expected": "stop",
+      "got": "how_are_you",
+      "conf": 0.732
+    },
+    {
+      "text": "no quiero que hables en voz alta",
+      "expected": "voice_off",
+      "got": "voice_on",
+      "conf": 0.915
+    },
+    {
+      "text": "dónde se formó?",
+      "expected": "education",
+      "got": "location",
+      "conf": 0.276
+    },
+    {
+      "text": "qué onda",
+      "expected": "greet",
+      "got": "help",
+      "conf": 0.921
+    },
+    {
+      "text": "nel",
+      "expected": "deny",
+      "got": "stop",
+      "conf": 0.879
+    },
+    {
+      "text": "activa el modo caos",
+      "expected": "anarchy",
+      "got": "anarchy",
+      "conf": 0.534
+    }
+  ],
+  "ood_leaks": [
+    {
+      "text": "qué es la inteligencia emocional",
+      "got": "current_role",
+      "conf": 0.928
+    },
+    {
+      "text": "dónde queda parís",
+      "got": "location",
+      "conf": 0.682
+    },
+    {
+      "text": "recomiéndame un libro de cocina",
+      "got": "reading",
+      "conf": 0.865
+    }
+  ],
+  "confusion": [
+    {
+      "expected": "navigate",
+      "got": "navigate",
+      "count": 1
+    },
+    {
+      "expected": "expand_experience",
+      "got": "expand_experience",
+      "count": 1
+    },
+    {
+      "expected": "stop",
+      "got": "how_are_you",
+      "count": 1
+    },
+    {
+      "expected": "voice_off",
+      "got": "voice_on",
+      "count": 1
+    },
+    {
+      "expected": "education",
+      "got": "location",
+      "count": 1
+    },
+    {
+      "expected": "greet",
+      "got": "help",
+      "count": 1
+    },
+    {
+      "expected": "deny",
+      "got": "stop",
+      "count": 1
+    },
+    {
+      "expected": "anarchy",
+      "got": "anarchy",
+      "count": 1
+    }
+  ]
+}

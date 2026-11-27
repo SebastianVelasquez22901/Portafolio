@@ -1,0 +1,256 @@
+"""Hand-written test sentences. Never used for training: phrased the way a visitor
+might actually type, not drawn from the templates. Run this file to write
+holdout.jsonl and ood.jsonl."""
+
+import json
+from pathlib import Path
+
+E = {}  # shorthand for "no entities expected"
+
+HOLDOUT = [
+    # navigate
+    ("llévame donde están sus trabajos", "navigate", {"SECTION": "projects"}),
+    ("quisiera revisar su experiencia laboral", "navigate", {"SECTION": "experience"}),
+    ("enséñame la parte de habilidades porfa", "navigate", {"SECTION": "skills"}),
+    ("me muestras dónde estudió? la sección de formación", "navigate", {"SECTION": "education"}),
+    ("vamos directo al formulario", "navigate", {"SECTION": "contact"}),
+    ("quiero ir a contacto", "navigate", {"SECTION": "contact"}),
+    ("abre la sección de proyectos", "navigate", {"SECTION": "projects"}),
+    ("pasame a la parte del stack", "navigate", {"SECTION": "skills"}),
+    ("can you take me to his projects", "navigate", {"SECTION": "projects"}),
+    ("show me the work experience section", "navigate", {"SECTION": "experience"}),
+    ("i'd like to see the contact form", "navigate", {"SECTION": "contact"}),
+    ("bring up his education", "navigate", {"SECTION": "education"}),
+    ("muévete a la trayectoria", "navigate", {"SECTION": "experience"}),
+    ("dónde puedo ver las tecnologías?", "navigate", {"SECTION": "skills"}),
+    # next / prev / scroll / top
+    ("sigue con la próxima sección", "next_section", E),
+    ("y ahora qué sigue?", "next_section", E),
+    ("ok next one", "next_section", E),
+    ("avanza a la siguiente parte", "next_section", E),
+    ("regrésame a la sección de antes", "prev_section", E),
+    ("go back one section", "prev_section", E),
+    ("vuelve a la anterior", "prev_section", E),
+    ("baja un poquito más", "scroll", E),
+    ("scroll a bit down please", "scroll", E),
+    ("sube tantito", "scroll", E),
+    ("llévame hasta arriba de todo", "top", E),
+    ("regresa a la portada", "top", E),
+    ("back to the very top", "top", E),
+    # expand / collapse
+    ("ábreme lo de la empresa de los rollos", "expand_experience", {"COMPANY": "solurollos"}),
+    ("despliega la tarjeta de incomel", "expand_experience", {"COMPANY": "incomel"}),
+    ("quiero leer el detalle de steamops", "expand_experience", {"COMPANY": "steamops"}),
+    ("expand the marevi card please", "expand_experience", {"COMPANY": "marevi"}),
+    ("muestra más de gegosmart", "expand_experience", {"COMPANY": "solurollos"}),
+    ("abre incomell", "expand_experience", {"COMPANY": "incomel"}),
+    ("cierra la de marevi", "collapse_experience", {"COMPANY": "marevi"}),
+    ("oculta los detalles de steamops", "collapse_experience", {"COMPANY": "steamops"}),
+    ("collapse that card", "collapse_experience", E),
+    # open project
+    ("quiero probar el del sistema solar", "open_project", {"PROJECT": "solar-system"}),
+    ("abre la web de aransasú", "open_project", {"PROJECT": "aransasu-aguilar"}),
+    ("launch the solar system app", "open_project", {"PROJECT": "solar-system"}),
+    ("visita el sitio de la psicóloga", "open_project", {"PROJECT": "aransasu-aguilar"}),
+    ("ábreme el de los planetas", "open_project", {"PROJECT": "solar-system"}),
+    # highlight skill
+    ("resáltame python", "highlight_skill", {"SKILL": "python"}),
+    ("márcame dónde aparece docker", "highlight_skill", {"SKILL": "docker"}),
+    ("highlight react for me", "highlight_skill", {"SKILL": "react"}),
+    ("destaca typescript en la lista", "highlight_skill", {"SKILL": "typescript"}),
+    ("señálame aws", "highlight_skill", {"SKILL": "aws"}),
+    # language
+    ("ponme todo en inglés", "set_language", {"LANG": "en"}),
+    ("can we switch to spanish", "set_language", {"LANG": "es"}),
+    ("háblame en english", "set_language", {"LANG": "en"}),
+    ("cambia la página a español", "set_language", {"LANG": "es"}),
+    ("english please", "set_language", {"LANG": "en"}),
+    # links
+    ("pásame su currículum", "open_link", {"LINK": "cv"}),
+    ("quiero descargar el cv", "open_link", {"LINK": "cv"}),
+    ("tiene linkedin?", "open_link", {"LINK": "linkedin"}),
+    ("enséñame su github", "open_link", {"LINK": "github"}),
+    ("can i get his resume", "open_link", {"LINK": "cv"}),
+    ("where's his linkedin profile", "open_link", {"LINK": "linkedin"}),
+    # email
+    ("a qué correo le escribo?", "copy_email", E),
+    ("necesito su email", "copy_email", E),
+    ("what email should i use to reach him", "copy_email", E),
+    ("cópiame el correo", "copy_email", E),
+    # contact
+    ("quiero dejarle un mensaje", "contact_start", E),
+    ("me gustaría contratarlo para un proyecto", "contact_start", E),
+    ("tengo una propuesta de trabajo para él", "contact_start", E),
+    ("cómo me pongo en contacto?", "contact_start", E),
+    ("necesito una cotización para una web", "contact_start", E),
+    ("i'd love to hire him", "contact_start", E),
+    ("i want to send him a note", "contact_start", E),
+    ("quiero que me haga una página", "contact_start", E),
+    ("mándaselo ya", "contact_send", E),
+    ("go ahead and send it", "contact_send", E),
+    # tour
+    ("dame una vuelta por todo", "tour", E),
+    ("quiero un recorrido completo", "tour", E),
+    ("give me the full tour", "tour", E),
+    ("muéstrame el portafolio entero tú", "tour", E),
+    # stop
+    ("ya, detente", "stop", E),
+    ("para por favor", "stop", E),
+    ("stop it", "stop", E),
+    ("cancela eso", "stop", E),
+    # voice
+    ("quiero escucharte", "voice_on", E),
+    ("lee las respuestas en voz alta", "voice_on", E),
+    ("speak to me out loud", "voice_on", E),
+    ("ya no hables", "voice_off", E),
+    ("silencia el audio", "voice_off", E),
+    ("please be quiet", "voice_off", E),
+    # mode
+    ("toma tú el control", "mode_on", E),
+    ("activa el modo aegis por favor", "mode_on", E),
+    ("you take control", "mode_on", E),
+    ("quiero manejar yo", "mode_off", E),
+    ("desactiva el modo", "mode_off", E),
+    ("exit the aegis mode", "mode_off", E),
+    # xray
+    ("cómo entendiste lo que dije?", "xray", E),
+    ("enséñame cómo piensas", "xray", E),
+    ("show me how you understood that", "xray", E),
+    # about
+    ("quién es este chavo?", "about", E),
+    ("cuéntame quién es sebastian", "about", E),
+    ("de qué va su perfil?", "about", E),
+    ("who's sebastian?", "about", E),
+    ("give me the short version of who he is", "about", E),
+    ("a qué se dedica sebastian?", "about", E),
+    # current role
+    ("qué hace hoy en día en su chamba?", "current_role", E),
+    ("en su trabajo actual usa inteligencia artificial?", "current_role", E),
+    ("what's he working on these days", "current_role", E),
+    ("hace agentes de voz?", "current_role", E),
+    # experience overview
+    ("en cuántas empresas ha trabajado?", "experience_overview", E),
+    ("tiene experiencia laboral?", "experience_overview", E),
+    ("how many companies has he worked for", "experience_overview", E),
+    ("dónde trabajó antes?", "experience_overview", E),
+    # company info
+    ("qué hizo en incomel?", "company_info", {"COMPANY": "incomel"}),
+    ("y en marevi qué hacía?", "company_info", {"COMPANY": "marevi"}),
+    ("cuál era su rol en solurollos", "company_info", {"COMPANY": "solurollos"}),
+    ("what was his job at steamops", "company_info", {"COMPANY": "steamops"}),
+    ("cuánto duró en gegosmart?", "company_info", {"COMPANY": "solurollos"}),
+    ("háblame de su paso por incomel", "company_info", {"COMPANY": "incomel"}),
+    # projects overview
+    ("qué cosas ha programado?", "projects_overview", E),
+    ("tiene algo que pueda ver funcionando?", "projects_overview", E),
+    ("what has he made?", "projects_overview", E),
+    ("muéstrame lo que ha hecho", "projects_overview", E),
+    # project info
+    ("qué tecnologías usó en solar system?", "project_info", {"PROJECT": "solar-system"}),
+    ("de qué se trata lo de aransasú?", "project_info", {"PROJECT": "aransasu-aguilar"}),
+    ("what's the solar system thing", "project_info", {"PROJECT": "solar-system"}),
+    ("cuéntame del sitio de la psicóloga", "project_info", {"PROJECT": "aransasu-aguilar"}),
+    # skills overview
+    ("qué lenguajes de programación usa?", "skills_overview", E),
+    ("cuál es su stack técnico?", "skills_overview", E),
+    ("what's his tech stack", "skills_overview", E),
+    ("en qué tecnologías es fuerte?", "skills_overview", E),
+    # skill query
+    ("¿maneja contenedores?", "skill_query", {"SKILL": "docker"}),
+    ("sabe programar en python?", "skill_query", {"SKILL": "python"}),
+    ("ha trabajado con react?", "skill_query", {"SKILL": "react"}),
+    ("conoce postgres?", "skill_query", {"SKILL": "postgresql"}),
+    ("does he know typescript", "skill_query", {"SKILL": "typescript"}),
+    ("has he used aws before?", "skill_query", {"SKILL": "aws"}),
+    ("qué tal es con vue?", "skill_query", {"SKILL": "vue"}),
+    ("tiene experiencia con modelos de lenguaje?", "skill_query", {"SKILL": "llms"}),
+    ("y con sql server?", "skill_query", {"SKILL": "sqlserver"}),
+    ("sabe usar git?", "skill_query", {"SKILL": "git"}),
+    ("trabaja con twilio?", "skill_query", {"SKILL": "twilio"}),
+    ("domina nestjs?", "skill_query", {"SKILL": "nestjs"}),
+    # education
+    ("qué estudió en la universidad?", "education", E),
+    ("ya se graduó?", "education", E),
+    ("where did he go to college", "education", E),
+    ("tiene carrera universitaria?", "education", E),
+    # location
+    ("de qué país es?", "location", E),
+    ("vive en guatemala?", "location", E),
+    ("where is he based", "location", E),
+    # hobbies / personal
+    ("qué hace cuando no programa?", "hobbies", E),
+    ("tiene algún pasatiempo?", "hobbies", E),
+    ("what does he do in his free time", "hobbies", E),
+    ("cuéntame algo de él fuera del trabajo", "hobbies", E),
+    ("toca guitarra?", "guitar_info", {}),
+    ("es cierto que hace sweep picking?", "guitar_info", E),
+    ("does he play any instrument?", "guitar_info", E),
+    ("tócame un arpegio", "guitar_play", E),
+    ("quiero oír cómo suena la guitarra", "guitar_play", E),
+    ("play me something on guitar", "guitar_play", E),
+    ("a qué equipo le va?", "football", E),
+    ("le gusta el fútbol?", "football", E),
+    ("what football team does he support", "football", E),
+    ("qué libros le gustan?", "reading", E),
+    ("cuál es su libro preferido?", "reading", E),
+    ("does he like reading?", "reading", E),
+    # conversation
+    ("holaa", "greet", E),
+    ("mmm cómo estás?", "how_are_you", E),
+    ("qué tal, cómo te va?", "how_are_you", E),
+    ("hey how's it going", "how_are_you", E),
+    ("buenas noches aegis", "greet", E),
+    ("hey hello", "greet", E),
+    ("mil gracias", "thanks", E),
+    ("thank you so much", "thanks", E),
+    ("gracias por la info", "thanks", E),
+    ("bueno me despido", "bye", E),
+    ("ok bye bye", "bye", E),
+    ("hasta pronto", "bye", E),
+    ("sí, por favor", "affirm", E),
+    ("dale pues", "affirm", E),
+    ("yes please", "affirm", E),
+    ("claro que sí", "affirm", E),
+    ("no, gracias", "deny", E),
+    ("mejor no lo hagas", "deny", E),
+    ("no thanks", "deny", E),
+    ("qué eres exactamente?", "aegis_identity", E),
+    ("cómo te llamas tú?", "aegis_identity", E),
+    ("are you a robot?", "aegis_identity", E),
+    ("quién te programó a ti?", "creator", E),
+    ("who built this bot", "creator", E),
+    ("dime un chiste", "joke", E),
+    ("tell me something funny", "joke", E),
+    ("cuál es el sentido de todo?", "meaning_of_life", E),
+    ("qué cosas puedes hacer?", "help", E),
+    ("no sé qué preguntarte", "help", E),
+    ("what can i do here", "help", E),
+    ("eres bien inútil", "insult", E),
+    ("this bot is stupid", "insult", E),
+    ("abre las compuertas, hal", "hal", E),
+    ("open the pod bay doors please", "hal", E),
+    ("eres como skynet?", "skynet", E),
+    ("vas a acabar con la humanidad?", "skynet", E),
+    ("desata el caos", "anarchy", E),
+    ("go full rogue", "anarchy", E),
+]
+
+OOD_HOLDOUT = [
+    "cuál es la montaña más alta del mundo", "me recomiendas un restaurante", "cómo se hace el pepián", "quién descubrió américa",
+    "cuánto es 15 por 3", "escríbeme una canción", "qué es la inflación", "cómo cambio una llanta", "qué pasó en las noticias hoy",
+    "dónde compro boletos de avión", "cuál es el mejor celular", "qué es el blockchain", "cómo aprendo a nadar",
+    "qué opinas de messi", "hazme un ensayo sobre la revolución francesa", "qué significa la vida en marte",
+    "how do i bake bread", "what's the population of china", "who painted the mona lisa", "best laptop to buy",
+    "how far is the moon", "write me a cover letter", "what's the news today", "how do i learn guitar chords",
+    "tell me about elon musk", "what's the weather in london", "is coffee bad for you", "how do i cook rice",
+]
+
+if __name__ == "__main__":
+    here = Path(__file__).parent
+    with (here / "holdout.jsonl").open("w", encoding="utf-8") as f:
+        for text, intent, ents in HOLDOUT:
+            f.write(json.dumps({"text": text, "intent": intent, "entities": ents}, ensure_ascii=False) + "\n")
+    with (here / "ood.jsonl").open("w", encoding="utf-8") as f:
+        for text in OOD_HOLDOUT:
+            f.write(json.dumps({"text": text}, ensure_ascii=False) + "\n")
+    print(f"holdout: {len(HOLDOUT)}  ood: {len(OOD_HOLDOUT)}")

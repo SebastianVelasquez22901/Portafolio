@@ -9,7 +9,10 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "aegis:knowledge": "node scripts/export-knowledge.ts",
+    "aegis:train": "cd aegis-model && python generate.py && .venv/Scripts/python train.py && .venv/Scripts/python evaluate.py && .venv/Scripts/python evaluate.py --final && .venv/Scripts/python export.py",
+    "aegis:parity": "node scripts/parity.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^3.11.0",

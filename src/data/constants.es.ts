@@ -4,6 +4,8 @@ const Bio = {
   name: 'Sebastian Velasquez',
   role: 'Senior AI Developer',
   company: 'Steamops',
+  intro:
+    'Soy una persona motivada y versátil, siempre dispuesta a enfrentar nuevos desafíos. Con una pasión por aprender, estoy comprometido a crecer de una manera integral. Con una actitud positiva y una mentalidad de crecimiento.',
   lead: 'Construyo agentes de voz con IA que entienden el contexto y se conectan en tiempo real con CRM, VoIP y Twilio.',
   description:
     'También desarrollo aplicaciones full stack de punta a punta, de la base de datos a la interfaz, con Python, NestJS, Next.js y .NET.',
@@ -39,6 +41,8 @@ const experiences = [
     img: 'https://framerusercontent.com/images/5gz6pXyT1LLMVzsZOf27lhUzY.png?scale-down-to=512&lossless=1',
     role: 'Senior AI Developer',
     company: 'Steamops',
+  intro:
+    'Soy una persona motivada y versátil, siempre dispuesta a enfrentar nuevos desafíos. Con una pasión por aprender, estoy comprometido a crecer de una manera integral. Con una actitud positiva y una mentalidad de crecimiento.',
     date: 'Febrero 2026 – presente',
     current: true,
     desc: 'Diseño, desarrollo y despliego aplicaciones impulsadas por IA y flujos de automatización de voz, integrando LLMs con capacidades de function calling para interacciones dinámicas y conscientes del contexto. Construyo integraciones en tiempo real con sistemas externos (CRM, VoIP) y flujos de comunicación basados en Twilio. Trabajo con arquitecturas modulares y event-driven, asegurando escalabilidad, seguridad y mantenibilidad mediante buenas prácticas de CI/CD.',
@@ -178,5 +182,14 @@ const copy = {
   },
 };
 
-const constants: Constants = { Bio, courses, education, experiences, projects, skills, copy, lang: 'es' };
+const personal = {
+  instrument: 'guitarra',
+  technique: 'sweep picking',
+  team: 'Bayern Múnich',
+  book: '22/11/63',
+  bookAuthor: 'Stephen King',
+  country: 'Guatemala',
+};
+
+const constants: Constants = { Bio, courses, education, experiences, projects, skills, copy, personal, lang: 'es' };
 export default constants;

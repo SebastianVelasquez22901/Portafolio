@@ -13,6 +13,7 @@ import {
   Actions,
   LangSwitch,
   LangButton,
+  ModeButton,
   MenuButton,
   MobileMenu,
   MobileLink,
@@ -20,6 +21,7 @@ import {
 import { usePortfolio } from '../../context/PortfolioContext';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import type { Lang } from '../../types';
+import { command, onCommand } from '../Aegis/bridge';
 
 const SECTION_IDS = ['experience', 'projects', 'skills', 'education', 'contact'] as const;
 
@@ -42,6 +44,14 @@ const Navbar = () => {
   const { lang, setLang, constants } = usePortfolio();
   const { nav } = constants.copy;
   const active = useActiveSection([...SECTION_IDS]);
+  const [aegisMode, setAegisMode] = useState(false);
+
+  // A.E.G.I.S. owns the mode; the navbar only asks for it and mirrors it.
+  useEffect(() => {
+    const off = onCommand('aegis.mode-changed', (p) => setAegisMode(Boolean(p.on)));
+    void command('aegis.mode-query').then(([state]) => setAegisMode(Boolean((state as { on?: boolean } | undefined)?.on)));
+    return off;
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -72,6 +82,21 @@ const Navbar = () => {
     </LangSwitch>
   );
 
+  const modeButton = (
+    <ModeButton
+      type="button"
+      $active={aegisMode}
+      aria-pressed={aegisMode}
+      title={lang === 'es' ? 'Modo A.E.G.I.S.: la IA conduce a su lado' : 'A.E.G.I.S. mode: the AI drives alongside you'}
+      onClick={() => {
+        void command('aegis.mode', { toggle: true });
+        setIsOpen(false);
+      }}
+    >
+      A.E.G.I.S.
+    </ModeButton>
+  );
+
   return (
     <Header>
       <SkipLink href="#main">{nav.skip}</SkipLink>
@@ -88,7 +113,10 @@ const Navbar = () => {
             </li>
           ))}
         </NavItems>
-        <Actions>{langSwitch}</Actions>
+        <Actions>
+          {modeButton}
+          {langSwitch}
+        </Actions>
         <MenuButton
           type="button"
           aria-expanded={isOpen}
@@ -113,6 +141,7 @@ const Navbar = () => {
             </li>
           ))}
         </ul>
+        {modeButton}
         {langSwitch}
       </MobileMenu>
     </Header>

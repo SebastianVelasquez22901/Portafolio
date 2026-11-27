@@ -11,9 +11,7 @@ import {
   Content,
   Text,
   Name,
-  Role,
   Lead,
-  Description,
   Ctas,
   Socials,
   SocialLink,
@@ -23,8 +21,7 @@ import {
 
 const HeroSection = () => {
   const { constants } = usePortfolio();
-  const { Bio, copy, lang } = constants;
-  const at = lang === 'es' ? 'en' : 'at';
+  const { Bio, copy } = constants;
 
   return (
     <Hero id="top">
@@ -35,11 +32,7 @@ const HeroSection = () => {
       <Content>
         <Text>
           <Name>{Bio.name}</Name>
-          <Role>
-            {Bio.role} <span>{at}</span> {Bio.company}
-          </Role>
-          <Lead>{Bio.lead}</Lead>
-          <Description>{Bio.description}</Description>
+          <Lead>{Bio.intro}</Lead>
           <Ctas>
             <PrimaryButton href="#contact">
               <span>{copy.hero.contact}</span>

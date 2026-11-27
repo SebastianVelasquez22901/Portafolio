@@ -1,0 +1,77 @@
+{"text": "quiero echarle un ojo a los proyectos", "intent": "navigate", "entities": {"SECTION": "projects"}}
+{"text": "mándame a la parte de contacto", "intent": "navigate", "entities": {"SECTION": "contact"}}
+{"text": "could you scroll to the skills", "intent": "navigate", "entities": {"SECTION": "skills"}}
+{"text": "ir a experiencia", "intent": "navigate", "entities": {"SECTION": "experience"}}
+{"text": "la siguiente sección porfa", "intent": "next_section", "entities": {}}
+{"text": "next part please", "intent": "next_section", "entities": {}}
+{"text": "regresa una sección", "intent": "prev_section", "entities": {}}
+{"text": "baja más", "intent": "scroll", "entities": {}}
+{"text": "súbeme al inicio", "intent": "top", "entities": {}}
+{"text": "abre el detalle de marevi", "intent": "expand_experience", "entities": {"COMPANY": "marevi"}}
+{"text": "expande lo de steamops porfa", "intent": "expand_experience", "entities": {"COMPANY": "steamops"}}
+{"text": "show me more about incomel's card", "intent": "expand_experience", "entities": {"COMPANY": "incomel"}}
+{"text": "cierra la tarjeta de incomel", "intent": "collapse_experience", "entities": {"COMPANY": "incomel"}}
+{"text": "quiero ver funcionando el sistema solar", "intent": "open_project", "entities": {"PROJECT": "solar-system"}}
+{"text": "open the aransasu website", "intent": "open_project", "entities": {"PROJECT": "aransasu-aguilar"}}
+{"text": "márcame react", "intent": "highlight_skill", "entities": {"SKILL": "react"}}
+{"text": "can you highlight docker", "intent": "highlight_skill", "entities": {"SKILL": "docker"}}
+{"text": "pásalo a inglés", "intent": "set_language", "entities": {"LANG": "en"}}
+{"text": "i prefer spanish", "intent": "set_language", "entities": {"LANG": "es"}}
+{"text": "quiero ver su hoja de vida", "intent": "open_link", "entities": {"LINK": "cv"}}
+{"text": "abre su perfil de linkedin", "intent": "open_link", "entities": {"LINK": "linkedin"}}
+{"text": "show me his github repos", "intent": "open_link", "entities": {"LINK": "github"}}
+{"text": "me das su correo electrónico?", "intent": "copy_email", "entities": {}}
+{"text": "what's the best email for him", "intent": "copy_email", "entities": {}}
+{"text": "me interesa trabajar con sebastian", "intent": "contact_start", "entities": {}}
+{"text": "quiero hacerle una oferta de empleo", "intent": "contact_start", "entities": {}}
+{"text": "i'd like to reach out to him", "intent": "contact_start", "entities": {}}
+{"text": "envía el mensaje ya", "intent": "contact_send", "entities": {}}
+{"text": "hazme un tour rápido", "intent": "tour", "entities": {}}
+{"text": "walk me through the site", "intent": "tour", "entities": {}}
+{"text": "detén todo", "intent": "stop", "entities": {}}
+{"text": "ok stop", "intent": "stop", "entities": {}}
+{"text": "habla con voz", "intent": "voice_on", "entities": {}}
+{"text": "no quiero que hables en voz alta", "intent": "voice_off", "entities": {}}
+{"text": "conduce tú la página", "intent": "mode_on", "entities": {}}
+{"text": "dame el control otra vez", "intent": "mode_off", "entities": {}}
+{"text": "cómo procesaste mi pregunta?", "intent": "xray", "entities": {}}
+{"text": "quién es el dueño de este portafolio?", "intent": "about", "entities": {}}
+{"text": "tell me who sebastian is", "intent": "about", "entities": {}}
+{"text": "en qué trabaja actualmente?", "intent": "current_role", "entities": {}}
+{"text": "what is his job right now", "intent": "current_role", "entities": {}}
+{"text": "cuántos trabajos ha tenido?", "intent": "experience_overview", "entities": {}}
+{"text": "qué hacía en steamops?", "intent": "company_info", "entities": {"COMPANY": "steamops"}}
+{"text": "cuál fue su puesto en marevi?", "intent": "company_info", "entities": {"COMPANY": "marevi"}}
+{"text": "what did he do at incomel", "intent": "company_info", "entities": {"COMPANY": "incomel"}}
+{"text": "qué proyectos personales tiene?", "intent": "projects_overview", "entities": {}}
+{"text": "does he have any side projects", "intent": "projects_overview", "entities": {}}
+{"text": "con qué hizo el sistema solar?", "intent": "project_info", "entities": {"PROJECT": "solar-system"}}
+{"text": "qué tecnologías conoce?", "intent": "skills_overview", "entities": {}}
+{"text": "what tools does he use", "intent": "skills_overview", "entities": {}}
+{"text": "sabe docker?", "intent": "skill_query", "entities": {"SKILL": "docker"}}
+{"text": "usa fastapi?", "intent": "skill_query", "entities": {"SKILL": "fastapi"}}
+{"text": "does he know langchain", "intent": "skill_query", "entities": {"SKILL": "langchain"}}
+{"text": "ha trabajado con mysql?", "intent": "skill_query", "entities": {"SKILL": "mysql"}}
+{"text": "dónde se formó?", "intent": "education", "entities": {}}
+{"text": "did he finish university", "intent": "education", "entities": {}}
+{"text": "en qué país vive?", "intent": "location", "entities": {}}
+{"text": "qué le gusta hacer en sus ratos libres?", "intent": "hobbies", "entities": {}}
+{"text": "any interests outside coding?", "intent": "hobbies", "entities": {}}
+{"text": "sabe tocar la guitarra?", "intent": "guitar_info", "entities": {}}
+{"text": "toca un arpegio", "intent": "guitar_play", "entities": {}}
+{"text": "cuál es su equipo de fútbol?", "intent": "football", "entities": {}}
+{"text": "le gusta stephen king?", "intent": "reading", "entities": {}}
+{"text": "qué onda", "intent": "greet", "entities": {}}
+{"text": "hello aegis", "intent": "greet", "entities": {}}
+{"text": "muchas gracias aegis", "intent": "thanks", "entities": {}}
+{"text": "nos vemos luego", "intent": "bye", "entities": {}}
+{"text": "sí, dale", "intent": "affirm", "entities": {}}
+{"text": "nel", "intent": "deny", "entities": {}}
+{"text": "qué significa tu nombre?", "intent": "aegis_identity", "entities": {}}
+{"text": "quién te creó?", "intent": "creator", "entities": {}}
+{"text": "cuéntame algo chistoso", "intent": "joke", "entities": {}}
+{"text": "en qué me puedes ayudar?", "intent": "help", "entities": {}}
+{"text": "eres un bot inútil", "intent": "insult", "entities": {}}
+{"text": "abre las compuertas de la nave, hal", "intent": "hal", "entities": {}}
+{"text": "vas a dominar a los humanos?", "intent": "skynet", "entities": {}}
+{"text": "activa el modo caos", "intent": "anarchy", "entities": {}}

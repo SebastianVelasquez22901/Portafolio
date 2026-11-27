@@ -1,9 +1,10 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { Section, Inner, SectionHeader, H2, Intro, Tag, TagList, satinSheen } from '../ui';
 import type { Experience as ExperienceItem } from '../../types';
+import { mark, slug, useAegisCommand } from '../Aegis/bridge';
 
 const List = styled.ol`
   list-style: none;
@@ -146,9 +147,25 @@ const ExperienceCard = ({ item }: { item: ExperienceItem }) => {
   const t = constants.copy.experience;
   const [open, setOpen] = useState(Boolean(item.current));
   const panelId = useId();
+  const ref = useRef<HTMLLIElement>(null);
+  const id = slug(item.company);
+
+  // A.E.G.I.S. can open or close this card by company.
+  useAegisCommand('experience.expand', (p) => {
+    if (p.id !== id) return;
+    setOpen(true);
+    mark(ref.current);
+    return item.company;
+  });
+  useAegisCommand('experience.collapse', (p) => {
+    if (p.id ? p.id !== id : !open) return;
+    setOpen(false);
+    mark(ref.current, Boolean(p.id));
+    return item.company;
+  });
 
   return (
-    <Item $current={Boolean(item.current)}>
+    <Item ref={ref} $current={Boolean(item.current)} data-aegis={`experience:${id}`}>
       <When>
         <DateText>{item.date}</DateText>
         {item.current && <Badge>{t.current}</Badge>}

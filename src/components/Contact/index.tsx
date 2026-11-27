@@ -6,6 +6,14 @@ import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import { usePortfolio } from '../../context/PortfolioContext';
 import Silk from '../Silk';
 import { H2, satinSheen } from '../ui';
+import { mark, useAegisCommand } from '../Aegis/bridge';
+
+const FIELDS = [
+  ['name', 'from_name'],
+  ['email', 'from_email'],
+  ['subject', 'subject'],
+  ['message', 'message'],
+] as const;
 
 const Wrap = styled.section`
   position: relative;
@@ -249,19 +257,49 @@ const Contact = () => {
   const { Bio } = constants;
   const t = constants.copy.contact;
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!form.current || state === 'sending') return;
+  const submit = async () => {
+    if (!form.current || state === 'sending') return false;
     setState('sending');
     try {
       await emailjs.sendForm('service_4skexes', 'template_yyr8hu5', form.current, 'b5Qpaip6jUCMtL4Uq');
       form.current.reset();
       setState('success');
+      return true;
     } catch {
       // Keep what the visitor typed so nothing is lost.
       setState('error');
+      return false;
     }
   };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    void submit();
+  };
+
+  // A.E.G.I.S. can write into the form and, once the visitor says yes, send it.
+  useAegisCommand('contact.fill', (p) => {
+    const f = form.current;
+    if (!f) return;
+    for (const [key, name] of FIELDS) {
+      const field = f.elements.namedItem(name);
+      const value = p[key];
+      if (typeof value === 'string' && (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) {
+        field.value = value;
+      }
+    }
+    mark(f);
+    return true;
+  });
+  useAegisCommand('contact.send', async () => {
+    const f = form.current;
+    if (!f) return { ok: false };
+    if (!f.checkValidity()) {
+      f.reportValidity();
+      return { ok: false, invalid: true };
+    }
+    return { ok: await submit() };
+  });
 
   const copyEmail = async () => {
     try {

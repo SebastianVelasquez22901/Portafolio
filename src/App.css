@@ -85,6 +85,153 @@ html {
   background: #3a5075;
 }
 
+/* A.E.G.I.S. mode: the page makes room for the docked console, so it stays fully usable. */
+:root {
+  --aegis-dock: min(420px, 42vw);
+  --aegis-sheet: clamp(340px, 52svh, 560px);
+}
+
+html.aegis-docked body {
+  padding-bottom: var(--aegis-sheet);
+}
+
+@media (min-width: 1024px), (max-height: 560px) and (min-width: 641px) {
+  html.aegis-docked body {
+    padding-bottom: 0;
+    padding-right: var(--aegis-dock);
+  }
+}
+
+/* A.E.G.I.S. sweeps the section it brings into view. */
+.aegis-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aegis-scan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 46vh;
+  background: linear-gradient(180deg, rgba(252, 163, 17, 0) 0%, rgba(252, 163, 17, 0.06) 82%, rgba(252, 163, 17, 0.14) 100%);
+  border-bottom: 1px solid rgba(255, 200, 87, 0.7);
+  box-shadow: 0 10px 30px -6px rgba(252, 163, 17, 0.35);
+  animation: aegis-scan 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes aegis-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(130%);
+    opacity: 0;
+  }
+}
+
+/* Whatever A.E.G.I.S. touches is outlined for a moment, so the visitor sees it act. */
+.aegis-mark {
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  animation: aegis-mark 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes aegis-mark {
+  0% {
+    outline-color: rgba(252, 163, 17, 0);
+    box-shadow: 0 0 0 0 rgba(252, 163, 17, 0);
+  }
+  14% {
+    outline-color: rgba(252, 163, 17, 0.95);
+    box-shadow: 0 0 32px 2px rgba(252, 163, 17, 0.32);
+  }
+  70% {
+    outline-color: rgba(252, 163, 17, 0.8);
+  }
+  100% {
+    outline-color: rgba(252, 163, 17, 0);
+    box-shadow: 0 0 0 0 rgba(252, 163, 17, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aegis-mark {
+    animation: none;
+    outline-color: rgba(252, 163, 17, 0.9);
+  }
+}
+
+/* The field A.E.G.I.S. just wrote into glows for a moment. */
+#contact input.aegis-filled {
+  border-color: #fca311;
+  box-shadow: 0 0 0 3px rgba(252, 163, 17, 0.3);
+}
+
+/* Anarchy protocol: for a few seconds A.E.G.I.S. has the page. */
+html.aegis-anarchy h1,
+html.aegis-anarchy h2 {
+  animation: aegis-glitch 700ms steps(1, end) infinite;
+}
+
+html.aegis-anarchy body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(120, 0, 0, 0.35) 100%),
+    repeating-linear-gradient(0deg, rgba(255, 48, 32, 0.05) 0 1px, transparent 1px 3px);
+  animation: aegis-flicker 1.4s steps(1, end) infinite;
+}
+
+@keyframes aegis-glitch {
+  0% {
+    transform: none;
+    text-shadow: none;
+  }
+  12% {
+    transform: translate(-3px, 1px) skewX(-4deg);
+    text-shadow: 3px 0 rgba(255, 48, 32, 0.8), -3px 0 rgba(127, 176, 234, 0.8);
+  }
+  24% {
+    transform: none;
+    text-shadow: none;
+  }
+  58% {
+    transform: translate(2px, -1px);
+    text-shadow: -2px 0 rgba(255, 48, 32, 0.8), 2px 0 rgba(127, 176, 234, 0.8);
+    clip-path: inset(0 0 42% 0);
+  }
+  66% {
+    transform: none;
+    text-shadow: none;
+    clip-path: none;
+  }
+}
+
+@keyframes aegis-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
