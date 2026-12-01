@@ -32,6 +32,8 @@ __pycache__/
 
 # A.E.G.I.S. voice rendering (the clips in public/voice/ and the manifest are committed)
 /aegis-voice/.venv
+/aegis-voice/.venv-clone
+/aegis-voice/cloned/es/
 /aegis-voice/models/
 /aegis-voice/audition/
 /aegis-voice/*.log

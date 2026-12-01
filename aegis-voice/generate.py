@@ -1,10 +1,12 @@
 """Pre-renders A.E.G.I.S.'s voice: every line it can say, synthesised with an open Piper
-voice, shaped into a dark, mid-low and melodic character, so the page plays a small clip
-instead of the browser's own speech engine.
+voice (English) or that same voice cloned into Spanish (clone.py), shaped into a dark,
+mid-low and melodic character, so the page plays a small clip instead of the browser's
+own speech engine.
 
-  npm run aegis:voice                 lines.json (from the code), then render what changed
+  npm run aegis:voice                 lines.json (from the code), Spanish takes, then render what changed
   python generate.py --audition       sample lines in every candidate voice, dry and processed
   python generate.py --check [N]      transcribe N clips with Whisper and measure loudness
+  python generate.py --trim KEY…      cut these Spanish takes where the line ends (Whisper word times)
 
 Clips land in public/voice/<lang>/<key>.mp3 and their index in
 src/components/Aegis/voice-manifest.json. Nothing is downloaded by visitors except the
@@ -35,9 +37,14 @@ LINES = HERE / "lines.json"
 OUT = ROOT / "public" / "voice"
 MANIFEST = ROOT / "src" / "components" / "Aegis" / "voice-manifest.json"
 AUDITION = HERE / "audition"
+# Where a cloned take ends, in seconds, by take name: Chatterbox sometimes keeps going
+# after a short line (babble, a repeated word), and these cut it off. Written by --trim.
+TRIMS = HERE / "cloned" / "trims.json"
 
-# Chosen with --audition: male, clear, and an open licence (see README.md).
-VOICES = {"es": "es_MX-claude-high", "en": "en_US-joe-medium"}
+# English: chosen with --audition (male, clear, open licence; see README.md). Spanish:
+# the English voice itself, cloned by clone.py, so A.E.G.I.S. sounds the same in both.
+CLONE_VOICE = "aegis-clone"
+VOICES = {"es": CLONE_VOICE, "en": "en_US-joe-medium"}
 CANDIDATES = {
     "es": ["es_MX-claude-high", "es_MX-ald-medium", "es_ES-davefx-medium"],
     "en": ["en_US-joe-medium", "en_US-john-medium", "en_US-norman-medium"],
@@ -52,7 +59,7 @@ SYNTH = {
 }
 # How much wider the intonation is made than the voice's own (1 = untouched), with Praat:
 # rises rise further and falls fall further, timbre and timing intact.
-MELODY = {"es_MX-claude-high": 1.4, "en_US-joe-medium": 1.6}
+MELODY = {"es_MX-claude-high": 1.4, "en_US-joe-medium": 1.6, CLONE_VOICE: 1.6}
 # Silence between sentences: room for each line to land.
 SENTENCE_PAUSE = 0.32
 
@@ -69,7 +76,8 @@ FX = {
 
 # Pitch factor per voice: mid-low, about 135 Hz and 91 Hz after processing, from
 # 182 Hz and 99 Hz dry.
-PITCH = {"es_MX-claude-high": 0.74, "en_US-joe-medium": 0.92}
+# The clone gets the English chain unchanged: chosen by ear as "the English voice, in Spanish".
+PITCH = {"es_MX-claude-high": 0.74, "en_US-joe-medium": 0.92, CLONE_VOICE: 0.92}
 DEFAULT_PITCH = 0.84
 
 TARGET_RMS_DB = -19.0  # loudness of the speech itself, measured where there is speech
@@ -136,6 +144,29 @@ def synthesize(text: str, voice: str, synth: dict | None = None) -> tuple[np.nda
             parts.append(pause)
         parts.append(c.audio_int16_array.astype(np.float32) / 32768)
     return np.concatenate(parts), rate
+
+
+def cloned_take(line: dict) -> tuple[np.ndarray, int]:
+    """The dry Spanish take clone.py rendered for this line."""
+    import clone
+
+    path = clone.take_path(line)
+    if not path.exists():
+        sys.exit(f"Missing Spanish take for {line['key']}. Render it: cd aegis-voice && .venv-clone/Scripts/python clone.py")
+    with wave.open(str(path)) as w:
+        rate, raw = w.getframerate(), w.readframes(w.getnframes())
+    audio = np.frombuffer(raw, "<i2").astype(np.float32) / 32768
+    end = trims().get(path.stem)
+    return (audio[: int(end * rate)] if end else audio), rate
+
+
+def trims() -> dict[str, float]:
+    return json.loads(TRIMS.read_text(encoding="utf-8")) if TRIMS.exists() else {}
+
+
+def voice_line(line: dict) -> tuple[np.ndarray, int]:
+    voice = VOICES[line["lang"]]
+    return cloned_take(line) if voice == CLONE_VOICE else synthesize(line["say"], voice)
 
 
 def intonate(audio: np.ndarray, rate: int, k: float) -> np.ndarray:
@@ -222,6 +253,12 @@ def encode_mp3(audio: np.ndarray, path: Path) -> None:
 
 
 def version(line: dict, voice: str) -> str:
+    if voice == CLONE_VOICE:
+        import clone
+
+        stem = clone.take_path(line).stem
+        end = trims().get(stem)
+        voice = f"{voice}:{stem}" + (f"@{end}" if end else "")
     recipe = json.dumps([line["say"], voice, SYNTH.get(voice, {}), MELODY.get(voice, 1.0), SENTENCE_PAUSE, FX, PITCH.get(voice, DEFAULT_PITCH), TARGET_RMS_DB, PEAK_DB, MP3_BITRATE, RATE], sort_keys=True, ensure_ascii=False)
     return hashlib.sha1(recipe.encode()).hexdigest()[:8]
 
@@ -275,7 +312,7 @@ def render() -> None:
     try:
         with ThreadPoolExecutor(max_workers=2) as pool:
             for i, (line, v) in enumerate(todo, 1):
-                audio, rate = synthesize(line["say"], VOICES[line["lang"]])
+                audio, rate = voice_line(line)
                 futures.append(pool.submit(finish, (line, v, audio, rate)))
                 collect(4)  # never more than a few lines of raw audio held at once
                 if i % 25 == 0 or i == len(todo):
@@ -340,15 +377,19 @@ def wer(ref: str, hyp: str) -> float:
 _whisper = None
 
 
-def transcribe(path: Path, lang: str) -> str:
+def whisper():
     global _whisper
     if _whisper is None:
         from faster_whisper import WhisperModel
 
         _whisper = WhisperModel("small", device="cpu", compute_type="int8")
+    return _whisper
+
+
+def transcribe(path: Path, lang: str) -> str:
     # Decoded here: faster-whisper's own decoder breaks on some PyAV versions.
     audio = np.frombuffer(ffmpeg(["-i", str(path), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"]), dtype=np.float32)
-    segments, _ = _whisper.transcribe(audio, language=lang, beam_size=1, vad_filter=False)
+    segments, _ = whisper().transcribe(audio, language=lang, beam_size=1, vad_filter=False)
     return " ".join(s.text.strip() for s in segments)
 
 
@@ -414,13 +455,42 @@ def check(n: int) -> None:
         print(f"  {score:5.0%} [{line['lang']}] {line['text'][:90]}\n        heard: {heard[:90]}")
 
 
+def trim_takes(keys: list[str]) -> None:
+    """Ends each take just after the first time Whisper hears the line's last word."""
+    import difflib
+
+    import clone
+
+    found = trims()
+    for line in load_lines():
+        if line["lang"] != "es" or line["key"] not in keys:
+            continue
+        path = clone.take_path(line)
+        audio = np.frombuffer(ffmpeg(["-i", str(path), "-ar", "16000", "-ac", "1", "-f", "f32le", "-"]), dtype=np.float32)
+        segments, _ = whisper().transcribe(audio, language="es", beam_size=1, vad_filter=False, word_timestamps=True)
+        heard = [(w, words(w.word)) for s in segments for w in s.words]
+        ref = words(line["text"])
+        last = ref[-1]
+        # The line's last word, once enough of the line has gone by to reach it.
+        ends = [w.end for i, (w, ws) in enumerate(heard) if i >= len(ref) // 2 - 1 and any(difflib.SequenceMatcher(None, last, x).ratio() >= 0.6 for x in ws)]
+        if not ends:
+            print(f"  {line['key']}: last word not heard, left as is ({' '.join(w.word for w, _ in heard)[:60]!r})")
+            continue
+        found[path.stem] = round(min(ends[0] + 0.12, len(audio) / 16000), 2)
+        print(f"  {line['key']}: ends at {found[path.stem]} s of {len(audio) / 16000:.1f} s  {line['text'][:50]!r}")
+    TRIMS.write_text(json.dumps(dict(sorted(found.items())), indent=1) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--audition", action="store_true")
     parser.add_argument("--check", nargs="?", type=int, const=60, metavar="N")
+    parser.add_argument("--trim", nargs="+", metavar="KEY")
     args = parser.parse_args()
     if args.audition:
         audition()
+    elif args.trim:
+        trim_takes(args.trim)
     elif args.check:
         check(args.check)
     else:
