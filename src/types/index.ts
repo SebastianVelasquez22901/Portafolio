@@ -91,6 +91,9 @@ export interface Personal {
   book: string;
   bookAuthor: string;
   country: string;
+  city: string;
+  fullName: string;
+  languages: string[];
 }
 
 export interface Constants {

@@ -1,160 +1,128 @@
 {
-  "holdout_size": 196,
-  "intent_accuracy": 0.9031,
-  "intent_accuracy_strict": 0.9031,
+  "holdout_size": 253,
+  "intent_accuracy": 0.9526,
+  "intent_accuracy_strict": 0.9486,
   "entity_precision": 1.0,
-  "entity_recall": 0.9846,
-  "entity_f1": 0.9922,
-  "ood_size": 28,
-  "ood_rejection": 0.9286,
-  "threshold": 0.548,
+  "entity_recall": 1.0,
+  "entity_f1": 1.0,
+  "ood_size": 34,
+  "ood_rejection": 0.8235,
+  "threshold": 0.55,
   "mistakes": [
     {
       "text": "bring up his education",
       "expected": "navigate",
-      "got": "navigate",
-      "conf": 0.506
+      "got": "education",
+      "conf": 0.454
     },
     {
       "text": "dónde puedo ver las tecnologías?",
       "expected": "navigate",
-      "got": "hal",
-      "conf": 0.187
-    },
-    {
-      "text": "back to the very top",
-      "expected": "top",
-      "got": "top",
-      "conf": 0.469
-    },
-    {
-      "text": "quiero que me haga una página",
-      "expected": "contact_start",
-      "got": "mode_off",
-      "conf": 0.3
+      "got": "ood",
+      "conf": 0.423
     },
     {
       "text": "muéstrame el portafolio entero tú",
       "expected": "tour",
       "got": "mode_on",
-      "conf": 0.496
-    },
-    {
-      "text": "quiero escucharte",
-      "expected": "voice_on",
-      "got": "voice_on",
-      "conf": 0.422
-    },
-    {
-      "text": "ya no hables",
-      "expected": "voice_off",
-      "got": "voice_off",
-      "conf": 0.507
+      "conf": 0.49
     },
     {
       "text": "silencia el audio",
       "expected": "voice_off",
       "got": "voice_on",
-      "conf": 0.9
+      "conf": 0.482
+    },
+    {
+      "text": "you take control",
+      "expected": "mode_on",
+      "got": "mode_off",
+      "conf": 0.423
     },
     {
       "text": "enséñame cómo piensas",
       "expected": "xray",
       "got": "how_are_you",
-      "conf": 0.906
+      "conf": 0.813
     },
     {
-      "text": "quién es este chavo?",
-      "expected": "about",
-      "got": "creator",
-      "conf": 0.223
-    },
-    {
-      "text": "give me the short version of who he is",
-      "expected": "about",
-      "got": "ood",
-      "conf": 0.922
-    },
-    {
-      "text": "what's he working on these days",
-      "expected": "current_role",
-      "got": "ood",
-      "conf": 0.537
-    },
-    {
-      "text": "hace agentes de voz?",
-      "expected": "current_role",
-      "got": "current_role",
-      "conf": 0.448
-    },
-    {
-      "text": "tiene experiencia laboral?",
+      "text": "dónde trabajó antes?",
       "expected": "experience_overview",
-      "got": "projects_overview",
-      "conf": 0.472
+      "got": "aegis_tech",
+      "conf": 0.23
     },
     {
-      "text": "has he used aws before?",
-      "expected": "skill_query",
-      "got": "experience_overview",
-      "conf": 0.465
-    },
-    {
-      "text": "where did he go to college",
-      "expected": "education",
-      "got": "ood",
-      "conf": 0.915
-    },
-    {
-      "text": "qué eres exactamente?",
-      "expected": "aegis_identity",
-      "got": "ood",
-      "conf": 0.842
+      "text": "does he play any instrument?",
+      "expected": "guitar_info",
+      "got": "guitar_info",
+      "conf": 0.434
     },
     {
       "text": "who built this bot",
       "expected": "creator",
-      "got": "aegis_identity",
-      "conf": 0.807
+      "got": "about",
+      "conf": 0.302
     },
     {
       "text": "what can i do here",
       "expected": "help",
       "got": "ood",
-      "conf": 0.531
+      "conf": 0.299
+    },
+    {
+      "text": "can he start next month",
+      "expected": "availability",
+      "got": "skill_query",
+      "conf": 0.911
+    },
+    {
+      "text": "tiene whats?",
+      "expected": "phone",
+      "got": "phone",
+      "conf": 0.319
     }
   ],
   "ood_leaks": [
     {
-      "text": "cuánto es 15 por 3",
-      "got": "guitar_info",
-      "conf": 0.763
+      "text": "quién descubrió américa",
+      "got": "creator",
+      "conf": 0.68
     },
     {
-      "text": "write me a cover letter",
+      "text": "cuánto es 15 por 3",
+      "got": "salary",
+      "conf": 0.777
+    },
+    {
+      "text": "escríbeme una canción",
+      "got": "aegis_feelings",
+      "conf": 0.87
+    },
+    {
+      "text": "qué significa la vida en marte",
+      "got": "meaning_of_life",
+      "conf": 0.747
+    },
+    {
+      "text": "best laptop to buy",
       "got": "navigate",
-      "conf": 0.881
+      "conf": 0.59
+    },
+    {
+      "text": "cuántos años tiene mi abuela",
+      "got": "age",
+      "conf": 0.843
     }
   ],
   "confusion": [
     {
       "expected": "navigate",
-      "got": "navigate",
+      "got": "education",
       "count": 1
     },
     {
       "expected": "navigate",
-      "got": "hal",
-      "count": 1
-    },
-    {
-      "expected": "top",
-      "got": "top",
-      "count": 1
-    },
-    {
-      "expected": "contact_start",
-      "got": "mode_off",
+      "got": "ood",
       "count": 1
     },
     {
@@ -163,18 +131,13 @@
       "count": 1
     },
     {
-      "expected": "voice_on",
+      "expected": "voice_off",
       "got": "voice_on",
       "count": 1
     },
     {
-      "expected": "voice_off",
-      "got": "voice_off",
-      "count": 1
-    },
-    {
-      "expected": "voice_off",
-      "got": "voice_on",
+      "expected": "mode_on",
+      "got": "mode_off",
       "count": 1
     },
     {
@@ -183,53 +146,33 @@
       "count": 1
     },
     {
-      "expected": "about",
-      "got": "creator",
-      "count": 1
-    },
-    {
-      "expected": "about",
-      "got": "ood",
-      "count": 1
-    },
-    {
-      "expected": "current_role",
-      "got": "ood",
-      "count": 1
-    },
-    {
-      "expected": "current_role",
-      "got": "current_role",
-      "count": 1
-    },
-    {
       "expected": "experience_overview",
-      "got": "projects_overview",
+      "got": "aegis_tech",
       "count": 1
     },
     {
-      "expected": "skill_query",
-      "got": "experience_overview",
-      "count": 1
-    },
-    {
-      "expected": "education",
-      "got": "ood",
-      "count": 1
-    },
-    {
-      "expected": "aegis_identity",
-      "got": "ood",
+      "expected": "guitar_info",
+      "got": "guitar_info",
       "count": 1
     },
     {
       "expected": "creator",
-      "got": "aegis_identity",
+      "got": "about",
       "count": 1
     },
     {
       "expected": "help",
       "got": "ood",
+      "count": 1
+    },
+    {
+      "expected": "availability",
+      "got": "skill_query",
+      "count": 1
+    },
+    {
+      "expected": "phone",
+      "got": "phone",
       "count": 1
     }
   ]

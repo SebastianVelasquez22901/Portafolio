@@ -1,89 +1,103 @@
 {
   "holdout_size": 77,
-  "intent_accuracy": 0.8961,
-  "intent_accuracy_strict": 0.8961,
+  "intent_accuracy": 0.8442,
+  "intent_accuracy_strict": 0.8442,
   "entity_precision": 1.0,
-  "entity_recall": 1.0,
-  "entity_f1": 1.0,
+  "entity_recall": 0.96,
+  "entity_f1": 0.9796,
   "ood_size": 14,
-  "ood_rejection": 0.7857,
-  "threshold": 0.548,
+  "ood_rejection": 0.9286,
+  "threshold": 0.55,
   "mistakes": [
     {
       "text": "quiero echarle un ojo a los proyectos",
       "expected": "navigate",
-      "got": "navigate",
-      "conf": 0.383
+      "got": "contact_start",
+      "conf": 0.895
     },
     {
-      "text": "show me more about incomel's card",
-      "expected": "expand_experience",
-      "got": "expand_experience",
-      "conf": 0.535
+      "text": "quiero hacerle una oferta de empleo",
+      "expected": "contact_start",
+      "got": "contact_start",
+      "conf": 0.519
     },
     {
       "text": "detén todo",
       "expected": "stop",
       "got": "how_are_you",
-      "conf": 0.732
+      "conf": 0.907
     },
     {
       "text": "no quiero que hables en voz alta",
       "expected": "voice_off",
       "got": "voice_on",
-      "conf": 0.915
+      "conf": 0.911
+    },
+    {
+      "text": "dame el control otra vez",
+      "expected": "mode_off",
+      "got": "mode_off",
+      "conf": 0.531
+    },
+    {
+      "text": "qué tecnologías conoce?",
+      "expected": "skills_overview",
+      "got": "skills_overview",
+      "conf": 0.461
     },
     {
       "text": "dónde se formó?",
       "expected": "education",
-      "got": "location",
-      "conf": 0.276
+      "got": "education",
+      "conf": 0.366
     },
     {
-      "text": "qué onda",
-      "expected": "greet",
-      "got": "help",
-      "conf": 0.921
+      "text": "did he finish university",
+      "expected": "education",
+      "got": "ood",
+      "conf": 0.428
+    },
+    {
+      "text": "qué le gusta hacer en sus ratos libres?",
+      "expected": "hobbies",
+      "got": "favorite_tech",
+      "conf": 0.399
     },
     {
       "text": "nel",
       "expected": "deny",
-      "got": "stop",
-      "conf": 0.879
+      "got": "next_section",
+      "conf": 0.362
     },
     {
-      "text": "activa el modo caos",
-      "expected": "anarchy",
-      "got": "anarchy",
-      "conf": 0.534
+      "text": "qué significa tu nombre?",
+      "expected": "aegis_identity",
+      "got": "aegis_identity",
+      "conf": 0.549
+    },
+    {
+      "text": "en qué me puedes ayudar?",
+      "expected": "help",
+      "got": "skills_overview",
+      "conf": 0.621
     }
   ],
   "ood_leaks": [
     {
-      "text": "qué es la inteligencia emocional",
-      "got": "current_role",
-      "conf": 0.928
-    },
-    {
-      "text": "dónde queda parís",
-      "got": "location",
-      "conf": 0.682
-    },
-    {
       "text": "recomiéndame un libro de cocina",
       "got": "reading",
-      "conf": 0.865
+      "conf": 0.9
     }
   ],
   "confusion": [
     {
       "expected": "navigate",
-      "got": "navigate",
+      "got": "contact_start",
       "count": 1
     },
     {
-      "expected": "expand_experience",
-      "got": "expand_experience",
+      "expected": "contact_start",
+      "got": "contact_start",
       "count": 1
     },
     {
@@ -97,23 +111,43 @@
       "count": 1
     },
     {
-      "expected": "education",
-      "got": "location",
+      "expected": "mode_off",
+      "got": "mode_off",
       "count": 1
     },
     {
-      "expected": "greet",
-      "got": "help",
+      "expected": "skills_overview",
+      "got": "skills_overview",
+      "count": 1
+    },
+    {
+      "expected": "education",
+      "got": "education",
+      "count": 1
+    },
+    {
+      "expected": "education",
+      "got": "ood",
+      "count": 1
+    },
+    {
+      "expected": "hobbies",
+      "got": "favorite_tech",
       "count": 1
     },
     {
       "expected": "deny",
-      "got": "stop",
+      "got": "next_section",
       "count": 1
     },
     {
-      "expected": "anarchy",
-      "got": "anarchy",
+      "expected": "aegis_identity",
+      "got": "aegis_identity",
+      "count": 1
+    },
+    {
+      "expected": "help",
+      "got": "skills_overview",
       "count": 1
     }
   ]

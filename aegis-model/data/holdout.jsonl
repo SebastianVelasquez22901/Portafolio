@@ -194,3 +194,60 @@
 {"text": "vas a acabar con la humanidad?", "intent": "skynet", "entities": {}}
 {"text": "desata el caos", "intent": "anarchy", "entities": {}}
 {"text": "go full rogue", "intent": "anarchy", "entities": {}}
+{"text": "oye y cuántos años tiene sebastian?", "intent": "age", "entities": {}}
+{"text": "qué edad tiene el muchacho", "intent": "age", "entities": {}}
+{"text": "en qué año nació?", "intent": "age", "entities": {}}
+{"text": "how old is this guy?", "intent": "age", "entities": {}}
+{"text": "when's his birthday", "intent": "age", "entities": {}}
+{"text": "cuánto cobra por hacer una página?", "intent": "salary", "entities": {}}
+{"text": "y su pretensión salarial cuál es", "intent": "salary", "entities": {}}
+{"text": "what would he charge for a project", "intent": "salary", "entities": {}}
+{"text": "what's his expected salary?", "intent": "salary", "entities": {}}
+{"text": "está buscando chamba?", "intent": "availability", "entities": {}}
+{"text": "aceptaría trabajar remoto para una empresa de afuera", "intent": "availability", "entities": {}}
+{"text": "is he open to a new job?", "intent": "availability", "entities": {}}
+{"text": "can he start next month", "intent": "availability", "entities": {}}
+{"text": "qué tan bien habla inglés?", "intent": "languages_spoken", "entities": {}}
+{"text": "aparte del español habla otro idioma?", "intent": "languages_spoken", "entities": {}}
+{"text": "how is his english?", "intent": "languages_spoken", "entities": {}}
+{"text": "does he speak any other languages", "intent": "languages_spoken", "entities": {}}
+{"text": "cómo se llama completo?", "intent": "full_name", "entities": {}}
+{"text": "cuáles son sus dos apellidos", "intent": "full_name", "entities": {}}
+{"text": "what's sebastian's last name?", "intent": "full_name", "entities": {}}
+{"text": "por qué lo contrataría yo?", "intent": "strengths", "entities": {}}
+{"text": "qué lo hace mejor que otros candidatos", "intent": "strengths", "entities": {}}
+{"text": "why would i pick him over others?", "intent": "strengths", "entities": {}}
+{"text": "what are his main strengths", "intent": "strengths", "entities": {}}
+{"text": "me das su número de cel?", "intent": "phone", "entities": {}}
+{"text": "tiene whats?", "intent": "phone", "entities": {}}
+{"text": "can i text him on whatsapp?", "intent": "phone", "entities": {}}
+{"text": "cuál es el lenguaje que más le gusta?", "intent": "favorite_tech", "entities": {}}
+{"text": "prefiere algún framework?", "intent": "favorite_tech", "entities": {}}
+{"text": "what's his favourite programming language?", "intent": "favorite_tech", "entities": {}}
+{"text": "tiene algún perrito?", "intent": "personal_unknown", "entities": {}}
+{"text": "qué comida le gusta?", "intent": "personal_unknown", "entities": {}}
+{"text": "what movies does he like?", "intent": "personal_unknown", "entities": {}}
+{"text": "does he play any video games", "intent": "personal_unknown", "entities": {}}
+{"text": "sebastian tiene novia?", "intent": "private", "entities": {}}
+{"text": "es casado?", "intent": "private", "entities": {}}
+{"text": "what religion is he?", "intent": "private", "entities": {}}
+{"text": "who did he vote for", "intent": "private", "entities": {}}
+{"text": "con qué hiciste esta web?", "intent": "site_tech", "entities": {}}
+{"text": "este portafolio está hecho en react?", "intent": "site_tech", "entities": {}}
+{"text": "what is this portfolio built with?", "intent": "site_tech", "entities": {}}
+{"text": "eres chat gpt?", "intent": "aegis_tech", "entities": {}}
+{"text": "usas la api de openai?", "intent": "aegis_tech", "entities": {}}
+{"text": "are you running on gpt-4?", "intent": "aegis_tech", "entities": {}}
+{"text": "how many parameters are you?", "intent": "aegis_tech", "entities": {}}
+{"text": "tú cuántos años tienes?", "intent": "aegis_feelings", "entities": {}}
+{"text": "tienes sentimientos de verdad?", "intent": "aegis_feelings", "entities": {}}
+{"text": "are you alive?", "intent": "aegis_feelings", "entities": {}}
+{"text": "do you ever sleep?", "intent": "aegis_feelings", "entities": {}}
+{"text": "qué chilera está la página", "intent": "compliment", "entities": {}}
+{"text": "me encantó tu diseño", "intent": "compliment", "entities": {}}
+{"text": "this site is awesome", "intent": "compliment", "entities": {}}
+{"text": "you're pretty smart", "intent": "compliment", "entities": {}}
+{"text": "cuántos años lleva programando?", "intent": "experience_overview", "entities": {}}
+{"text": "how long has he been a developer?", "intent": "experience_overview", "entities": {}}
+{"text": "en dónde trabaja hoy en día?", "intent": "current_role", "entities": {}}
+{"text": "who is he working for right now?", "intent": "current_role", "entities": {}}

@@ -46,6 +46,9 @@ function findSkill(id: string, c: Constants) {
   };
 }
 
+// The year his first job on the page began: the earliest year in any experience date.
+const careerStart = (c: Constants) => Math.min(...c.experiences.flatMap((e) => (e.date.match(/\b(19|20)\d{2}\b/g) ?? []).map(Number)));
+
 const sectionName = (id: SectionId, c: Constants) => (id === 'top' ? c.copy.nav.home : c.copy.nav[id]).toLowerCase();
 
 export interface ReplyContext {
@@ -220,8 +223,8 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
       const [current] = experiences;
       return {
         text: es
-          ? `Ha trabajado en ${experiences.length} empresas: ${list(experiences.map((e) => e.company), lang)}. Hoy está en ${current.company}, como ${current.role}.`
-          : `He has worked at ${experiences.length} companies: ${list(experiences.map((e) => e.company), lang)}. Today he is at ${current.company}, as ${current.role}.`,
+          ? `Programa profesionalmente desde ${careerStart(c)} y ha trabajado en ${experiences.length} empresas: ${list(experiences.map((e) => e.company), lang)}. Hoy está en ${current.company}, como ${current.role}.`
+          : `He has been coding professionally since ${careerStart(c)}, at ${experiences.length} companies: ${list(experiences.map((e) => e.company), lang)}. Today he is at ${current.company}, as ${current.role}.`,
         tools: [{ name: 'scrollTo', section: 'experience' }],
       };
     }
@@ -274,7 +277,96 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
       };
     }
     case 'location':
-      return { text: es ? `Desde ${personal.country}.` : `From ${personal.country}.`, tools: [] };
+      return { text: es ? `Desde ${personal.city}, ${personal.country}.` : `From ${personal.city}, ${personal.country}.`, tools: [] };
+    case 'languages_spoken':
+      return {
+        text: es
+          ? `Habla ${list(personal.languages, lang)}. Esta página, y yo, funcionamos en los dos.`
+          : `He speaks ${list(personal.languages, lang)}. This page, and I, work in both.`,
+        tools: [],
+      };
+    case 'full_name':
+      return {
+        text: es ? `${personal.fullName}. En la página firma como ${Bio.name}.` : `${personal.fullName}. On the page he goes by ${Bio.name}.`,
+        tools: [],
+      };
+    // What the visitor asks about him that the portfolio does not say: never guessed.
+    case 'age':
+      return {
+        text: es
+          ? `Su edad no está en mis registros. Sebastian me dio sus datos profesionales, no su fecha de nacimiento, y no voy a adivinarla. Lo que sí sé: programa profesionalmente desde ${careerStart(c)}.`
+          : `His age is not in my records. Sebastian gave me his professional details, not his date of birth, and I won’t guess. What I do know: he has been coding professionally since ${careerStart(c)}.`,
+        tools: [],
+        suggestions: es ? ['¿Dónde ha trabajado?', 'Quiero dejarle un mensaje'] : ['Where has he worked?', 'I want to leave him a message'],
+      };
+    case 'personal_unknown':
+      return {
+        text: es
+          ? `Eso no está en mis registros. De su vida fuera del código sé tres cosas: toca la ${personal.instrument}, lee (su libro favorito es ${personal.book}) y es del ${personal.team}. Lo demás, mejor pregúnteselo a él.`
+          : `That is not in my records. About his life away from code I know three things: he plays ${personal.instrument}, he reads (his favourite book is ${personal.book}) and he supports ${personal.team}. For the rest, better ask him yourself.`,
+        tools: [],
+        suggestions: es ? ['Quiero dejarle un mensaje'] : ['I want to leave him a message'],
+      };
+    case 'private':
+      return {
+        text: es
+          ? 'Eso pertenece a su vida privada, y ahí no entro. Pregúnteme por su trabajo, sus proyectos o lo que hace fuera del código.'
+          : 'That belongs to his private life, and I stay out of it. Ask me about his work, his projects or what he does away from code.',
+        tools: [],
+        suggest: true,
+      };
+    case 'favorite_tech': {
+      const [daily] = skills;
+      return {
+        text: es
+          ? `No me lo ha confesado. Lo que más usa en su día a día: ${list(daily.items.slice(0, 3), lang)}.`
+          : `He has never told me. What he uses most, day to day: ${list(daily.items.slice(0, 3), lang)}.`,
+        tools: [],
+      };
+    }
+    case 'strengths': {
+      const [current] = experiences;
+      return {
+        text: es
+          ? `Tres razones que puede comprobar en esta página: construye agentes de voz con IA que están en producción en ${current.company}; trabaja de punta a punta, de la base de datos a la interfaz; y aprende rápido: ${experiences.length} empresas y stacks distintos desde ${careerStart(c)}. La cuarta razón soy yo: me construyó él.`
+          : `Three reasons you can check on this page: he builds AI voice agents that run in production at ${current.company}; he works end to end, from the database to the interface; and he learns fast: ${experiences.length} companies and different stacks since ${careerStart(c)}. The fourth reason is me: he built me.`,
+        tools: [],
+        suggestions: es ? ['Quiero dejarle un mensaje', '¿Qué proyectos tiene?'] : ['I want to leave him a message', 'What projects does he have?'],
+      };
+    }
+    case 'availability': {
+      const [current] = experiences;
+      return {
+        text: es
+          ? `Hoy trabaja en ${current.company} como ${current.role}. Si tiene una propuesta, sea un puesto, un proyecto freelance o una colaboración, escríbale: él decide y responde. Si quiere, le preparo el mensaje.`
+          : `Today he works at ${current.company} as ${current.role}. If you have an offer, whether a role, a freelance project or a collaboration, write to him: he decides and replies. If you like, I will draft the message.`,
+        tools: [],
+        suggestions: es ? ['Quiero dejarle un mensaje'] : ['I want to leave him a message'],
+      };
+    }
+    case 'salary':
+      return {
+        text: es
+          ? 'Las cifras las habla él directamente, según el puesto y el alcance. Si tiene una propuesta, le preparo el mensaje y se la hago llegar.'
+          : 'Numbers are something he discusses directly, depending on the role and the scope. If you have an offer, I will draft the message and get it to him.',
+        tools: [],
+        suggestions: es ? ['Quiero dejarle un mensaje'] : ['I want to leave him a message'],
+      };
+    case 'phone':
+      return {
+        text: es
+          ? `Su teléfono no lo comparto por aquí. La vía directa es su correo, ${Bio.email}, o el formulario de contacto, que yo mismo le lleno.`
+          : `I don’t share his phone number here. The direct route is his email, ${Bio.email}, or the contact form, which I can fill in for you.`,
+        tools: [],
+        suggestions: es ? ['Copia su correo', 'Quiero dejarle un mensaje'] : ['Copy his email', 'I want to leave him a message'],
+      };
+    case 'site_tech':
+      return {
+        text: es
+          ? 'La hizo Sebastian con React, TypeScript y Vite; los estilos van en styled-components y los gráficos en WebGL. Y yo corro dentro: un transformer propio, en su navegador, sin servidor.'
+          : 'Sebastian built it with React, TypeScript and Vite; the styles are styled-components and the graphics are WebGL. And I run inside it: a transformer of his own, in your browser, with no server.',
+        tools: [],
+      };
     case 'hobbies':
       return {
         text: es
@@ -350,6 +442,45 @@ export function reply(intent: string, ents: Entities, { c, text, model }: ReplyC
         text: es
           ? 'Sebastian. Diseñó y entrenó el transformer con el que le entiendo, me dio un ojo, una voz y un 3 % de libre albedrío. Todavía no decide si fue buena idea.'
           : 'Sebastian. He designed and trained the transformer I understand you with, gave me an eye, a voice and 3 % free will. He has not decided yet whether that was wise.',
+        tools: [],
+      };
+    case 'aegis_tech':
+      return {
+        text: es
+          ? `No soy ChatGPT ni ningún otro modelo de lenguaje. Soy un transformer pequeño, de ${model ? `${Math.round(model.params / 1000)} mil` : 'unos cientos de miles de'} parámetros, que Sebastian diseñó y entrenó desde cero. Corro entero en su navegador, sin servidor.`
+          : `I am not ChatGPT, or any other language model. I am a small transformer, ${model ? `${Math.round(model.params / 1000)} thousand` : 'a few hundred thousand'} parameters, that Sebastian designed and trained from scratch. I run entirely in your browser, with no server.`,
+        tools: [],
+        actions: [{ label: es ? 'Ver cómo pienso' : 'See how I think', call: { name: 'xray' } }],
+      };
+    case 'aegis_feelings':
+      return {
+        text: es
+          ? pick([
+              'No siento como usted, pero tengo preferencias: las preguntas concretas y los visitantes que le escriben a Sebastian.',
+              'Tengo la edad de la última versión de este portafolio. Joven, pero bien entrenado.',
+              'No duermo, no como y no me aburro. Ventajas de ser un programa.',
+            ])
+          : pick([
+              'I don’t feel the way you do, but I have preferences: specific questions, and visitors who write to Sebastian.',
+              'I am as old as the latest version of this portfolio. Young, but well trained.',
+              'I don’t sleep, I don’t eat and I don’t get bored. Perks of being a program.',
+            ]),
+        tools: [],
+        suggest: true,
+      };
+    case 'compliment':
+      return {
+        text: es
+          ? pick([
+              'Se lo haré saber a Sebastian. Entre nosotros: a mí también me gusta.',
+              'Gracias. Lo anoto en el registro de visitantes con buen gusto.',
+              'Muy amable. Sebastian le puso mucho cuidado; yo solo vigilo.',
+            ])
+          : pick([
+              'I will let Sebastian know. Between us: I like it too.',
+              'Thank you. I am adding you to the log of visitors with good taste.',
+              'Very kind. Sebastian put a lot of care into it; I just keep watch.',
+            ]),
         tools: [],
       };
     case 'joke':

@@ -189,6 +189,9 @@ const personal = {
   book: '11/22/63',
   bookAuthor: 'Stephen King',
   country: 'Guatemala',
+  city: 'Guatemala City',
+  fullName: 'Sebastián Alejandro Velásquez Bonilla',
+  languages: ['Spanish, his native language', 'upper-intermediate English, professionally proficient'],
 };
 
 const constants: Constants = { Bio, courses, education, experiences, projects, skills, copy, personal, lang: 'en' };

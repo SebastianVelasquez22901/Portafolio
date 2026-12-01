@@ -246,7 +246,7 @@ T = {
     ],
     "location": [
         "de donde es", "donde vive", "en que pais esta", "es de guatemala", "where is he from", "where does he live",
-        "which country", "is he remote",
+        "which country",
     ],
     "hobbies": [
         "que hace fuera del codigo", "que le gusta", "tiene hobbies", "que hace en su tiempo libre", "pasatiempos",
@@ -460,6 +460,249 @@ LEXICON = {
 for _intent, _extra in LEXICON.items():
     T[_intent] = T[_intent] + _extra
 
+# ── Fifth round: what visitors ask that the page never answered ──
+# A visitor asked his age and got "not in my records" with no sign of having been
+# understood. These intents recognise the question even when the answer is "I don't
+# know": personal facts not on the page, private topics, money and availability.
+# "tiene" is Sebastian and "tienes" is A.E.G.I.S., so near pairs go to different intents.
+T.update({
+    "age": [
+        "cuantos anos tiene", "que edad tiene", "cual es su edad", "cuantos anos tiene sebastian", "que edad tiene sebastian",
+        "cuando nacio", "en que ano nacio", "cual es su fecha de nacimiento", "cuando es su cumpleanos", "cuando cumple anos",
+        "es joven", "que tan joven es", "tiene mas de 30", "cuantos anos cumple", "de que ano es", "su edad", "edad de sebastian",
+        "que generacion es", "es millennial", "en que fecha nacio", "que dia nacio", "cuantos anos tendra", "es muy joven",
+        "la edad de sebastian", "y su edad", "anos tiene", "edad",
+        "how old is he", "how old is sebastian", "whats his age", "what is his age", "when was he born", "when is his birthday",
+        "what year was he born", "his date of birth", "is he young", "his age", "how young is he", "is he over 30",
+        "is he a millennial", "birthday", "when does he turn", "age",
+    ],
+    "salary": [
+        "cuanto cobra", "cuanto gana", "cual es su salario", "cuanto pide de salario", "pretension salarial", "cuanto cobra por proyecto",
+        "cuanto cobra por hora", "cuales son sus tarifas", "es caro", "cuanto me costaria contratarlo", "cuanto cuesta contratarlo",
+        "su sueldo", "cuanto quiere ganar", "rango salarial", "cuanto cobra por un sitio web", "cuanto cobraria por una app",
+        "que tarifa maneja", "cuanto le pagan", "expectativa salarial", "sus honorarios", "cobra barato",
+        "how much does he charge", "what is his salary", "salary expectations", "hourly rate", "what are his rates",
+        "how much would it cost to hire him", "is he expensive", "how much does he make", "pay expectations", "his rate",
+        "how much for a website", "his salary range", "what does he charge per hour", "how much does he earn",
+    ],
+    "availability": [
+        "esta disponible", "esta buscando trabajo", "busca empleo", "esta abierto a ofertas", "acepta trabajos freelance", "hace freelance",
+        "trabaja remoto", "trabajaria remoto", "acepta trabajo remoto", "se mudaria de pais", "esta dispuesto a reubicarse",
+        "puede empezar ya", "cuando puede empezar", "tiene disponibilidad", "trabajaria medio tiempo", "acepta proyectos",
+        "esta libre para un proyecto", "trabaja presencial", "es remoto", "aceptaria una oferta", "busca nuevas oportunidades",
+        "esta abierto a cambiar de trabajo", "trabajaria en el extranjero", "tiene tiempo para un proyecto", "toma proyectos por fuera",
+        "is he available", "is he looking for a job", "is he open to offers", "does he do freelance", "does he work remotely",
+        "is he remote", "would he relocate", "can he start now", "when can he start", "is he open to work",
+        "does he take projects", "is he available for hire", "would he work part time", "is he looking for opportunities",
+        "would he work abroad", "is he taking clients", "open to new roles",
+    ],
+    "languages_spoken": [
+        "que idiomas habla", "el habla ingles", "sebastian habla ingles", "sabe ingles", "que nivel de ingles tiene",
+        "habla otro idioma", "es bilingue", "cuantos idiomas habla", "su nivel de ingles", "domina el ingles",
+        "puede trabajar en ingles", "que tal su ingles", "habla ingles fluido", "que lenguas habla", "idiomas que habla",
+        "sabe hablar ingles", "habla bien ingles", "entiende ingles",
+        "what languages does he speak", "does he speak english", "his english level", "is he bilingual", "how good is his english",
+        "does he speak spanish", "can he work in english", "how many languages does he speak", "languages he speaks",
+        "is he fluent in english", "what is his english like", "spoken languages",
+    ],
+    "full_name": [
+        "cual es su nombre completo", "como se llama", "como se llama completo", "su nombre completo", "cuales son sus apellidos",
+        "cual es su apellido", "como se apellida", "nombre completo", "cual es su nombre", "como se llama el", "su segundo nombre",
+        "whats his full name", "what is his name", "full name", "his last name", "what is his surname", "whats his name",
+        "what is his full name", "his middle name",
+    ],
+    "strengths": [
+        "por que deberia contratarlo", "por que contratarlo", "que lo hace diferente", "cuales son sus fortalezas", "en que destaca",
+        "es buen programador", "que tan bueno es", "vale la pena contratarlo", "por que el", "que aporta a un equipo",
+        "cual es su punto fuerte", "convenceme de contratarlo", "por que es buen candidato", "que lo distingue", "es buen desarrollador",
+        "que ventajas tiene", "es confiable", "sus puntos fuertes",
+        "why should i hire him", "why him", "what are his strengths", "is he a good developer", "is he any good",
+        "what makes him different", "what does he bring to the table", "convince me to hire him", "is he worth hiring",
+        "what stands out about him", "why is he a good fit", "his strong points", "is he a good programmer",
+    ],
+    "phone": [
+        "cual es su telefono", "su numero", "su numero de telefono", "tiene whatsapp", "su whatsapp", "puedo llamarlo",
+        "como lo llamo", "pasame su celular", "su celular", "numero de contacto", "a que numero le escribo", "dame su telefono",
+        "whats his phone number", "his phone", "can i call him", "does he have whatsapp", "his whatsapp", "phone number",
+        "his cell", "mobile number", "give me his number",
+    ],
+    "favorite_tech": [
+        "cual es su lenguaje favorito", "que lenguaje prefiere", "cual es su tecnologia favorita", "su framework favorito",
+        "que le gusta mas programar", "cual es su herramienta favorita", "su stack favorito", "que lenguaje le gusta mas",
+        "con que le gusta programar", "su lenguaje de programacion favorito", "que lenguaje le gusta mas usar",
+        "favorite programming language", "what is his favorite language", "favorite framework", "which language does he prefer",
+        "what does he like to code in", "his favourite programming language", "which framework does he like most",
+    ],
+    "personal_unknown": [
+        "cual es su comida favorita", "que le gusta comer", "tiene mascotas", "tiene perro", "tiene gato", "cual es su pelicula favorita",
+        "que series ve", "juega videojuegos", "cual es su videojuego favorito", "que musica escucha", "cual es su banda favorita",
+        "cual es su color favorito", "tiene hermanos", "como es su familia", "cuanto mide", "cual es su signo", "le gusta viajar",
+        "cual es su anime favorito", "toma cafe", "hace ejercicio", "va al gimnasio", "que hace los fines de semana",
+        "cual es su serie favorita", "le gustan los perros", "cual es su bebida favorita", "que juegos le gustan",
+        "what is his favorite food", "does he have pets", "does he have a dog", "favorite movie", "what shows does he watch",
+        "does he play video games", "favorite band", "what music does he listen to", "does he have siblings", "how tall is he",
+        "what is his zodiac sign", "does he like to travel", "does he go to the gym", "does he drink coffee", "his favorite anime",
+        "his favorite color", "what does he do on weekends",
+    ],
+    "private": [
+        "tiene novia", "esta casado", "es soltero", "tiene pareja", "tiene hijos", "es religioso", "cual es su religion",
+        "por quien vota", "que opina de politica", "de que partido es", "cual es su orientacion", "cual es su direccion",
+        "donde vive exactamente", "en que colonia vive", "tiene esposa", "cree en dios",
+        "does he have a girlfriend", "is he married", "is he single", "does he have kids", "is he religious",
+        "what is his religion", "who does he vote for", "what are his politics", "what is his address",
+        "where exactly does he live", "does he have a wife", "does he believe in god",
+    ],
+    "site_tech": [
+        "con que hizo esta pagina", "con que esta hecha la pagina", "en que esta programado el portafolio", "que tecnologias usa esta pagina",
+        "como hizo este sitio", "este portafolio es react", "que framework usa la pagina", "como esta hecho esto", "quien hizo esta pagina",
+        "con que programo esta web", "esta pagina usa react", "como hicieron este portafolio",
+        "how was this site built", "what is this page built with", "what framework is this", "is this react",
+        "how did he make this portfolio", "what tech is this site", "who made this website", "what is this website made with",
+    ],
+    "aegis_tech": [
+        "eres chatgpt", "usas chatgpt", "eres gpt", "usas openai", "eres un llm", "que modelo eres", "que modelo usas",
+        "en que modelo estas basado", "cuantos parametros tienes", "estas conectado a internet", "eres gemini", "eres claude",
+        "corres en un servidor", "donde corres", "como te entrenaron", "con que datos te entrenaron", "eres un modelo de lenguaje",
+        "usas una api", "eres inteligencia artificial de verdad",
+        "are you chatgpt", "are you gpt", "do you use openai", "are you an llm", "what model are you", "what model do you use",
+        "how many parameters do you have", "are you claude", "are you gemini", "do you run on a server", "where do you run",
+        "how were you trained", "what data were you trained on", "are you connected to the internet", "do you use an api",
+    ],
+    "aegis_feelings": [
+        "tienes sentimientos", "sientes algo", "eres feliz", "estas vivo", "eres consciente", "cuantos anos tienes", "que edad tienes",
+        "cuando naciste", "duermes", "te cansas", "te aburres", "eres hombre o mujer", "tienes novia", "te gusta tu trabajo",
+        "me quieres", "eres mi amigo", "tienes miedo", "tienes emociones", "suenas",
+        "do you have feelings", "are you happy", "are you alive", "are you conscious", "how old are you", "when were you born",
+        "do you sleep", "do you get bored", "are you a man or a woman", "do you love me", "are you my friend",
+        "do you like your job", "are you afraid", "do you dream", "do you have emotions",
+    ],
+    "compliment": [
+        "eres genial", "que buena pagina", "me gusta tu pagina", "me encanta el portafolio", "muy buen trabajo", "que bonito",
+        "esta increible", "eres muy listo", "que inteligente eres", "buen diseno", "me gusta el diseno", "esta muy chido",
+        "que padre esta", "excelente pagina", "eres el mejor", "esta brutal", "que buena onda", "me gusto mucho", "esta muy bien hecho",
+        "nice site", "great portfolio", "i love this page", "you are smart", "you are cool", "awesome", "good job", "great work",
+        "this is amazing", "beautiful design", "you are the best", "impressive", "love it", "very nice website",
+    ],
+})
+
+# Broader phrasing for what A.E.G.I.S. already knew: slang, indirect questions and
+# the way recruiters write.
+for _intent, _extra in {
+    "about": ["quien es este tipo", "de que trata este portafolio", "cuentame todo de el", "dame su perfil", "describelo",
+              "como es sebastian", "que tipo de persona es", "como lo describirias", "quien es el dueno del portafolio",
+              "hablame un poco de sebastian", "que me puedes decir de el", "who is the developer", "describe him",
+              "what kind of person is he", "what can you tell me about him", "tell me everything about him", "his profile"],
+    "current_role": ["donde trabaja", "donde trabaja actualmente", "para quien trabaja", "en que empresa esta", "cual es su cargo",
+                     "que cargo tiene", "que rol tiene ahora", "es senior", "trabaja en ia",
+                     "where does he work", "who does he work for", "what is his title", "is he senior", "what is his role now"],
+    "experience_overview": ["cuantos anos de experiencia tiene", "desde cuando programa", "cuanto tiempo lleva programando",
+                            "anos de experiencia", "es junior o senior", "tiene experiencia", "cuanto lleva en la industria",
+                            "desde cuando trabaja", "cual fue su primer trabajo", "how many years of experience does he have",
+                            "since when does he code", "how long has he been coding", "years of experience", "is he experienced",
+                            "what was his first job"],
+    "projects_overview": ["que ha desarrollado", "muestrame sus proyectos", "tiene portafolio de proyectos", "que apps ha hecho",
+                          "en que proyectos ha trabajado", "que ha creado", "tiene algo publicado", "what has he developed",
+                          "what apps has he made", "any side projects", "what has he created"],
+    "skills_overview": ["que lenguajes de programacion sabe", "en que programa", "que frameworks usa", "sabe frontend o backend",
+                        "es full stack", "es backend", "es frontend", "que sabe de ia", "que bases de datos maneja", "en que programa el",
+                        "what frameworks does he use", "is he full stack", "is he backend or frontend", "which databases does he know",
+                        "what programming languages does he know"],
+    "education": ["es ingeniero en sistemas", "que universidad", "en que universidad estudio", "ya se graduo", "cuando se gradua",
+                  "estudio en la usac", "tiene maestria", "tiene certificaciones", "is he a computer science graduate",
+                  "which university", "is he still studying", "does he have a masters"],
+    "location": ["donde esta", "de que ciudad es", "vive en guatemala", "es guatemalteco", "de que pais es", "en que zona horaria esta",
+                 "what city is he in", "is he from guatemala", "what timezone is he in", "where is he based"],
+    "hobbies": ["que hace cuando no programa", "tiene pasatiempos", "que le gusta hacer en su tiempo libre", "a que se dedica fuera del trabajo",
+                "como se divierte", "what does he enjoy", "what is he into", "what are his interests"],
+    "contact_start": ["quiero hablar con sebastian", "me gustaria contactarlo", "quiero mandarle algo", "como le escribo",
+                      "quiero una entrevista con el", "lo quiero entrevistar", "me pongo en contacto", "quiero contratar sus servicios",
+                      "i want to talk to him", "i would like to interview him", "how do i write to him", "i want his services"],
+    "copy_email": ["tiene correo", "pasame su email", "dame el correo", "cual es su gmail", "correo de contacto", "his contact email",
+                   "does he have an email", "give me the email"],
+    "open_link": ["quiero ver su {LINK}", "donde descargo {LINK}", "me pasas {LINK}", "puedo ver {LINK}", "ver {LINK}",
+                  "does he have {LINK}", "can i get his {LINK}", "link to {LINK}"],
+    "help": ["que sabes hacer", "que sabes", "para que sirves", "que funciones tienes", "como te uso", "what do you know",
+             "what are you for", "how do i use you", "what are your features"],
+    "greet": ["buenas noches", "hola hola", "que onda", "holi", "hello there", "good afternoon"],
+    "bye": ["ya me voy", "gracias adios", "hasta pronto", "cuidate", "take care", "see you later", "im done"],
+    "thanks": ["gracias aegis", "muy amable", "te agradezco", "thank you so much", "appreciate it", "thx"],
+    "aegis_identity": ["como te llamas tu", "que haces aqui", "para que estas aqui", "eres un asistente", "eres una persona",
+                       "are you a person", "are you a bot", "what do you do here"],
+    "creator": ["quien te invento", "tu creador", "quien es tu creador", "quien te entreno", "who is your creator", "who trained you"],
+    "joke": ["cuentame algo divertido", "dime un chiste malo", "un chiste por favor", "tell me something funny", "do you know any jokes"],
+    "skill_query": ["sabe programar en {SKILL}", "tiene experiencia en {SKILL}", "cuanto sabe de {SKILL}", "que tal maneja {SKILL}",
+                    "ha trabajado en {SKILL}", "how good is he at {SKILL}", "does he have experience in {SKILL}"],
+    "company_info": ["que tal en {COMPANY}", "que funciones tenia en {COMPANY}", "que logro en {COMPANY}", "que tecnologias uso en {COMPANY}",
+                     "what tech did he use at {COMPANY}", "what did he achieve at {COMPANY}"],
+    "project_info": ["como funciona {PROJECT}", "para que sirve {PROJECT}", "de que va {PROJECT}", "how does {PROJECT} work",
+                     "what does {PROJECT} do"],
+}.items():
+    T[_intent] = T[_intent] + _extra
+
+OOD += [
+    # Near the new intents, about someone or something else.
+    "cuantos anos tiene la tierra", "how old is the universe", "cuanto gana un programador", "how much does a developer earn",
+    "que idiomas se hablan en suiza", "what languages are spoken in canada", "cual es la comida tipica de guatemala",
+    "cual es el numero de emergencias", "cuando nacio messi", "when was einstein born", "cual es el mejor lenguaje de programacion",
+    "what is the best programming language", "como aprendo a programar", "como aprendo ingles",
+    "cuanto cuesta un dominio", "como hago una pagina web", "how do i build a website", "quien es elon musk",
+    "cual es la capital de guatemala", "que hora es", "what time is it", "cuanto mide la torre eiffel",
+    "como consigo trabajo", "how do i get a job", "cuanto es el salario minimo", "what is the minimum wage",
+]
+
+# ── Sixth round: written against the fifth round's error categories on the dev set ──
+# (never copying dev sentences): the new intents were taking phrasings from the old
+# ones ("le gusta" → hobbies, "stack" → favorite_tech, "la pagina" → site_tech).
+for _intent, _extra in {
+    "skills_overview": ["his tech stack", "tech stack", "whats his stack", "what is his tech stack", "su stack tecnologico",
+                        "en que tecnologias es bueno", "que tecnologias domina mejor", "en que es fuerte tecnicamente",
+                        "what technologies is he strong in", "which tools is he best at"],
+    "strengths": ["por que tendria que contratarlo", "por que elegirlo a el", "que lo hace mejor que los demas", "por que es mejor opcion",
+                  "que tiene de especial", "por que lo escogeria", "que lo hace buen candidato", "por que deberia elegirlo",
+                  "why should i choose him", "what makes him better than others", "why pick him", "what is special about him",
+                  "why is he better than other candidates"],
+    "reading": ["su novela preferida", "libro que mas le gusta", "su autor preferido", "que autor le gusta", "his favourite author",
+                "which book does he love", "cual es el libro que mas le gusta"],
+    "personal_unknown": ["que peliculas le gustan", "que comida le gusta mas", "le gusta el cine", "le gusta el anime", "que series le gustan",
+                         "que platillo le gusta", "le gusta cocinar", "what food does he like", "what movies does he enjoy",
+                         "does he like anime", "what series does he like", "does he like movies", "does he like to cook"],
+    "compliment": ["que bonita la pagina", "la pagina esta genial", "esta bien chilera la pagina", "que buena esta la web",
+                   "me gusto tu portafolio", "la pagina se ve increible", "que chilero", "the page looks great",
+                   "this website is beautiful", "the site looks amazing", "love the design of this page"],
+    "languages_spoken": ["sabe {LANG}", "ademas del {LANG} habla otro idioma", "que tal su {LANG}", "su nivel de {LANG}",
+                         "maneja el {LANG}", "habla bien el {LANG}", "aparte de {LANG} que idiomas habla", "does he speak {LANG}",
+                         "how is his {LANG}", "is his {LANG} good", "besides {LANG} what languages does he speak"],
+    "phone": ["su whats", "me pasas su whats", "su wasap", "tiene wasap", "whatsapp de sebastian", "numero de whatsapp", "su cel",
+              "his whats", "his cell number"],
+    "current_role": ["what is he working on", "what is he up to these days", "en que esta trabajando estos dias", "where is he working now",
+                     "what company is he at right now", "where does he work today", "who is he working with now", "construye agentes de voz",
+                     "trabaja con agentes de voz", "que agentes de voz hace", "does he build voice agents"],
+    "about": ["the short version", "who is he in short", "in a nutshell who is he", "resumido quien es", "quien es en pocas palabras",
+              "en resumen quien es", "summarize who he is"],
+    "education": ["where did he go to school", "which college", "what college did he attend", "college", "did he go to college",
+                  "a que universidad fue"],
+    "skill_query": ["has he used {SKILL} before", "did he use {SKILL} before", "ha usado {SKILL} antes", "uso {SKILL} alguna vez",
+                    "has he ever worked with {SKILL}"],
+    "tour": ["dame una vuelta por la pagina", "una vuelta completa", "recorreme todo", "show me the whole portfolio", "walk me around"],
+}.items():
+    T[_intent] = T[_intent] + _extra
+
+# ── Seventh round: the language commands the new {LANG} questions crowded out, and the
+# dev set's remaining confusions (age vs years of experience, "chamba"). ──
+for _intent, _extra in {
+    "set_language": ["pasalo a {LANG}", "pon la pagina en {LANG}", "cambialo a {LANG}", "quiero leerlo en {LANG}", "ponmelo en {LANG}",
+                     "la quiero en {LANG}", "mejor en {LANG}", "put it in {LANG}", "make it {LANG}", "i want it in {LANG}",
+                     "change it to {LANG}", "show the page in {LANG}"],
+    "experience_overview": ["cuantos anos lleva trabajando", "cuantos anos lleva en esto", "cuanto tiempo lleva en el desarrollo",
+                            "how many years has he worked", "how long has he been working"],
+    "aegis_identity": ["que eres exactamente", "y tu que eres", "que cosa eres", "what exactly are you", "so what are you"],
+    "availability": ["busca chamba", "anda buscando trabajo", "esta buscando empleo", "necesita trabajo", "is he job hunting"],
+}.items():
+    T[_intent] = T[_intent] + _extra
+
+OOD += ["que idiomas se hablan en mexico", "que idioma hablan en brasil", "en que idioma hablan en japon",
+        "what language do they speak in brazil", "how many languages are there in the world", "cual es el idioma mas dificil"]
+
 FILLERS_ES += ["mmm", "eh", "bueno", "jaja", "este", "pues"]
 FILLERS_EN += ["hmm", "well", "ok", "haha", "uh"]
 
@@ -468,7 +711,9 @@ QUESTION_WRAP = ["oye", "una pregunta", "me puedes decir", "sabes", "quisiera sa
                  "can you tell me", "do you know", "i was wondering", "tell me"]
 COMMAND_WRAP = ["puedes", "podrias", "por favor", "porfa", "me haces el favor de", "can you", "could you", "please", "would you"]
 QUESTION_INTENTS = {"about", "current_role", "experience_overview", "company_info", "projects_overview", "project_info",
-                    "skills_overview", "skill_query", "education", "location", "hobbies", "guitar_info", "football", "reading"}
+                    "skills_overview", "skill_query", "education", "location", "hobbies", "guitar_info", "football", "reading",
+                    "age", "salary", "availability", "languages_spoken", "full_name", "strengths", "phone", "favorite_tech",
+                    "personal_unknown", "private", "site_tech"}
 COMMAND_INTENTS = {"navigate", "next_section", "prev_section", "scroll", "top", "expand_experience", "collapse_experience",
                    "open_project", "highlight_skill", "set_language", "open_link", "copy_email", "tour", "voice_on", "voice_off",
                    "mode_on", "mode_off", "guitar_play"}
@@ -480,6 +725,9 @@ SYNONYMS = {
     "quiero": ["quisiera", "me gustaria"],
     "pagina": ["web", "sitio", "portafolio"],
     "he": ["sebastian", "this guy"],
+    "favorito": ["preferido"],
+    "favorita": ["preferida"],
+    "favorite": ["favourite"],
 }
 
 # Out-of-domain built from question frames × unrelated topics.
